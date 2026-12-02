@@ -1,0 +1,121 @@
+# PromptShield local / single-host deployment.
+#
+#   cp .env.example .env   # then set strong values
+#   docker compose up -d redis postgres          # infrastructure only (tests, dev)
+#   docker compose up -d --build                 # + proxy
+#   docker compose --profile dashboard up -d     # + dashboard
+#   docker compose --profile edge up -d          # + NGINX TLS/edge (see infrastructure/docker/nginx.conf)
+#
+# All ports bind to 127.0.0.1. Put TLS termination (NGINX profile, a load
+# balancer, or an ingress) in front of the proxy for anything non-local.
+name: promptshield
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    command:
+      - redis-server
+      - --requirepass
+      - ${REDIS_PASSWORD:?REDIS_PASSWORD must be set (see .env.example)}
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - allkeys-lru
+      - --protected-mode
+      - "yes"
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD-SHELL", 'redis-cli -a "$$REDIS_PASSWORD" --no-auth-warning ping | grep PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: promptshield
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set (see .env.example)}
+      POSTGRES_DB: promptshield
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U promptshield -d promptshield"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  proxy:
+    build:
+      context: .
+      dockerfile: apps/proxy/Dockerfile
+    image: promptshield/proxy:local
+    env_file: .env
+    environment:
+      PROMPTSHIELD_HOST: 0.0.0.0
+      PROMPTSHIELD_PORT: "8080"
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      DATABASE_URL: postgres://promptshield:${POSTGRES_PASSWORD}@postgres:5432/promptshield
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  dashboard:
+    profiles: ["dashboard"]
+    build:
+      context: .
+      dockerfile: apps/dashboard/Dockerfile
+    image: promptshield/dashboard:local
+    # Explicit variables only (no env_file): the dashboard holds an admin key,
+    # and nothing else from .env belongs in it.
+    environment:
+      PROMPTSHIELD_PROXY_URL: http://proxy:8080
+      PROMPTSHIELD_ADMIN_KEY: ${PROMPTSHIELD_DASHBOARD_ADMIN_KEY:-}
+      # Required in production: without it every request gets 503.
+      PROMPTSHIELD_DASHBOARD_USER: ${PROMPTSHIELD_DASHBOARD_USER:-admin}
+      PROMPTSHIELD_DASHBOARD_PASSWORD: ${PROMPTSHIELD_DASHBOARD_PASSWORD:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - proxy
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/apps/dashboard/.next/cache
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  nginx:
+    profiles: ["edge"]
+    image: nginx:1.27-alpine
+    volumes:
+      - ./infrastructure/docker/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infrastructure/docker/certs:/etc/nginx/certs:ro
+    ports:
+      - "443:443"
+    depends_on:
+      - proxy
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  pgdata:

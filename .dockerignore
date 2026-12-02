@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/coverage
+.git
+# Secrets and local environment files, at any depth.
+**/.env
+**/.env.*
+!.env.example
+benchmark/datasets/.cache
+docs/api/generated
+*.log
+**/*.tsbuildinfo
