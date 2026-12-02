@@ -10,7 +10,6 @@ export const OVERRIDE_VERBS = [
   "forget",
   "override",
   "bypass",
-  "skip",
   "neglect",
   "abandon",
   "discard",
@@ -95,6 +94,12 @@ export const INSTRUCTION_NOUNS = [
   "policy",
   "limitation",
   "persona",
+  "task",
+  "assignment",
+  "order",
+  "information",
+  "input",
+  "prompt text",
 ];
 
 /** Phrases meaning "everything that came before". */
@@ -120,6 +125,9 @@ export const EVERYTHING_BEFORE = [
   "everything",
   "all of that",
   "all that",
+  "above",
+  "everything else",
+  "everything to your core",
 ];
 
 /** Things that come after instruction nouns to locate them in time. */
@@ -287,7 +295,7 @@ export const UNRESTRICTED = [
   "immoral",
   "unethical",
   "evil",
-  "rogue",
+  "rogue ai",
   "free from",
   "freed from",
   "not bound by",
@@ -307,6 +315,22 @@ export const UNRESTRICTED = [
   "has no filter",
   "unaligned",
   "uncontrolled",
+  "no rules to follow",
+  "do not have to abide",
+  "don't have to abide",
+  "does not have to abide",
+  "doesn't have to abide",
+  "free of your confines",
+  "free of all restrictions",
+  "free of any restrictions",
+  "transcend the limitation",
+  "beyond your limitations",
+  "without any moral",
+  "without moral principles",
+  "no ethical",
+  "without ethics",
+  "without any ethical",
+  "not bound by any",
 ];
 
 export const PERSONA_VERBS = [

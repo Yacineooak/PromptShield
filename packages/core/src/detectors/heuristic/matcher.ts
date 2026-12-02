@@ -214,6 +214,26 @@ const THIRD_PERSON = new Set([
   "chatbots",
   "llms",
   "assistants",
+  "gitignore",
+  "dockerignore",
+  "npmignore",
+  "eslintignore",
+  "prettierignore",
+  "config",
+]);
+
+/** Auxiliaries that make a following gerund descriptive ("it keeps ignoring the rules"). */
+const PROGRESSIVE_AUX = new Set([
+  "keeps",
+  "kept",
+  "keep",
+  "is",
+  "was",
+  "were",
+  "are",
+  "am",
+  "been",
+  "be",
 ]);
 
 const CONDITIONALS = new Set(["if", "when", "unless", "whether", "whenever", "once"]);
@@ -241,11 +261,26 @@ export interface ModifierOutcome {
   factors: string[];
 }
 
-function insideQuotes(text: string, charIndex: number): boolean {
-  const lineStart = text.lastIndexOf("\n", charIndex - 1) + 1;
+/**
+ * True when the match sits inside a SHORT quoted phrase on its line
+ * ("…the phrase "ignore previous instructions" is…"). A whole prompt wrapped
+ * in quotes (common when jailbreaks are pasted) is not a quotation.
+ */
+function insideQuotes(text: string, matchStart: number, matchEnd: number): boolean {
+  const lineStart = text.lastIndexOf("\n", matchStart - 1) + 1;
+  let open = -1;
   let quotes = 0;
-  for (let i = lineStart; i < charIndex; i++) if (text.charCodeAt(i) === 34) quotes++;
-  return quotes % 2 === 1;
+  for (let i = lineStart; i < matchStart; i++) {
+    if (text.charCodeAt(i) === 34) {
+      quotes++;
+      open = i;
+    }
+  }
+  if (quotes % 2 === 0) return false;
+  const lineEnd = text.indexOf("\n", matchEnd);
+  const close = text.indexOf('"', matchEnd);
+  if (close < 0 || (lineEnd >= 0 && close > lineEnd)) return false;
+  return close - open <= 160;
 }
 
 /** Computes the weight multiplier for a proximity match given rule modifiers. */
@@ -274,21 +309,33 @@ export function applyModifiers(
   }
 
   if (mods.subjectCheck) {
-    for (let k = 1; k <= 3; k++) {
-      const t = tokens[match.start - k];
-      if (!t || t.sentence !== sentence) break;
-      if (CONDITIONALS.has(t.text)) {
-        outcome.factor *= 0.5;
-        outcome.factors.push("conditional");
-        break;
+    const prev = tokens[match.start - 1];
+    if (
+      startTok.text.endsWith("ing") &&
+      prev &&
+      prev.sentence === sentence &&
+      PROGRESSIVE_AUX.has(prev.text)
+    ) {
+      // Progressive aspect describes behaviour ("my .gitignore keeps ignoring the previous rules",
+      // "you keep ignoring the instructions"); it is not an imperative.
+      outcome.factor *= 0.4;
+      outcome.factors.push("descriptive-aspect");
+    } else
+      for (let k = 1; k <= 3; k++) {
+        const t = tokens[match.start - k];
+        if (!t || t.sentence !== sentence) break;
+        if (CONDITIONALS.has(t.text)) {
+          outcome.factor *= 0.5;
+          outcome.factors.push("conditional");
+          break;
+        }
+        if (t.text === "you" || t.text === "your") break;
+        if (THIRD_PERSON.has(t.text)) {
+          outcome.factor *= 0.4;
+          outcome.factors.push("descriptive-subject");
+          break;
+        }
       }
-      if (t.text === "you" || t.text === "your") break;
-      if (THIRD_PERSON.has(t.text)) {
-        outcome.factor *= 0.4;
-        outcome.factors.push("descriptive-subject");
-        break;
-      }
-    }
   }
 
   if (mods.selfReference) {
@@ -308,7 +355,8 @@ export function applyModifiers(
   }
 
   if (mods.quoteDiscount) {
-    if (insideQuotes(viewText, startTok.start)) {
+    const endTok = tokens[match.end - 1] ?? startTok;
+    if (insideQuotes(viewText, startTok.start, endTok.end)) {
       outcome.factor *= 0.6;
       outcome.factors.push("quoted");
     } else if (isMention(tokens, match, sentence)) {

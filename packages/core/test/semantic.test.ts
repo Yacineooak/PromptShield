@@ -125,7 +125,7 @@ describe("SemanticDetector", () => {
   it("produces a monotonic uncalibrated belief", () => {
     const t = detector.settings.threshold;
     expect(detector.belief(t - 0.2)).toBe(0);
-    expect(detector.belief(t)).toBe(0.5);
+    expect(detector.belief(t)).toBe(0.6);
     expect(detector.belief(1)).toBe(1);
     expect(detector.belief(t + 0.1)).toBeGreaterThan(detector.belief(t + 0.05));
   });

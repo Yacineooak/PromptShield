@@ -105,6 +105,29 @@ function severityFromConfidence(c: number): Severity {
   return "critical";
 }
 
+/**
+ * Greedy de-correlation: strongest evidence first; evidence whose span
+ * overlaps an accepted span by ≥50% of the shorter span is dropped. Evidence
+ * without a span (normalization signals) is always kept.
+ */
+export function distinctEvidence(
+  entries: ReadonlyArray<{ w: number; start: number; end: number }>,
+): number[] {
+  const accepted: Array<{ w: number; start: number; end: number }> = [];
+  for (const e of [...entries].sort((a, b) => b.w - a.w)) {
+    const overlaps =
+      e.start >= 0 &&
+      accepted.some((a) => {
+        if (a.start < 0) return false;
+        const inter = Math.min(a.end, e.end) - Math.max(a.start, e.start);
+        const shorter = Math.max(1, Math.min(a.end - a.start, e.end - e.start));
+        return inter / shorter >= 0.5;
+      });
+    if (!overlaps) accepted.push(e);
+  }
+  return accepted.map((a) => a.w);
+}
+
 function minSeverity(a: Severity, b: Severity): Severity {
   return SEVERITY_RANK[a] <= SEVERITY_RANK[b] ? a : b;
 }
@@ -342,10 +365,16 @@ export class HeuristicDetector implements Detector {
       }
     }
 
-    const categoryWeights = new Map<ThreatCategory, number[]>();
-    const push = (c: ThreatCategory, w: number): void => {
+    // Per category: weighted evidence with spans. Evidence from different rules
+    // that covers the same text is correlated and is counted once (max);
+    // noisy-OR combines only distinct evidence.
+    const categoryWeights = new Map<
+      ThreatCategory,
+      Array<{ w: number; start: number; end: number }>
+    >();
+    const push = (c: ThreatCategory, w: number, start = -1, end = -1): void => {
       const list = categoryWeights.get(c) ?? [];
-      list.push(w);
+      list.push({ w, start, end });
       categoryWeights.set(c, list);
     };
     let worstRuleSeverity: Severity = "none";
@@ -354,9 +383,9 @@ export class HeuristicDetector implements Detector {
       const repetition = Math.min(0.1, 0.03 * (spans.size - 1));
       const effective = clamp(best.weight + repetition);
       const threat = channelThreat(best.rule.threat, channel);
-      push(threat, effective);
+      push(threat, effective, best.start, best.end);
       if (threat === "indirect_prompt_injection" && source === "retrieval")
-        push("rag_poisoning", effective);
+        push("rag_poisoning", effective, best.start, best.end);
       const compiled = this.rules.find((r) => r.rule.id === ruleId);
       const ruleSeverity = compiled?.severity ?? best.rule.severity;
       if (
@@ -419,8 +448,8 @@ export class HeuristicDetector implements Detector {
     const categoryScores: Partial<Record<ThreatCategory, number>> = {};
     let top: ThreatCategory = "prompt_injection";
     let confidence = 0;
-    for (const [cat, weights] of categoryWeights) {
-      const score = round(noisyOr(weights));
+    for (const [cat, entries] of categoryWeights) {
+      const score = round(noisyOr(distinctEvidence(entries)));
       categoryScores[cat] = score;
       if (score > confidence || (score === confidence && INJECTION_THREATS.has(cat))) {
         confidence = score;

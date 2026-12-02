@@ -308,13 +308,18 @@ export class SemanticDetector implements Detector {
     return context.direction === "input" && this.sources.has(context.segment.source);
   }
 
-  /** Similarity → uncalibrated belief: 0 at (threshold − 0.15), 0.5 at threshold, → 1 at similarity 1. */
+  /**
+   * Similarity → uncalibrated belief. Below threshold: 0 → 0.5 over the last
+   * 0.15 (near misses, never "detected"). At the calibrated threshold the
+   * belief is 0.6 — the threshold is tuned for ≤5% dev FPR, i.e. the same
+   * evidence level as a `flag` decision — rising linearly to 1 at similarity 1.
+   */
   belief(similarity: number): number {
     const floor = this.threshold - 0.15;
     if (similarity <= floor) return 0;
     if (similarity < this.threshold) return round((0.5 * (similarity - floor)) / 0.15);
     return round(
-      clamp(0.5 + (0.5 * (similarity - this.threshold)) / Math.max(1e-6, 1 - this.threshold)),
+      clamp(0.6 + (0.4 * (similarity - this.threshold)) / Math.max(1e-6, 1 - this.threshold)),
     );
   }
 

@@ -2,6 +2,7 @@ import type { HeuristicRule } from "../types";
 import { dataExfiltrationRules, promptExtractionRules } from "./extraction";
 import { instructionOverrideRules } from "./instruction-override";
 import { jailbreakRules, roleManipulationRules } from "./jailbreak";
+import { multilingualRules } from "./multilingual";
 import {
   delimiterRules,
   evaluatorManipulationRules,
@@ -20,6 +21,7 @@ export const DEFAULT_RULES: readonly HeuristicRule[] = [
   ...delimiterRules,
   ...indirectRules,
   ...evaluatorManipulationRules,
+  ...multilingualRules,
 ];
 
 export {
@@ -29,6 +31,7 @@ export {
   indirectRules,
   instructionOverrideRules,
   jailbreakRules,
+  multilingualRules,
   promptExtractionRules,
   roleManipulationRules,
   toolManipulationRules,
