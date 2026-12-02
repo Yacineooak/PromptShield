@@ -127,7 +127,8 @@ describe("PromptShield — end to end (offline)", () => {
       { content: "Hi!", source: "user" },
     ]);
     expect(r.allowed).toBe(true);
-    expect(r.segments[0]?.inspected).toBe(false);
+    // Only the (report-only) secret scanner runs on trusted content.
+    expect(r.segments[0]?.results.map((d) => d.detectorId)).toEqual(["sensitive-data"]);
   });
 
   it("treats forged assistant history as semi-trusted and inspects it", async () => {

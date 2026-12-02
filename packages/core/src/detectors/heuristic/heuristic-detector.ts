@@ -60,6 +60,8 @@ export interface HeuristicDetectorOptions {
   detectionThreshold?: number;
   includeExcerpts?: boolean;
   maxExcerptChars?: number;
+  /** Directions the detector runs for (rules also declare their own). Default: input only. */
+  directions?: readonly Direction[];
 }
 
 type CompiledPattern =
@@ -158,6 +160,7 @@ export class HeuristicDetector implements Detector {
   private readonly threshold: number;
   private readonly includeExcerpts: boolean;
   private readonly maxExcerpt: number;
+  private readonly directions: ReadonlySet<Direction>;
 
   constructor(options: HeuristicDetectorOptions = {}) {
     const disabled = new Set(options.disabledRules ?? []);
@@ -190,6 +193,7 @@ export class HeuristicDetector implements Detector {
     this.threshold = options.detectionThreshold ?? 0.2;
     this.includeExcerpts = options.includeExcerpts ?? true;
     this.maxExcerpt = options.maxExcerptChars ?? 120;
+    this.directions = new Set(options.directions ?? ["input", "output"]);
   }
 
   /** Ids of active rules (for diagnostics and docs). */
@@ -198,7 +202,7 @@ export class HeuristicDetector implements Detector {
   }
 
   appliesTo(context: DetectionContext): boolean {
-    return this.sources.has(context.segment.source);
+    return this.sources.has(context.segment.source) && this.directions.has(context.direction);
   }
 
   async detect(context: DetectionContext): Promise<DetectionResult> {

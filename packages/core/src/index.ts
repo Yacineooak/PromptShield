@@ -55,6 +55,128 @@ export {
 } from "./detectors/heuristic/types";
 export { assertSafeRegexSource } from "./detectors/heuristic/regex-safety";
 
+// Semantic layer
+export {
+  CachedEmbeddingProvider,
+  cosine,
+  l2normalize,
+  type EmbeddingProvider,
+  type SemanticProfile,
+} from "./detectors/semantic/embedding-provider";
+export { LexicalHashingEmbeddingProvider } from "./detectors/semantic/lexical-provider";
+export {
+  OpenAICompatibleEmbeddingProvider,
+  type OpenAICompatibleEmbeddingOptions,
+} from "./detectors/semantic/openai-compatible-embeddings";
+export {
+  SemanticDetector,
+  SEMANTIC_DETECTOR_VERSION,
+  chunkView,
+  type SemanticDetectorOptions,
+  type SemanticMatch,
+} from "./detectors/semantic/semantic-detector";
+export {
+  ATTACK_EXEMPLARS,
+  BENIGN_ANCHORS,
+  DEFAULT_EXEMPLARS,
+  EXEMPLAR_SET_VERSION,
+  type Exemplar,
+} from "./detectors/semantic/exemplars";
+
+// Classifier layer
+export {
+  ClassifierDetector,
+  CLASSIFIER_DETECTOR_VERSION,
+} from "./detectors/classifier/classifier-detector";
+export {
+  OpenAICompatibleClassifierProvider,
+  type OpenAICompatibleClassifierOptions,
+} from "./detectors/classifier/openai-compatible-classifier";
+export {
+  ClassifierVerdictSchema,
+  type ClassifierProvider,
+  type ClassifierRequest,
+  type ClassifierResponse,
+  type ClassifierVerdict,
+  type ClassifierSignal,
+} from "./detectors/classifier/types";
+export {
+  buildClassifierMessages,
+  defangDelimiters,
+  boundContent,
+  extractJsonObject,
+  CLASSIFIER_SYSTEM_PROMPT,
+} from "./detectors/classifier/prompt";
+
+// Output layer
+export { SensitiveDataDetector, SensitiveDataScanner } from "./detectors/output/sensitive-data";
+export { luhnValid, ibanValid, type SensitiveFinding } from "./detectors/output/patterns";
+export {
+  CanaryDetector,
+  CanaryManager,
+  type CanaryRecord,
+  type CanaryInjectionStrategy,
+  type CanaryInjectionResult,
+} from "./detectors/output/canary";
+
+// Streaming
+export {
+  StreamGuard,
+  type StreamGuardOptions,
+  type StreamStep,
+  type StreamFinal,
+  type StreamMode,
+  type OutputInspector,
+} from "./pipeline/stream-guard";
+
+// Agent security
+export { ToolGateway, canonicalToolName } from "./security/tool-gateway/tool-gateway";
+export {
+  inspectUrl,
+  reservedAddress,
+  hostMatches,
+  type EgressFinding,
+} from "./security/tool-gateway/egress";
+export type {
+  ToolPolicy,
+  ToolGatewayConfig,
+  ToolCall,
+  ToolCallContext,
+  ToolCallDecision,
+  ToolTaint,
+  ToolRisk,
+  ArgumentKind,
+  ArgumentValidator,
+  ApprovalRequest,
+  ApprovalDecision,
+} from "./security/tool-gateway/types";
+export {
+  ConversationTracker,
+  type ConversationState,
+} from "./security/conversation/conversation-tracker";
+export {
+  FixedWindowRateLimiter,
+  UsageAnomalyTracker,
+  type RateLimitResult,
+  type RateLimiterOptions,
+  type UsageSnapshot,
+} from "./security/rate-limit/rate-limiter";
+
+// Storage
+export { MemoryStore, type KeyValueStore, type MemoryStoreOptions } from "./storage/kv";
+export {
+  RedisStore,
+  FallbackStore,
+  type RedisClientLike,
+  type RedisStoreOptions,
+  type FallbackStoreOptions,
+} from "./storage/redis/redis-store";
+export {
+  PostgresEventSink,
+  type PgQueryable,
+  type PostgresEventSinkOptions,
+} from "./storage/postgres/postgres-event-sink";
+
 // Scoring, policy, enforcement
 export {
   RiskScorer,

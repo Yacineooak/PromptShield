@@ -34,6 +34,8 @@ export interface ConversationOutcome {
   score: number;
   categories: readonly ThreatCategory[];
   blocked: boolean;
+  /** Latest user turn text — only passed when `conversation.retainFragments` is enabled. */
+  fragment?: string;
 }
 
 export interface ConversationAnalyzer {

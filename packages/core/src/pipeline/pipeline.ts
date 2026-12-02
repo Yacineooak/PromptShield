@@ -64,6 +64,8 @@ export interface PipelineRequest {
   principal?: Principal;
   canaryTokens?: readonly string[];
   signal?: AbortSignal;
+  /** Internal scans (e.g. incremental stream windows): no events, no request metrics. */
+  quiet?: boolean;
 }
 
 interface SegmentState {
@@ -154,6 +156,7 @@ export class InspectionPipeline {
           result.timings = { totalMs: elapsedMs(started), stages };
           span.setAttribute("promptshield.action", result.action);
           span.setAttribute("promptshield.score", result.risk.score);
+          if (req.quiet) return result;
           metrics.requests.inc({ direction: req.direction, mode: config.mode });
           metrics.pipelineLatency.observe(
             { direction: req.direction, mode: config.mode },
@@ -339,6 +342,12 @@ export class InspectionPipeline {
             score: target.risk.score,
             categories: target.risk.categories,
             blocked: !result.allowed,
+            ...(config.detectors.conversation.retainFragments
+              ? {
+                  fragment:
+                    segments.find((s) => s.id === target.segmentId)?.normalized.primary.text ?? "",
+                }
+              : {}),
           })
           .catch((err: unknown) =>
             this.c.logger.warn("conversation state update failed", {
@@ -424,6 +433,13 @@ export class InspectionPipeline {
         }),
       ]);
       metrics.detectorLatency.observe({ detector: detector.id }, elapsedMs(started));
+      if (detector.layer === "classifier") {
+        metrics.classifierCalls.inc({ outcome: result.detected ? "threat" : "benign" });
+        const usage = result.metadata?.usage as
+          { cost?: number | null; currency?: string | null } | undefined;
+        if (typeof usage?.cost === "number")
+          metrics.classifierCost.inc({ currency: usage.currency ?? "USD" }, usage.cost);
+      }
       if (result.detected)
         for (const cat of Object.keys(result.categoryScores))
           metrics.detections.inc({ category: cat, layer: detector.layer });
@@ -441,6 +457,7 @@ export class InspectionPipeline {
       };
       st.failures.push(failure);
       metrics.detectorFailures.inc({ detector: detector.id, reason });
+      if (detector.layer === "classifier") metrics.classifierCalls.inc({ outcome: reason });
       this.c.logger.warn("detector failed", {
         requestId: ctx.requestId,
         detector: detector.id,

@@ -20,7 +20,8 @@ export const MODE_PRESETS: Readonly<Record<PipelineMode, DeepPartialInput>> = {
     detectors: {
       semantic: { enabled: false },
       classifier: { enabled: false },
-      output: { pii: { enabled: false }, heuristicScan: false },
+      // Basic output scanning: canaries, secrets, exfiltration beacons (no PII).
+      output: { pii: { enabled: false } },
       conversation: { mode: "stateless" },
     },
   },
