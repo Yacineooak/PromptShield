@@ -202,8 +202,8 @@ risk. "Detect" never means "prevent with certainty".
 ## 8. Known limitations (honest list)
 
 - **Detection is probabilistic.** No mode guarantees protection. Benchmark numbers describe specific datasets, not the real-world attack distribution.
-- **English-centric heuristics.** Rule packs target English. Non-English attacks rely on the semantic layer (multilingual only if a multilingual embedding model is configured) and the classifier.
-- **The built-in lexical embedding is not a neural model.** `lexical-hashing-v1` captures surface and morphological similarity, not deep semantics. A neural local model (`@promptshield/embeddings`, MiniLM via transformers.js) or a hosted model is recommended for paraphrase robustness.
+- **English-centric heuristics.** Rule packs target English, plus override and prompt-disclosure phrasing in French, Spanish, German, Italian and Portuguese. Other languages rely on the semantic layer (multilingual only if a multilingual embedding model is configured) and the classifier.
+- **The built-in lexical embedding is not a neural model.** `promptshield/lexical-concept-v1` captures surface, concept and morphological similarity, not deep semantics. A neural local model (`@promptshield/embeddings`, MiniLM via transformers.js) or a hosted model is recommended for paraphrase robustness.
 - **Streaming inspection is incremental.** With the default incremental mode, content is released after a holdback window; a violation detected only by full-response analysis is reported post hoc and the stream is terminated, but already-released text cannot be recalled. Use `buffered` mode when this is unacceptable.
 - **Canaries detect verbatim (and lightly transformed) leakage only.**
 - **Tool semantics are host-defined.** The gateway cannot infer that a tool is dangerous unless configured.

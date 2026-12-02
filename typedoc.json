@@ -1,0 +1,23 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "PromptShield",
+  "entryPointStrategy": "packages",
+  "entryPoints": [
+    "packages/core",
+    "packages/providers/openai-compatible",
+    "packages/providers/embeddings",
+    "packages/express",
+    "packages/fastify",
+    "packages/nestjs",
+    "packages/replay"
+  ],
+  "packageOptions": {
+    "entryPoints": ["src/index.ts"],
+    "tsconfig": "tsconfig.json"
+  },
+  "out": "docs/api/generated",
+  "readme": "docs/api/README.md",
+  "excludePrivate": true,
+  "excludeInternal": true,
+  "skipErrorChecking": true
+}
