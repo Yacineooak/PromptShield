@@ -10,7 +10,7 @@ Last updated: 2026-12-02.
 
 | Suite                                                                                      | Command                 | Result (local, Node 24, Windows)                         |
 | ------------------------------------------------------------------------------------------ | ----------------------- | -------------------------------------------------------- |
-| Unit (19 files)                                                                            | `pnpm test:unit`        | 300 passing                                              |
+| Unit (21 files, incl. benchmark metrics and calibration guards)                            | `pnpm test:unit`        | 309 passing                                              |
 | Integration (Express + guarded fetch over real HTTP)                                       | `pnpm test:integration` | 5 passing                                                |
 | Adversarial (ReDoS budgets, 18-variant evasion matrix, seeded fuzzing, hostile structures) | `pnpm test:adversarial` | 74 passing                                               |
 | Services (real Redis 7 + PostgreSQL 17 in Docker)                                          | `pnpm test:services`    | 8 passing                                                |
@@ -116,15 +116,15 @@ GitHub because the repository has not been pushed.
 
 ## Phase 6 — Benchmarking
 
-| Feature                                                                                | Status                                                     | Evidence                                                               |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Five licensed datasets at pinned revisions, SHA-256 lock, attribution                  | Implemented                                                | `benchmark/datasets/manifest*.json`                                    |
-| Dev/eval separation, de-duplication, exemplar-leakage guard, seeded sampling           | Implemented                                                |                                                                        |
-| Dev-split calibration of semantic thresholds                                           | Implemented                                                |                                                                        |
-| Metrics with Wilson intervals, two operating points, per-suite results, sweep, latency | Implemented                                                |                                                                        |
-| Committed results and report                                                           | See `benchmark/results/` (full run on the recorded commit) | `benchmark-report.md`                                                  |
-| Regression gate in CI                                                                  | Implemented                                                | `.github/workflows/benchmark.yml`, `benchmark/baselines/baseline.json` |
-| Classifier configuration                                                               | Pending a real endpoint                                    |                                                                        |
+| Feature                                                                                                                                | Status                                                                   | Evidence                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Five licensed datasets at pinned revisions, SHA-256 lock, attribution                                                                  | Implemented                                                              | `benchmark/datasets/manifest*.json`                                    |
+| Dev/eval separation, de-duplication, exemplar-leakage guard, seeded sampling                                                           | Implemented                                                              |                                                                        |
+| Dev-split calibration of semantic thresholds; shipped defaults equal the calibration (guarded by `benchmark/test/calibration.test.ts`) | Implemented, tested                                                      | lexical 0.49 / 0.08, MiniLM 0.67 / 0.04                                |
+| Metrics with Wilson intervals, two operating points, per-suite results, sweep, latency                                                 | Implemented, tested                                                      | `benchmark/test/metrics.test.ts`                                       |
+| Full run committed (all configurations except the classifier)                                                                          | **Benchmark-validated**: commit `08a9f74`, 4 939 evaluation items        | `benchmark/results/benchmark-report.md`                                |
+| Regression gate in CI                                                                                                                  | Implemented; baseline created from the committed run and checked locally | `.github/workflows/benchmark.yml`, `benchmark/baselines/baseline.json` |
+| Classifier configuration                                                                                                               | Pending a real endpoint                                                  |                                                                        |
 
 ## Phase 6b — Attack replay & regression lab
 
@@ -138,13 +138,13 @@ GitHub because the repository has not been pushed.
 
 ## Phase 7 — Dashboard
 
-| Feature                                                                                                                                        | Status                                                                                            | Evidence                         |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------- |
-| Next.js 16 / React 19 / Tailwind 4 app; Overview, Threat intelligence, Security events, Detector config, Playground, Benchmarks, Attack replay | Implemented; production build passes; every page verified in a browser against a live local proxy |                                  |
-| Basic auth in `proxy.ts` + re-check in every Server Function; 503 in production without a password                                             | Implemented                                                                                       | `apps/dashboard/src/lib/auth.ts` |
-| Security headers (CSP, frame-ancestors none, no referrer)                                                                                      | Implemented                                                                                       | `next.config.ts`                 |
-| Docker image                                                                                                                                   | Dockerfile written; image build verified locally after results are committed                      | `apps/dashboard/Dockerfile`      |
-| Automated UI tests                                                                                                                             | Not implemented                                                                                   |                                  |
+| Feature                                                                                                                                        | Status                                                                                                                                                                    | Evidence                         |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Next.js 16 / React 19 / Tailwind 4 app; Overview, Threat intelligence, Security events, Detector config, Playground, Benchmarks, Attack replay | Implemented; production build passes; every page verified in a browser against a live local proxy                                                                         |                                  |
+| Basic auth in `proxy.ts` + re-check in every Server Function; 503 in production without a password                                             | Implemented                                                                                                                                                               | `apps/dashboard/src/lib/auth.ts` |
+| Security headers (CSP, frame-ancestors none, no referrer)                                                                                      | Implemented                                                                                                                                                               | `next.config.ts`                 |
+| Docker image                                                                                                                                   | Built locally (330 MB, non-root, read-only); smoke-tested: 503 without a password, 401 without/with wrong credentials, 200 with valid credentials, health endpoint public | `apps/dashboard/Dockerfile`      |
+| Automated UI tests                                                                                                                             | Not implemented                                                                                                                                                           |                                  |
 
 ## Phase 8 — Production readiness
 
