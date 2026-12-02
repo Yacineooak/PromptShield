@@ -9,9 +9,7 @@ export type ArgumentKind =
 
 /** Structural subset of a Zod schema (any `safeParse`-compatible validator works). */
 export interface ArgumentValidator {
-  safeParse(
-    value: unknown,
-  ):
+  safeParse(value: unknown):
     | { success: true; data?: unknown }
     | {
         success: false;

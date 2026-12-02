@@ -77,14 +77,12 @@ export class ClassifierDetector implements EscalationDetector {
     const signals: ClassifierSignal[] = context.priorResults
       .filter((r) => r.detected)
       .flatMap((r) =>
-        r.evidence
-          .slice(0, 3)
-          .map((e) => ({
-            layer: r.layer,
-            category: e.category,
-            ...(e.ruleId ? { ruleId: e.ruleId } : {}),
-            description: e.description,
-          })),
+        r.evidence.slice(0, 3).map((e) => ({
+          layer: r.layer,
+          category: e.category,
+          ...(e.ruleId ? { ruleId: e.ruleId } : {}),
+          description: e.description,
+        })),
       );
 
     const response = await this.provider.classify(

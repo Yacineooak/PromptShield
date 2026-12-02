@@ -5,14 +5,6 @@ packages:
   - benchmark
   - examples/*
 
-# Workspace packages are installed as copies rather than symlinks. Development
-# tooling never reads those copies: TypeScript resolves workspace imports via
-# `paths` (tsconfig.base.json) and Vitest via aliases (vitest.config.ts), so
-# sources are always live. This also keeps installs working on filesystems
-# without symlink support (exFAT/FAT32) when combined with
-# `node-linker=hoisted` — see CONTRIBUTING.md.
-injectWorkspacePackages: true
-
 # pnpm 10 blocks dependency lifecycle scripts by default. Only packages that
 # need a native build/download step are allowed to run them.
 onlyBuiltDependencies:
@@ -20,5 +12,5 @@ onlyBuiltDependencies:
   - onnxruntime-node
   - protobufjs
   - sharp
-  - '@tailwindcss/oxide'
+  - "@tailwindcss/oxide"
   - unrs-resolver

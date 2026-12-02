@@ -68,7 +68,22 @@ Last updated: 2026-12-02.
 | Storage: MemoryStore, RedisStore (Lua atomic ops, timeouts), FallbackStore (circuit breaker), PostgresEventSink (batched, bounded)                                                                   | Implemented; unit-tested with structural fakes. Real Redis/Postgres tests: Phase 5 |                                                   |
 | Rate limiting (fixed window) and usage-anomaly tracking                                                                                                                                              | Implemented, tested                                                                |                                                   |
 
-## Phases 4–8
+## Phase 4 — Framework SDKs
+
+| Feature                                                                                                                                                                           | Status                                            | Evidence                                    |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------- |
+| `@promptshield/openai-compatible`: lenient Zod schemas, role→source mapping with `sourceFor` override, part-precise sanitized write-back, tool-call extraction, bounded SSE codec | Implemented, tested                               | `packages/providers/openai-compatible/test` |
+| Guarded fetch (drop-in `fetch` for OpenAI SDKs): request blocking/redaction, opt-in canary injection, response inspection, tool-call validation                                   | Implemented, tested against mock upstream         |                                             |
+| Guarded SSE stream: re-chunked content via StreamGuard, buffered tool calls validated before release, `content_filter` termination policy, pull-based backpressure                | Implemented, tested                               |                                             |
+| Express middleware (default + custom extraction, request-id propagation, sanitized body, response inspection, fail-closed/open)                                                   | Implemented, tested (supertest)                   | `packages/express/test`                     |
+| Fastify plugin (non-encapsulated, preHandler + onSend)                                                                                                                            | Implemented, tested (`inject`)                    | `packages/fastify/test`                     |
+| NestJS module (`forRoot`/`forRootAsync`), service, guard, interceptor, `@ShieldInspect`, `@SkipShield`                                                                            | Implemented, tested (`@nestjs/testing`)           | `packages/nestjs/test`                      |
+| `@promptshield/embeddings` (transformers.js MiniLM, lazy optional peer)                                                                                                           | Implemented; exercised by the benchmark (Phase 6) |                                             |
+| `promptshield` umbrella (`promptshield`, `/express`, `/fastify`, `/nestjs`, `/openai`, `/embeddings`)                                                                             | Implemented, tested                               |                                             |
+| Builds: dual ESM/CJS + bundled `.d.ts` for all 7 packages; publint clean; ESM and CJS runtime smoke tests                                                                         | Verified locally                                  |                                             |
+| Anthropic / other provider adapters                                                                                                                                               | Not implemented (roadmap)                         |                                             |
+
+## Phases 5–8
 
 Pending — see roadmap. This file is updated at each phase boundary.
 

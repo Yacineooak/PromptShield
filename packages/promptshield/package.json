@@ -1,0 +1,159 @@
+{
+  "name": "promptshield",
+  "version": "0.1.0",
+  "description": "Security middleware for LLM applications: prompt injection, jailbreak, leakage, RAG poisoning, and tool-call protection.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./express": {
+      "import": {
+        "types": "./dist/express.d.ts",
+        "default": "./dist/express.js"
+      },
+      "require": {
+        "types": "./dist/express.d.cts",
+        "default": "./dist/express.cjs"
+      }
+    },
+    "./fastify": {
+      "import": {
+        "types": "./dist/fastify.d.ts",
+        "default": "./dist/fastify.js"
+      },
+      "require": {
+        "types": "./dist/fastify.d.cts",
+        "default": "./dist/fastify.cjs"
+      }
+    },
+    "./nestjs": {
+      "import": {
+        "types": "./dist/nestjs.d.ts",
+        "default": "./dist/nestjs.js"
+      },
+      "require": {
+        "types": "./dist/nestjs.d.cts",
+        "default": "./dist/nestjs.cjs"
+      }
+    },
+    "./openai": {
+      "import": {
+        "types": "./dist/openai.d.ts",
+        "default": "./dist/openai.js"
+      },
+      "require": {
+        "types": "./dist/openai.d.cts",
+        "default": "./dist/openai.cjs"
+      }
+    },
+    "./embeddings": {
+      "import": {
+        "types": "./dist/embeddings.d.ts",
+        "default": "./dist/embeddings.js"
+      },
+      "require": {
+        "types": "./dist/embeddings.d.cts",
+        "default": "./dist/embeddings.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "validate": "publint",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@promptshield/core": "workspace:*",
+    "@promptshield/embeddings": "workspace:*",
+    "@promptshield/express": "workspace:*",
+    "@promptshield/fastify": "workspace:*",
+    "@promptshield/nestjs": "workspace:*",
+    "@promptshield/openai-compatible": "workspace:*"
+  },
+  "peerDependencies": {
+    "@huggingface/transformers": ">=3.0.0",
+    "@nestjs/common": ">=10",
+    "@nestjs/core": ">=10",
+    "express": ">=4.18",
+    "fastify": ">=4.26",
+    "reflect-metadata": ">=0.1.13",
+    "rxjs": ">=7"
+  },
+  "peerDependenciesMeta": {
+    "@huggingface/transformers": {
+      "optional": true
+    },
+    "@nestjs/common": {
+      "optional": true
+    },
+    "@nestjs/core": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "fastify": {
+      "optional": true
+    },
+    "reflect-metadata": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "llm",
+    "security",
+    "prompt-injection",
+    "jailbreak",
+    "guardrails",
+    "ai-security",
+    "rag",
+    "agents",
+    "openai",
+    "express",
+    "nestjs",
+    "fastify"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/promptshield/promptshield.git",
+    "directory": "packages/promptshield"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "express": "^5.3.0",
+    "fastify": "^5.12.8",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  }
+}

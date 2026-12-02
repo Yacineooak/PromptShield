@@ -371,15 +371,13 @@ export class SemanticDetector implements Detector {
       const benignSim = this.useBenign
         ? Math.max(-1, ...index.benign.map((e) => cosine(vec, e.vector)))
         : -1;
-      const top = scored
-        .slice(0, this.topK)
-        .map(({ e, sim }) => ({
-          exemplarId: e.id,
-          category: channelThreat(e.category as ThreatCategory, segment.channel),
-          family: e.family,
-          similarity: round(sim),
-          text: e.text,
-        }));
+      const top = scored.slice(0, this.topK).map(({ e, sim }) => ({
+        exemplarId: e.id,
+        category: channelThreat(e.category as ThreatCategory, segment.channel),
+        family: e.family,
+        similarity: round(sim),
+        text: e.text,
+      }));
       const first = scored[0];
       if (first && first.sim > best.sim)
         best = { sim: first.sim, benign: benignSim, chunk: ci, matches: top };
