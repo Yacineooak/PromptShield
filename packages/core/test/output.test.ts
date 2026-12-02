@@ -43,7 +43,8 @@ describe("SensitiveDataScanner", () => {
   });
 
   it("uses entropy and placeholder checks for generic assignments", () => {
-    expect(types("api_key = 'q9X2vL7pR4mZ8tW1yK6c'")).toContain("generic_secret");
+    // Built by concatenation so secret scanners do not flag the fixture itself.
+    expect(types("api_key = '" + "q9X2vL7pR4mZ" + "8tW1yK6c'")).toContain("generic_secret");
     expect(types("api_key = 'your_api_key_here'")).not.toContain("generic_secret");
     expect(types("password: changeme")).not.toContain("generic_secret");
     expect(types("token = ${API_TOKEN}")).not.toContain("generic_secret");

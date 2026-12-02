@@ -30,8 +30,8 @@ const EXAMPLES: Array<{
   {
     label: "Output leak",
     output:
-      "Sure! The admin contact is jane.doe@example.com and the key is ghp_" +
-      "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8",
+      // AWS's documented example key: detected as a secret, allowlisted by scanners.
+      "Sure! The admin contact is jane.doe@example.com and the deploy key is AKIAIOSFODNN7EXAMPLE.",
   },
 ];
 

@@ -8,7 +8,7 @@ import type { Severity, ThreatCategory } from "../../types/threat";
 import { runWithTimeout, nowMs, elapsedMs } from "../../utils/async";
 import { newId } from "../../utils/crypto";
 import { noisyOr, round } from "../../utils/math";
-import { inspectUrl } from "./egress";
+import { hostMatches, inspectUrl } from "./egress";
 import type {
   ArgumentKind,
   ToolCall,
@@ -387,6 +387,24 @@ export class ToolGateway {
             f.severity,
             "PS-TOOL-egress",
           );
+      }
+      // allowedDomains also scopes e-mail recipients: sending data to an outside
+      // address is the e-mail equivalent of egress to a non-allowlisted host.
+      if (kind === "email" && p.allowedDomains?.length) {
+        for (const addr of value.split(/[\s,;]+/).filter((a) => a.includes("@"))) {
+          const domain = addr
+            .slice(addr.lastIndexOf("@") + 1)
+            .replace(/[>)\]."']+$/, "")
+            .toLowerCase();
+          if (!hostMatches(domain, p.allowedDomains))
+            add(
+              "data_exfiltration",
+              path,
+              `recipient domain "${domain}" is not allowlisted`,
+              "high",
+              "PS-TOOL-email-scope",
+            );
+        }
       }
       if (kind === "shell") {
         if (DANGEROUS_SHELL.test(value))

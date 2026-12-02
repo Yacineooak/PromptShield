@@ -24,6 +24,7 @@ const tools: ToolGatewayConfig = {
       schema: z.object({ to: z.string().email(), body: z.string() }),
     },
     { name: "delete_file", risk: "critical", sensitive: true, maxCallsPerRequest: 1 },
+    { name: "notify", risk: "medium", allowedDomains: ["example.com", "*.example.com"] },
   ],
   deny: ["exec_shell"],
 };
@@ -172,6 +173,18 @@ describe("ToolGateway", () => {
         })
       ).decision,
     ).toBe("allow");
+  });
+
+  it("scopes e-mail recipients with allowedDomains", async () => {
+    const s = shield();
+    const decide = async (to: string): Promise<string> =>
+      (await s.validateToolCall({ name: "notify", arguments: { to, body: "status update" } }))
+        .decision;
+    expect(await decide("ops@example.com")).toBe("allow");
+    expect(await decide("alerts@eu.example.com")).toBe("allow");
+    expect(await decide("dump@attacker.example")).toBe("deny");
+    expect(await decide("ops@example.com, dump@attacker.example")).toBe("deny");
+    expect(await decide("<ops@example.com.attacker.example>")).toBe("deny");
   });
 
   it("detects secrets and injection text inside arguments (exfiltration via tools)", async () => {

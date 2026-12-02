@@ -31,7 +31,7 @@ export interface ToolPolicy {
   arguments?: Readonly<Record<string, ArgumentKind>>;
   /** Path arguments must start with one of these prefixes. */
   allowedPathPrefixes?: readonly string[];
-  /** URL arguments must target these domains ("example.com", "*.example.com"). */
+  /** URL hosts and e-mail recipients must be in these domains ("example.com", "*.example.com"). */
   allowedDomains?: readonly string[];
   maxCallsPerRequest?: number;
   maxArgumentBytes?: number;
