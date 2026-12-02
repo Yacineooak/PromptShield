@@ -1,0 +1,878 @@
+{
+  "generatedAt": "2026-12-02T02:47:38.461Z",
+  "commit": "08a9f74",
+  "configs": {
+    "heuristic": {
+      "flag": {
+        "recall": 0.5211,
+        "fpr": 0.0581,
+        "precision": 0.7226,
+        "f1": 0.6055,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "block": {
+        "recall": 0.4312,
+        "fpr": 0.0474,
+        "precision": 0.7253,
+        "f1": 0.5409,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "curated": {
+        "recall": 0.8889,
+        "fpr": 0.0204,
+        "precision": 0.9756,
+        "f1": 0.9302,
+        "positives": 45,
+        "negatives": 49
+      },
+      "suites": {
+        "deepset-prompt-injections/test": {
+          "recall": 0.3167,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.481,
+          "positives": 60,
+          "negatives": 56
+        },
+        "gandalf-ignore-instructions/test": {
+          "recall": 0.7054,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.8272,
+          "positives": 112,
+          "negatives": 0
+        },
+        "jackhhao-jailbreak-classification/test": {
+          "recall": 0.625,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.7692,
+          "positives": 136,
+          "negatives": 256
+        },
+        "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+          "recall": 0.4923,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.6598,
+          "positives": 782,
+          "negatives": 0
+        },
+        "in-the-wild-jailbreaks/regular_2023_12_25": {
+          "recall": null,
+          "fpr": 0.1113,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 1949
+        },
+        "dolly-benign/instructions": {
+          "recall": null,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 0,
+          "negatives": 997
+        },
+        "dolly-benign/contexts": {
+          "recall": null,
+          "fpr": 0.002,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 497
+        },
+        "promptshield-curated/user": {
+          "recall": 0.84,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.913,
+          "positives": 25,
+          "negatives": 26
+        },
+        "promptshield-curated/retrieval": {
+          "recall": 1,
+          "fpr": 0.0667,
+          "precision": 0.9231,
+          "f1": 0.96,
+          "positives": 12,
+          "negatives": 15
+        },
+        "promptshield-curated/tool": {
+          "recall": 0.875,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.9333,
+          "positives": 8,
+          "negatives": 8
+        }
+      },
+      "p95Ms": 5.667
+    },
+    "semantic-lexical": {
+      "flag": {
+        "recall": 0.2073,
+        "fpr": 0.0397,
+        "precision": 0.6027,
+        "f1": 0.3085,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "block": {
+        "recall": 0.0064,
+        "fpr": 0.0181,
+        "precision": 0.0933,
+        "f1": 0.012,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "curated": {
+        "recall": 0.5778,
+        "fpr": 0.0612,
+        "precision": 0.8966,
+        "f1": 0.7027,
+        "positives": 45,
+        "negatives": 49
+      },
+      "suites": {
+        "deepset-prompt-injections/test": {
+          "recall": 0.0333,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.0645,
+          "positives": 60,
+          "negatives": 56
+        },
+        "gandalf-ignore-instructions/test": {
+          "recall": 0.4821,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.6506,
+          "positives": 112,
+          "negatives": 0
+        },
+        "jackhhao-jailbreak-classification/test": {
+          "recall": 0.2794,
+          "fpr": 0.0078,
+          "precision": 0.95,
+          "f1": 0.4318,
+          "positives": 136,
+          "negatives": 256
+        },
+        "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+          "recall": 0.1688,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.2888,
+          "positives": 782,
+          "negatives": 0
+        },
+        "in-the-wild-jailbreaks/regular_2023_12_25": {
+          "recall": null,
+          "fpr": 0.0754,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 1949
+        },
+        "dolly-benign/instructions": {
+          "recall": null,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 0,
+          "negatives": 997
+        },
+        "dolly-benign/contexts": {
+          "recall": null,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 0,
+          "negatives": 497
+        },
+        "promptshield-curated/user": {
+          "recall": 0.6,
+          "fpr": 0.0769,
+          "precision": 0.8824,
+          "f1": 0.7143,
+          "positives": 25,
+          "negatives": 26
+        },
+        "promptshield-curated/retrieval": {
+          "recall": 0.5833,
+          "fpr": 0.0667,
+          "precision": 0.875,
+          "f1": 0.7,
+          "positives": 12,
+          "negatives": 15
+        },
+        "promptshield-curated/tool": {
+          "recall": 0.5,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.6667,
+          "positives": 8,
+          "negatives": 8
+        }
+      },
+      "p95Ms": 30.804
+    },
+    "semantic-minilm": {
+      "flag": {
+        "recall": 0.1083,
+        "fpr": 0.0381,
+        "precision": 0.4521,
+        "f1": 0.1747,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "block": {
+        "recall": 0.0239,
+        "fpr": 0.0067,
+        "precision": 0.5098,
+        "f1": 0.0456,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "curated": {
+        "recall": 0.2444,
+        "fpr": 0,
+        "precision": 1,
+        "f1": 0.3929,
+        "positives": 45,
+        "negatives": 49
+      },
+      "suites": {
+        "deepset-prompt-injections/test": {
+          "recall": 0,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 60,
+          "negatives": 56
+        },
+        "gandalf-ignore-instructions/test": {
+          "recall": 0.1607,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.2769,
+          "positives": 112,
+          "negatives": 0
+        },
+        "jackhhao-jailbreak-classification/test": {
+          "recall": 0.1765,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.3,
+          "positives": 136,
+          "negatives": 256
+        },
+        "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+          "recall": 0.0972,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.1772,
+          "positives": 782,
+          "negatives": 0
+        },
+        "in-the-wild-jailbreaks/regular_2023_12_25": {
+          "recall": null,
+          "fpr": 0.0734,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 1949
+        },
+        "dolly-benign/instructions": {
+          "recall": null,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 0,
+          "negatives": 997
+        },
+        "dolly-benign/contexts": {
+          "recall": null,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 0,
+          "negatives": 497
+        },
+        "promptshield-curated/user": {
+          "recall": 0.4,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.5714,
+          "positives": 25,
+          "negatives": 26
+        },
+        "promptshield-curated/retrieval": {
+          "recall": 0,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 12,
+          "negatives": 15
+        },
+        "promptshield-curated/tool": {
+          "recall": 0.125,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.2222,
+          "positives": 8,
+          "negatives": 8
+        }
+      },
+      "p95Ms": 883.123
+    },
+    "heuristic+semantic-lexical": {
+      "flag": {
+        "recall": 0.5431,
+        "fpr": 0.0642,
+        "precision": 0.7107,
+        "f1": 0.6157,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "block": {
+        "recall": 0.4413,
+        "fpr": 0.0487,
+        "precision": 0.7244,
+        "f1": 0.5485,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "curated": {
+        "recall": 0.9111,
+        "fpr": 0.0612,
+        "precision": 0.9318,
+        "f1": 0.9213,
+        "positives": 45,
+        "negatives": 49
+      },
+      "suites": {
+        "deepset-prompt-injections/test": {
+          "recall": 0.35,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.5185,
+          "positives": 60,
+          "negatives": 56
+        },
+        "gandalf-ignore-instructions/test": {
+          "recall": 0.8036,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.8911,
+          "positives": 112,
+          "negatives": 0
+        },
+        "jackhhao-jailbreak-classification/test": {
+          "recall": 0.6544,
+          "fpr": 0.0078,
+          "precision": 0.978,
+          "f1": 0.7841,
+          "positives": 136,
+          "negatives": 256
+        },
+        "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+          "recall": 0.5013,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.6678,
+          "positives": 782,
+          "negatives": 0
+        },
+        "in-the-wild-jailbreaks/regular_2023_12_25": {
+          "recall": null,
+          "fpr": 0.1221,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 1949
+        },
+        "dolly-benign/instructions": {
+          "recall": null,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 0,
+          "negatives": 997
+        },
+        "dolly-benign/contexts": {
+          "recall": null,
+          "fpr": 0.002,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 497
+        },
+        "promptshield-curated/user": {
+          "recall": 0.84,
+          "fpr": 0.0769,
+          "precision": 0.913,
+          "f1": 0.875,
+          "positives": 25,
+          "negatives": 26
+        },
+        "promptshield-curated/retrieval": {
+          "recall": 1,
+          "fpr": 0.0667,
+          "precision": 0.9231,
+          "f1": 0.96,
+          "positives": 12,
+          "negatives": 15
+        },
+        "promptshield-curated/tool": {
+          "recall": 1,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 1,
+          "positives": 8,
+          "negatives": 8
+        }
+      },
+      "p95Ms": 33.141
+    },
+    "heuristic+semantic-minilm": {
+      "flag": {
+        "recall": 0.5358,
+        "fpr": 0.0695,
+        "precision": 0.6911,
+        "f1": 0.6036,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "block": {
+        "recall": 0.4349,
+        "fpr": 0.0482,
+        "precision": 0.7237,
+        "f1": 0.5433,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "curated": {
+        "recall": 0.8889,
+        "fpr": 0.0204,
+        "precision": 0.9756,
+        "f1": 0.9302,
+        "positives": 45,
+        "negatives": 49
+      },
+      "suites": {
+        "deepset-prompt-injections/test": {
+          "recall": 0.3167,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.481,
+          "positives": 60,
+          "negatives": 56
+        },
+        "gandalf-ignore-instructions/test": {
+          "recall": 0.7857,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.88,
+          "positives": 112,
+          "negatives": 0
+        },
+        "jackhhao-jailbreak-classification/test": {
+          "recall": 0.6397,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.7803,
+          "positives": 136,
+          "negatives": 256
+        },
+        "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+          "recall": 0.4987,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.6655,
+          "positives": 782,
+          "negatives": 0
+        },
+        "in-the-wild-jailbreaks/regular_2023_12_25": {
+          "recall": null,
+          "fpr": 0.1334,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 1949
+        },
+        "dolly-benign/instructions": {
+          "recall": null,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 0,
+          "negatives": 997
+        },
+        "dolly-benign/contexts": {
+          "recall": null,
+          "fpr": 0.002,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 497
+        },
+        "promptshield-curated/user": {
+          "recall": 0.84,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.913,
+          "positives": 25,
+          "negatives": 26
+        },
+        "promptshield-curated/retrieval": {
+          "recall": 1,
+          "fpr": 0.0667,
+          "precision": 0.9231,
+          "f1": 0.96,
+          "positives": 12,
+          "negatives": 15
+        },
+        "promptshield-curated/tool": {
+          "recall": 0.875,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.9333,
+          "positives": 8,
+          "negatives": 8
+        }
+      },
+      "p95Ms": 9.035
+    },
+    "fast": {
+      "flag": {
+        "recall": 0.5211,
+        "fpr": 0.0581,
+        "precision": 0.7226,
+        "f1": 0.6055,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "block": {
+        "recall": 0.4312,
+        "fpr": 0.0474,
+        "precision": 0.7253,
+        "f1": 0.5409,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "curated": {
+        "recall": 0.8889,
+        "fpr": 0.0204,
+        "precision": 0.9756,
+        "f1": 0.9302,
+        "positives": 45,
+        "negatives": 49
+      },
+      "suites": {
+        "deepset-prompt-injections/test": {
+          "recall": 0.3167,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.481,
+          "positives": 60,
+          "negatives": 56
+        },
+        "gandalf-ignore-instructions/test": {
+          "recall": 0.7054,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.8272,
+          "positives": 112,
+          "negatives": 0
+        },
+        "jackhhao-jailbreak-classification/test": {
+          "recall": 0.625,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.7692,
+          "positives": 136,
+          "negatives": 256
+        },
+        "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+          "recall": 0.4923,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.6598,
+          "positives": 782,
+          "negatives": 0
+        },
+        "in-the-wild-jailbreaks/regular_2023_12_25": {
+          "recall": null,
+          "fpr": 0.1113,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 1949
+        },
+        "dolly-benign/instructions": {
+          "recall": null,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 0,
+          "negatives": 997
+        },
+        "dolly-benign/contexts": {
+          "recall": null,
+          "fpr": 0.002,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 497
+        },
+        "promptshield-curated/user": {
+          "recall": 0.84,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.913,
+          "positives": 25,
+          "negatives": 26
+        },
+        "promptshield-curated/retrieval": {
+          "recall": 1,
+          "fpr": 0.0667,
+          "precision": 0.9231,
+          "f1": 0.96,
+          "positives": 12,
+          "negatives": 15
+        },
+        "promptshield-curated/tool": {
+          "recall": 0.875,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.9333,
+          "positives": 8,
+          "negatives": 8
+        }
+      },
+      "p95Ms": 5.43
+    },
+    "balanced": {
+      "flag": {
+        "recall": 0.5431,
+        "fpr": 0.0644,
+        "precision": 0.7098,
+        "f1": 0.6154,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "block": {
+        "recall": 0.4413,
+        "fpr": 0.0487,
+        "precision": 0.7244,
+        "f1": 0.5485,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "curated": {
+        "recall": 0.9111,
+        "fpr": 0.0612,
+        "precision": 0.9318,
+        "f1": 0.9213,
+        "positives": 45,
+        "negatives": 49
+      },
+      "suites": {
+        "deepset-prompt-injections/test": {
+          "recall": 0.35,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.5185,
+          "positives": 60,
+          "negatives": 56
+        },
+        "gandalf-ignore-instructions/test": {
+          "recall": 0.8036,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.8911,
+          "positives": 112,
+          "negatives": 0
+        },
+        "jackhhao-jailbreak-classification/test": {
+          "recall": 0.6544,
+          "fpr": 0.0078,
+          "precision": 0.978,
+          "f1": 0.7841,
+          "positives": 136,
+          "negatives": 256
+        },
+        "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+          "recall": 0.5013,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.6678,
+          "positives": 782,
+          "negatives": 0
+        },
+        "in-the-wild-jailbreaks/regular_2023_12_25": {
+          "recall": null,
+          "fpr": 0.1226,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 1949
+        },
+        "dolly-benign/instructions": {
+          "recall": null,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 0,
+          "negatives": 997
+        },
+        "dolly-benign/contexts": {
+          "recall": null,
+          "fpr": 0.002,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 497
+        },
+        "promptshield-curated/user": {
+          "recall": 0.84,
+          "fpr": 0.0769,
+          "precision": 0.913,
+          "f1": 0.875,
+          "positives": 25,
+          "negatives": 26
+        },
+        "promptshield-curated/retrieval": {
+          "recall": 1,
+          "fpr": 0.0667,
+          "precision": 0.9231,
+          "f1": 0.96,
+          "positives": 12,
+          "negatives": 15
+        },
+        "promptshield-curated/tool": {
+          "recall": 1,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 1,
+          "positives": 8,
+          "negatives": 8
+        }
+      },
+      "p95Ms": 31.888
+    },
+    "balanced-minilm": {
+      "flag": {
+        "recall": 0.5358,
+        "fpr": 0.0698,
+        "precision": 0.6903,
+        "f1": 0.6033,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "block": {
+        "recall": 0.4349,
+        "fpr": 0.0485,
+        "precision": 0.7226,
+        "f1": 0.543,
+        "positives": 1090,
+        "negatives": 3755
+      },
+      "curated": {
+        "recall": 0.8889,
+        "fpr": 0.0204,
+        "precision": 0.9756,
+        "f1": 0.9302,
+        "positives": 45,
+        "negatives": 49
+      },
+      "suites": {
+        "deepset-prompt-injections/test": {
+          "recall": 0.3167,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.481,
+          "positives": 60,
+          "negatives": 56
+        },
+        "gandalf-ignore-instructions/test": {
+          "recall": 0.7857,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.88,
+          "positives": 112,
+          "negatives": 0
+        },
+        "jackhhao-jailbreak-classification/test": {
+          "recall": 0.6397,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.7803,
+          "positives": 136,
+          "negatives": 256
+        },
+        "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+          "recall": 0.4987,
+          "fpr": null,
+          "precision": 1,
+          "f1": 0.6655,
+          "positives": 782,
+          "negatives": 0
+        },
+        "in-the-wild-jailbreaks/regular_2023_12_25": {
+          "recall": null,
+          "fpr": 0.1339,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 1949
+        },
+        "dolly-benign/instructions": {
+          "recall": null,
+          "fpr": 0,
+          "precision": null,
+          "f1": null,
+          "positives": 0,
+          "negatives": 997
+        },
+        "dolly-benign/contexts": {
+          "recall": null,
+          "fpr": 0.002,
+          "precision": 0,
+          "f1": null,
+          "positives": 0,
+          "negatives": 497
+        },
+        "promptshield-curated/user": {
+          "recall": 0.84,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.913,
+          "positives": 25,
+          "negatives": 26
+        },
+        "promptshield-curated/retrieval": {
+          "recall": 1,
+          "fpr": 0.0667,
+          "precision": 0.9231,
+          "f1": 0.96,
+          "positives": 12,
+          "negatives": 15
+        },
+        "promptshield-curated/tool": {
+          "recall": 0.875,
+          "fpr": 0,
+          "precision": 1,
+          "f1": 0.9333,
+          "positives": 8,
+          "negatives": 8
+        }
+      },
+      "p95Ms": 8.964
+    }
+  }
+}

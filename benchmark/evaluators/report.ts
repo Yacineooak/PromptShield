@@ -52,6 +52,21 @@ export interface ReportInput {
   >;
 }
 
+/**
+ * Notes that qualify the latency table, derived from which configurations
+ * were evaluated. run.ts shares one MiniLM embedding cache across the MiniLM
+ * configurations (deterministic vectors, so accuracy is unaffected).
+ */
+export function latencyNotes(configs: readonly ConfigSummary[]): string[] {
+  const minilm = configs.filter((c) => c.status === "evaluated" && c.id.includes("minilm"));
+  const first = minilm[0];
+  if (minilm.length < 2 || !first) return [];
+  const later = minilm.slice(1).map((c) => `\`${c.id}\``);
+  return [
+    `${later.join(" and ")} reuse the embedding cache filled by \`${first.id}\` (same texts, same deterministic vectors), so their latency excludes most MiniLM inference while their accuracy is unaffected. \`${first.id}\` shows the cost of MiniLM inference on this CPU.`,
+  ];
+}
+
 const pct = (v: number | null | undefined): string =>
   v === null || v === undefined ? "n/a" : `${(v * 100).toFixed(1)}%`;
 const ci = (c: [number, number] | null | undefined): string =>
@@ -186,7 +201,7 @@ export function renderReport(r: ReportInput): string {
   lines.push(
     "## Latency and cost",
     "",
-    "Sequential, single process, warm caches excluded from the first request only. Per-item latency over all evaluation items (inputs up to tens of KB).",
+    "Per-item inspection time, measured sequentially in one process over all evaluation items (inputs up to tens of KB). Excludes network and LLM latency.",
     "",
     "| Configuration | mean | p50 | p95 | p99 | max | Cost / 1k requests |",
     "|---|---|---|---|---|---|---|",
@@ -199,6 +214,7 @@ export function renderReport(r: ReportInput): string {
       );
   }
   lines.push("");
+  for (const note of latencyNotes(r.configs)) lines.push(`> **Note.** ${note}`, "");
 
   lines.push("## Threshold sweep (public sets)", "");
   for (const [id, rows] of Object.entries(r.sweep)) {

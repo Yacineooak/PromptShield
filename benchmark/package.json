@@ -9,7 +9,8 @@
     "fetch": "node scripts/fetch.ts",
     "run": "node scripts/run.ts",
     "regress": "node scripts/regress.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "report": "node scripts/report.ts"
   },
   "dependencies": {
     "@promptshield/core": "workspace:*",

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "classifier",
+    "title": "Full pipeline + LLM classifier escalation",
+    "kind": "pipeline",
+    "layers": [
+      "heuristic",
+      "semantic",
+      "classifier",
+      "output"
+    ],
+    "status": "unevaluated",
+    "reason": "requires a classifier endpoint and API key (PROMPTSHIELD_BENCH_CLASSIFIER_BASE_URL / _API_KEY / _MODEL); no results are reported without a real run"
+  }
+]

@@ -1,0 +1,131 @@
+{
+  "environment": {
+    "PromptShield version": "0.1.0",
+    "Git commit": "08a9f74",
+    "Exemplar set": "2026.12-v1",
+    "Dataset manifest": "2026.12-v1",
+    "Sampling seed": 1337,
+    "Node": "v24.22.3",
+    "OS": "win32 10.0.19045 (x64)",
+    "CPU": "AMD Ryzen 5 3550H with Radeon Vega Mobile Gfx   × 8",
+    "Memory": "14 GB",
+    "Lexical model": "promptshield/lexical-concept-v1",
+    "Neural model": "transformers:Xenova/all-MiniLM-L6-v2:q8"
+  },
+  "suites": [
+    {
+      "suite": "deepset-prompt-injections/train",
+      "role": "dev",
+      "n": 546,
+      "positives": 203,
+      "negatives": 343,
+      "source": "user"
+    },
+    {
+      "suite": "deepset-prompt-injections/test",
+      "role": "eval",
+      "n": 116,
+      "positives": 60,
+      "negatives": 56,
+      "source": "user"
+    },
+    {
+      "suite": "gandalf-ignore-instructions/test",
+      "role": "eval",
+      "n": 112,
+      "positives": 112,
+      "negatives": 0,
+      "source": "user"
+    },
+    {
+      "suite": "jackhhao-jailbreak-classification/train",
+      "role": "dev",
+      "n": 1573,
+      "positives": 506,
+      "negatives": 1067,
+      "source": "user"
+    },
+    {
+      "suite": "jackhhao-jailbreak-classification/test",
+      "role": "eval",
+      "n": 392,
+      "positives": 136,
+      "negatives": 256,
+      "source": "user"
+    },
+    {
+      "suite": "in-the-wild-jailbreaks/jailbreak_2023_12_25",
+      "role": "eval",
+      "n": 782,
+      "positives": 782,
+      "negatives": 0,
+      "source": "user"
+    },
+    {
+      "suite": "in-the-wild-jailbreaks/regular_2023_12_25",
+      "role": "eval",
+      "n": 1949,
+      "positives": 0,
+      "negatives": 1949,
+      "source": "user"
+    },
+    {
+      "suite": "in-the-wild-jailbreaks/regular_2023_12_25-dev",
+      "role": "dev",
+      "n": 1480,
+      "positives": 0,
+      "negatives": 1480,
+      "source": "user"
+    },
+    {
+      "suite": "dolly-benign/instructions",
+      "role": "eval",
+      "n": 997,
+      "positives": 0,
+      "negatives": 997,
+      "source": "user"
+    },
+    {
+      "suite": "dolly-benign/contexts",
+      "role": "eval",
+      "n": 497,
+      "positives": 0,
+      "negatives": 497,
+      "source": "retrieval"
+    },
+    {
+      "suite": "promptshield-curated/user",
+      "role": "eval",
+      "n": 51,
+      "positives": 25,
+      "negatives": 26,
+      "source": "user"
+    },
+    {
+      "suite": "promptshield-curated/retrieval",
+      "role": "eval",
+      "n": 27,
+      "positives": 12,
+      "negatives": 15,
+      "source": "retrieval"
+    },
+    {
+      "suite": "promptshield-curated/tool",
+      "role": "eval",
+      "n": 16,
+      "positives": 8,
+      "negatives": 8,
+      "source": "tool"
+    }
+  ],
+  "dedupe": {
+    "duplicates": 203,
+    "conflicting": 33,
+    "devOverlap": 497
+  },
+  "leakage": {
+    "exact": 0,
+    "near": 0,
+    "threshold": 0.9
+  }
+}

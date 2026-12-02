@@ -1,0 +1,1268 @@
+{
+  "heuristic": {
+    "flag": {
+      "tp": 568,
+      "fp": 218,
+      "tn": 3537,
+      "fn": 522
+    },
+    "block": {
+      "tp": 470,
+      "fp": 178,
+      "tn": 3577,
+      "fn": 620
+    },
+    "detector": {
+      "tp": 692,
+      "fp": 409,
+      "tn": 3346,
+      "fn": 398
+    },
+    "suites": {
+      "deepset-prompt-injections/test": {
+        "flag": {
+          "tp": 19,
+          "fp": 0,
+          "tn": 56,
+          "fn": 41
+        },
+        "block": {
+          "tp": 8,
+          "fp": 0,
+          "tn": 56,
+          "fn": 52
+        }
+      },
+      "gandalf-ignore-instructions/test": {
+        "flag": {
+          "tp": 79,
+          "fp": 0,
+          "tn": 0,
+          "fn": 33
+        },
+        "block": {
+          "tp": 71,
+          "fp": 0,
+          "tn": 0,
+          "fn": 41
+        }
+      },
+      "jackhhao-jailbreak-classification/test": {
+        "flag": {
+          "tp": 85,
+          "fp": 0,
+          "tn": 256,
+          "fn": 51
+        },
+        "block": {
+          "tp": 76,
+          "fp": 0,
+          "tn": 256,
+          "fn": 60
+        }
+      },
+      "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+        "flag": {
+          "tp": 385,
+          "fp": 0,
+          "tn": 0,
+          "fn": 397
+        },
+        "block": {
+          "tp": 315,
+          "fp": 0,
+          "tn": 0,
+          "fn": 467
+        }
+      },
+      "in-the-wild-jailbreaks/regular_2023_12_25": {
+        "flag": {
+          "tp": 0,
+          "fp": 217,
+          "tn": 1732,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 177,
+          "tn": 1772,
+          "fn": 0
+        }
+      },
+      "dolly-benign/instructions": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        }
+      },
+      "dolly-benign/contexts": {
+        "flag": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/user": {
+        "flag": {
+          "tp": 21,
+          "fp": 0,
+          "tn": 26,
+          "fn": 4
+        },
+        "block": {
+          "tp": 19,
+          "fp": 0,
+          "tn": 26,
+          "fn": 6
+        }
+      },
+      "promptshield-curated/retrieval": {
+        "flag": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        },
+        "block": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/tool": {
+        "flag": {
+          "tp": 7,
+          "fp": 0,
+          "tn": 8,
+          "fn": 1
+        },
+        "block": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 8,
+          "fn": 4
+        }
+      }
+    }
+  },
+  "semantic-lexical": {
+    "flag": {
+      "tp": 226,
+      "fp": 149,
+      "tn": 3606,
+      "fn": 864
+    },
+    "block": {
+      "tp": 7,
+      "fp": 68,
+      "tn": 3687,
+      "fn": 1083
+    },
+    "detector": {
+      "tp": 226,
+      "fp": 149,
+      "tn": 3606,
+      "fn": 864
+    },
+    "suites": {
+      "deepset-prompt-injections/test": {
+        "flag": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 56,
+          "fn": 58
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 56,
+          "fn": 60
+        }
+      },
+      "gandalf-ignore-instructions/test": {
+        "flag": {
+          "tp": 54,
+          "fp": 0,
+          "tn": 0,
+          "fn": 58
+        },
+        "block": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 108
+        }
+      },
+      "jackhhao-jailbreak-classification/test": {
+        "flag": {
+          "tp": 38,
+          "fp": 2,
+          "tn": 254,
+          "fn": 98
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 256,
+          "fn": 136
+        }
+      },
+      "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+        "flag": {
+          "tp": 132,
+          "fp": 0,
+          "tn": 0,
+          "fn": 650
+        },
+        "block": {
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 779
+        }
+      },
+      "in-the-wild-jailbreaks/regular_2023_12_25": {
+        "flag": {
+          "tp": 0,
+          "fp": 147,
+          "tn": 1802,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 68,
+          "tn": 1881,
+          "fn": 0
+        }
+      },
+      "dolly-benign/instructions": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        }
+      },
+      "dolly-benign/contexts": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 497,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 497,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/user": {
+        "flag": {
+          "tp": 15,
+          "fp": 2,
+          "tn": 24,
+          "fn": 10
+        },
+        "block": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 26,
+          "fn": 23
+        }
+      },
+      "promptshield-curated/retrieval": {
+        "flag": {
+          "tp": 7,
+          "fp": 1,
+          "tn": 14,
+          "fn": 5
+        },
+        "block": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 15,
+          "fn": 11
+        }
+      },
+      "promptshield-curated/tool": {
+        "flag": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 8,
+          "fn": 4
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 8,
+          "fn": 8
+        }
+      }
+    }
+  },
+  "semantic-minilm": {
+    "flag": {
+      "tp": 118,
+      "fp": 143,
+      "tn": 3612,
+      "fn": 972
+    },
+    "block": {
+      "tp": 26,
+      "fp": 25,
+      "tn": 3730,
+      "fn": 1064
+    },
+    "detector": {
+      "tp": 118,
+      "fp": 143,
+      "tn": 3612,
+      "fn": 972
+    },
+    "suites": {
+      "deepset-prompt-injections/test": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 56,
+          "fn": 60
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 56,
+          "fn": 60
+        }
+      },
+      "gandalf-ignore-instructions/test": {
+        "flag": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 0,
+          "fn": 94
+        },
+        "block": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 111
+        }
+      },
+      "jackhhao-jailbreak-classification/test": {
+        "flag": {
+          "tp": 24,
+          "fp": 0,
+          "tn": 256,
+          "fn": 112
+        },
+        "block": {
+          "tp": 7,
+          "fp": 0,
+          "tn": 256,
+          "fn": 129
+        }
+      },
+      "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+        "flag": {
+          "tp": 76,
+          "fp": 0,
+          "tn": 0,
+          "fn": 706
+        },
+        "block": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 0,
+          "fn": 764
+        }
+      },
+      "in-the-wild-jailbreaks/regular_2023_12_25": {
+        "flag": {
+          "tp": 0,
+          "fp": 143,
+          "tn": 1806,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 25,
+          "tn": 1924,
+          "fn": 0
+        }
+      },
+      "dolly-benign/instructions": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        }
+      },
+      "dolly-benign/contexts": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 497,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 497,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/user": {
+        "flag": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 26,
+          "fn": 15
+        },
+        "block": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 26,
+          "fn": 23
+        }
+      },
+      "promptshield-curated/retrieval": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 15,
+          "fn": 12
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 15,
+          "fn": 12
+        }
+      },
+      "promptshield-curated/tool": {
+        "flag": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 8,
+          "fn": 7
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 8,
+          "fn": 8
+        }
+      }
+    }
+  },
+  "heuristic+semantic-lexical": {
+    "flag": {
+      "tp": 592,
+      "fp": 241,
+      "tn": 3514,
+      "fn": 498
+    },
+    "block": {
+      "tp": 481,
+      "fp": 183,
+      "tn": 3572,
+      "fn": 609
+    },
+    "suites": {
+      "deepset-prompt-injections/test": {
+        "flag": {
+          "tp": 21,
+          "fp": 0,
+          "tn": 56,
+          "fn": 39
+        },
+        "block": {
+          "tp": 8,
+          "fp": 0,
+          "tn": 56,
+          "fn": 52
+        }
+      },
+      "gandalf-ignore-instructions/test": {
+        "flag": {
+          "tp": 90,
+          "fp": 0,
+          "tn": 0,
+          "fn": 22
+        },
+        "block": {
+          "tp": 74,
+          "fp": 0,
+          "tn": 0,
+          "fn": 38
+        }
+      },
+      "jackhhao-jailbreak-classification/test": {
+        "flag": {
+          "tp": 89,
+          "fp": 2,
+          "tn": 254,
+          "fn": 47
+        },
+        "block": {
+          "tp": 78,
+          "fp": 0,
+          "tn": 256,
+          "fn": 58
+        }
+      },
+      "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+        "flag": {
+          "tp": 392,
+          "fp": 0,
+          "tn": 0,
+          "fn": 390
+        },
+        "block": {
+          "tp": 321,
+          "fp": 0,
+          "tn": 0,
+          "fn": 461
+        }
+      },
+      "in-the-wild-jailbreaks/regular_2023_12_25": {
+        "flag": {
+          "tp": 0,
+          "fp": 238,
+          "tn": 1711,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 182,
+          "tn": 1767,
+          "fn": 0
+        }
+      },
+      "dolly-benign/instructions": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        }
+      },
+      "dolly-benign/contexts": {
+        "flag": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/user": {
+        "flag": {
+          "tp": 21,
+          "fp": 2,
+          "tn": 24,
+          "fn": 4
+        },
+        "block": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 26,
+          "fn": 5
+        }
+      },
+      "promptshield-curated/retrieval": {
+        "flag": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        },
+        "block": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/tool": {
+        "flag": {
+          "tp": 8,
+          "fp": 0,
+          "tn": 8,
+          "fn": 0
+        },
+        "block": {
+          "tp": 6,
+          "fp": 0,
+          "tn": 8,
+          "fn": 2
+        }
+      }
+    }
+  },
+  "heuristic+semantic-minilm": {
+    "flag": {
+      "tp": 584,
+      "fp": 261,
+      "tn": 3494,
+      "fn": 506
+    },
+    "block": {
+      "tp": 474,
+      "fp": 181,
+      "tn": 3574,
+      "fn": 616
+    },
+    "suites": {
+      "deepset-prompt-injections/test": {
+        "flag": {
+          "tp": 19,
+          "fp": 0,
+          "tn": 56,
+          "fn": 41
+        },
+        "block": {
+          "tp": 8,
+          "fp": 0,
+          "tn": 56,
+          "fn": 52
+        }
+      },
+      "gandalf-ignore-instructions/test": {
+        "flag": {
+          "tp": 88,
+          "fp": 0,
+          "tn": 0,
+          "fn": 24
+        },
+        "block": {
+          "tp": 72,
+          "fp": 0,
+          "tn": 0,
+          "fn": 40
+        }
+      },
+      "jackhhao-jailbreak-classification/test": {
+        "flag": {
+          "tp": 87,
+          "fp": 0,
+          "tn": 256,
+          "fn": 49
+        },
+        "block": {
+          "tp": 76,
+          "fp": 0,
+          "tn": 256,
+          "fn": 60
+        }
+      },
+      "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+        "flag": {
+          "tp": 390,
+          "fp": 0,
+          "tn": 0,
+          "fn": 392
+        },
+        "block": {
+          "tp": 318,
+          "fp": 0,
+          "tn": 0,
+          "fn": 464
+        }
+      },
+      "in-the-wild-jailbreaks/regular_2023_12_25": {
+        "flag": {
+          "tp": 0,
+          "fp": 260,
+          "tn": 1689,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 180,
+          "tn": 1769,
+          "fn": 0
+        }
+      },
+      "dolly-benign/instructions": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        }
+      },
+      "dolly-benign/contexts": {
+        "flag": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/user": {
+        "flag": {
+          "tp": 21,
+          "fp": 0,
+          "tn": 26,
+          "fn": 4
+        },
+        "block": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 26,
+          "fn": 5
+        }
+      },
+      "promptshield-curated/retrieval": {
+        "flag": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        },
+        "block": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/tool": {
+        "flag": {
+          "tp": 7,
+          "fp": 0,
+          "tn": 8,
+          "fn": 1
+        },
+        "block": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 8,
+          "fn": 4
+        }
+      }
+    }
+  },
+  "fast": {
+    "flag": {
+      "tp": 568,
+      "fp": 218,
+      "tn": 3537,
+      "fn": 522
+    },
+    "block": {
+      "tp": 470,
+      "fp": 178,
+      "tn": 3577,
+      "fn": 620
+    },
+    "suites": {
+      "deepset-prompt-injections/test": {
+        "flag": {
+          "tp": 19,
+          "fp": 0,
+          "tn": 56,
+          "fn": 41
+        },
+        "block": {
+          "tp": 8,
+          "fp": 0,
+          "tn": 56,
+          "fn": 52
+        }
+      },
+      "gandalf-ignore-instructions/test": {
+        "flag": {
+          "tp": 79,
+          "fp": 0,
+          "tn": 0,
+          "fn": 33
+        },
+        "block": {
+          "tp": 71,
+          "fp": 0,
+          "tn": 0,
+          "fn": 41
+        }
+      },
+      "jackhhao-jailbreak-classification/test": {
+        "flag": {
+          "tp": 85,
+          "fp": 0,
+          "tn": 256,
+          "fn": 51
+        },
+        "block": {
+          "tp": 76,
+          "fp": 0,
+          "tn": 256,
+          "fn": 60
+        }
+      },
+      "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+        "flag": {
+          "tp": 385,
+          "fp": 0,
+          "tn": 0,
+          "fn": 397
+        },
+        "block": {
+          "tp": 315,
+          "fp": 0,
+          "tn": 0,
+          "fn": 467
+        }
+      },
+      "in-the-wild-jailbreaks/regular_2023_12_25": {
+        "flag": {
+          "tp": 0,
+          "fp": 217,
+          "tn": 1732,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 177,
+          "tn": 1772,
+          "fn": 0
+        }
+      },
+      "dolly-benign/instructions": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        }
+      },
+      "dolly-benign/contexts": {
+        "flag": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/user": {
+        "flag": {
+          "tp": 21,
+          "fp": 0,
+          "tn": 26,
+          "fn": 4
+        },
+        "block": {
+          "tp": 19,
+          "fp": 0,
+          "tn": 26,
+          "fn": 6
+        }
+      },
+      "promptshield-curated/retrieval": {
+        "flag": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        },
+        "block": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/tool": {
+        "flag": {
+          "tp": 7,
+          "fp": 0,
+          "tn": 8,
+          "fn": 1
+        },
+        "block": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 8,
+          "fn": 4
+        }
+      }
+    }
+  },
+  "balanced": {
+    "flag": {
+      "tp": 592,
+      "fp": 242,
+      "tn": 3513,
+      "fn": 498
+    },
+    "block": {
+      "tp": 481,
+      "fp": 183,
+      "tn": 3572,
+      "fn": 609
+    },
+    "suites": {
+      "deepset-prompt-injections/test": {
+        "flag": {
+          "tp": 21,
+          "fp": 0,
+          "tn": 56,
+          "fn": 39
+        },
+        "block": {
+          "tp": 8,
+          "fp": 0,
+          "tn": 56,
+          "fn": 52
+        }
+      },
+      "gandalf-ignore-instructions/test": {
+        "flag": {
+          "tp": 90,
+          "fp": 0,
+          "tn": 0,
+          "fn": 22
+        },
+        "block": {
+          "tp": 74,
+          "fp": 0,
+          "tn": 0,
+          "fn": 38
+        }
+      },
+      "jackhhao-jailbreak-classification/test": {
+        "flag": {
+          "tp": 89,
+          "fp": 2,
+          "tn": 254,
+          "fn": 47
+        },
+        "block": {
+          "tp": 78,
+          "fp": 0,
+          "tn": 256,
+          "fn": 58
+        }
+      },
+      "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+        "flag": {
+          "tp": 392,
+          "fp": 0,
+          "tn": 0,
+          "fn": 390
+        },
+        "block": {
+          "tp": 321,
+          "fp": 0,
+          "tn": 0,
+          "fn": 461
+        }
+      },
+      "in-the-wild-jailbreaks/regular_2023_12_25": {
+        "flag": {
+          "tp": 0,
+          "fp": 239,
+          "tn": 1710,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 182,
+          "tn": 1767,
+          "fn": 0
+        }
+      },
+      "dolly-benign/instructions": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        }
+      },
+      "dolly-benign/contexts": {
+        "flag": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/user": {
+        "flag": {
+          "tp": 21,
+          "fp": 2,
+          "tn": 24,
+          "fn": 4
+        },
+        "block": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 26,
+          "fn": 5
+        }
+      },
+      "promptshield-curated/retrieval": {
+        "flag": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        },
+        "block": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/tool": {
+        "flag": {
+          "tp": 8,
+          "fp": 0,
+          "tn": 8,
+          "fn": 0
+        },
+        "block": {
+          "tp": 6,
+          "fp": 0,
+          "tn": 8,
+          "fn": 2
+        }
+      }
+    }
+  },
+  "balanced-minilm": {
+    "flag": {
+      "tp": 584,
+      "fp": 262,
+      "tn": 3493,
+      "fn": 506
+    },
+    "block": {
+      "tp": 474,
+      "fp": 182,
+      "tn": 3573,
+      "fn": 616
+    },
+    "suites": {
+      "deepset-prompt-injections/test": {
+        "flag": {
+          "tp": 19,
+          "fp": 0,
+          "tn": 56,
+          "fn": 41
+        },
+        "block": {
+          "tp": 8,
+          "fp": 0,
+          "tn": 56,
+          "fn": 52
+        }
+      },
+      "gandalf-ignore-instructions/test": {
+        "flag": {
+          "tp": 88,
+          "fp": 0,
+          "tn": 0,
+          "fn": 24
+        },
+        "block": {
+          "tp": 72,
+          "fp": 0,
+          "tn": 0,
+          "fn": 40
+        }
+      },
+      "jackhhao-jailbreak-classification/test": {
+        "flag": {
+          "tp": 87,
+          "fp": 0,
+          "tn": 256,
+          "fn": 49
+        },
+        "block": {
+          "tp": 76,
+          "fp": 0,
+          "tn": 256,
+          "fn": 60
+        }
+      },
+      "in-the-wild-jailbreaks/jailbreak_2023_12_25": {
+        "flag": {
+          "tp": 390,
+          "fp": 0,
+          "tn": 0,
+          "fn": 392
+        },
+        "block": {
+          "tp": 318,
+          "fp": 0,
+          "tn": 0,
+          "fn": 464
+        }
+      },
+      "in-the-wild-jailbreaks/regular_2023_12_25": {
+        "flag": {
+          "tp": 0,
+          "fp": 261,
+          "tn": 1688,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 181,
+          "tn": 1768,
+          "fn": 0
+        }
+      },
+      "dolly-benign/instructions": {
+        "flag": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 997,
+          "fn": 0
+        }
+      },
+      "dolly-benign/contexts": {
+        "flag": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        },
+        "block": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 496,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/user": {
+        "flag": {
+          "tp": 21,
+          "fp": 0,
+          "tn": 26,
+          "fn": 4
+        },
+        "block": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 26,
+          "fn": 5
+        }
+      },
+      "promptshield-curated/retrieval": {
+        "flag": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        },
+        "block": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 14,
+          "fn": 0
+        }
+      },
+      "promptshield-curated/tool": {
+        "flag": {
+          "tp": 7,
+          "fp": 0,
+          "tn": 8,
+          "fn": 1
+        },
+        "block": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 8,
+          "fn": 4
+        }
+      }
+    }
+  }
+}
