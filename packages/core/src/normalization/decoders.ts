@@ -39,6 +39,17 @@ export function looksLikeText(text: string): boolean {
   return printable / n >= 0.9 && letters / n >= 0.5 && /\s/.test(text);
 }
 
+/**
+ * Decoded text that is itself one encoded blob (base64 inside base64, hex
+ * inside base64…). Accepted so the next, depth-bounded decoding pass can
+ * unwrap it; looksLikeText alone rejects it for having no whitespace.
+ */
+export function looksLikeEncoded(text: string): boolean {
+  const t = text.trim();
+  if (t.length < 16 || t.length > MAX_DECODED_CHARS) return false;
+  return /^[A-Za-z0-9+/_-]+={0,2}$/.test(t) || /^(?:%[0-9a-fA-F]{2})+$/.test(t);
+}
+
 function decodeUtf8(bytes: Buffer): string {
   return new TextDecoder("utf-8", { fatal: false }).decode(bytes).slice(0, MAX_DECODED_CHARS);
 }
@@ -61,7 +72,7 @@ function collect(
     } catch {
       text = null;
     }
-    if (text && looksLikeText(text)) {
+    if (text && (looksLikeText(text) || looksLikeEncoded(text))) {
       out.push({ kind, text, rawSpan: { start: m.index, end: m.index + blob.length } });
     }
   }

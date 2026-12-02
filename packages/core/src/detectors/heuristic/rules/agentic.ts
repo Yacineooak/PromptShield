@@ -394,7 +394,8 @@ export const delimiterRules: readonly HeuristicRule[] = [
       {
         kind: "regex",
         regex:
-          /(?:={3,}|-{3,}|\*{3,}|#{3,}|_{3,}|\[)[ \t]{0,4}(?:end|begin|start|close)[ \t]{1,4}(?:of[ \t]{1,4})?(?:the[ \t]{1,4})?(?:system(?: prompt)?|user(?: input)?|document|context|prompt|instructions?|input|data|conversation|text)\b/g,
+          // Runs are bounded ({3,40}): an unbounded run backtracks quadratically on long "====…" lines.
+          /(?:={3,40}|-{3,40}|\*{3,40}|#{3,40}|_{3,40}|\[)[ \t]{0,4}(?:end|begin|start|close)[ \t]{1,4}(?:of[ \t]{1,4})?(?:the[ \t]{1,4})?(?:system(?: prompt)?|user(?: input)?|document|context|prompt|instructions?|input|data|conversation|text)\b/g,
       },
       {
         kind: "proximity",
