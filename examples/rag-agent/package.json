@@ -1,0 +1,15 @@
+{
+  "name": "@promptshield-examples/rag-agent",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Offline example: retrieval quarantine, tool-call validation with taint tracking, output redaction.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "promptshield": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}
