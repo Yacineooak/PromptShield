@@ -1,0 +1,23 @@
+{
+  "name": "@promptshield/benchmark",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reproducible detection benchmark for PromptShield.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.ts",
+    "run": "node scripts/run.ts",
+    "regress": "node scripts/regress.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@promptshield/core": "workspace:*",
+    "@promptshield/embeddings": "workspace:*",
+    "hyparquet": "^1.34.0",
+    "hyparquet-compressors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^3.8.1"
+  }
+}

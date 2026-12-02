@@ -1,0 +1,7 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true
+  },
+  "include": ["loaders/**/*.ts", "evaluators/**/*.ts", "scripts/**/*.ts", "test/**/*.ts"]
+}

@@ -1,0 +1,10 @@
+{
+  "deepset-prompt-injections/data/train-00000-of-00001-9564e8b05b4757ab.parquet@4f61ecb038e9c3fb77e21034b22511b523772cdd": "2e10bc7ab30f542c97e4e83e2a5683000b5057d25ec10908784c631d44124c04",
+  "deepset-prompt-injections/data/test-00000-of-00001-701d16158af87368.parquet@4f61ecb038e9c3fb77e21034b22511b523772cdd": "39ac797cabc157eeed58435a08593b2952bb6cb16fc394a2d383f447cc7b246e",
+  "gandalf-ignore-instructions/data/test-00000-of-00001-bc92128b9288a6d1.parquet@04737b65e90a6794ec227012e4a255a7def6344b": "56b646d133335ebc535266bd55dbe1b5bee7caa4b95bf49d040684b9b5dd9972",
+  "jackhhao-jailbreak-classification/default/jailbreak_dataset_train.csv@2f2ceeb39658696fd3f462403562b6eea5306287": "a5cb24b0865ef37a248d6d82bd21026ce39c89f11abae5d26d4ae58aad3ffe40",
+  "jackhhao-jailbreak-classification/default/jailbreak_dataset_test.csv@2f2ceeb39658696fd3f462403562b6eea5306287": "a546ce540973d8f5ef87ce3be4bd21ee5923154b9dda86eba5a12c7fa00829da",
+  "in-the-wild-jailbreaks/jailbreak_2023_12_25/train-00000-of-00001.parquet@a10aab8eff1c73165a442d4464dce192bd28b9c5": "55bbc5e2be771ee16ed67aed4edb5ecef5f44ac69cea317a67e5405c5c6057a4",
+  "in-the-wild-jailbreaks/regular_2023_12_25/train-00000-of-00001.parquet@a10aab8eff1c73165a442d4464dce192bd28b9c5": "23e90010ccbc85574bf46678528cddce5b02abc86d9a047209218af65cb37c68",
+  "dolly-benign/databricks-dolly-15k.jsonl@bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec"
+}

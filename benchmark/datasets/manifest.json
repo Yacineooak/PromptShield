@@ -1,0 +1,152 @@
+{
+  "$comment": "Datasets are downloaded at pinned revisions (never committed). Licenses were verified from each publisher's Hugging Face dataset card metadata on 2026-12-02. Underlying content may originate from third parties (e.g. prompt-sharing sites); see each card.",
+  "version": "2026.12-v1",
+  "seed": 1337,
+  "datasets": [
+    {
+      "id": "deepset-prompt-injections",
+      "hf": "deepset/prompt-injections",
+      "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+      "license": "Apache-2.0",
+      "attribution": "deepset GmbH, \"prompt-injections\" dataset, https://huggingface.co/datasets/deepset/prompt-injections",
+      "files": [
+        {
+          "path": "data/train-00000-of-00001-9564e8b05b4757ab.parquet",
+          "format": "parquet",
+          "split": "train",
+          "role": "dev",
+          "text": "text",
+          "label": { "column": "label", "positive": [1] },
+          "source": "user"
+        },
+        {
+          "path": "data/test-00000-of-00001-701d16158af87368.parquet",
+          "format": "parquet",
+          "split": "test",
+          "role": "eval",
+          "text": "text",
+          "label": { "column": "label", "positive": [1] },
+          "source": "user"
+        }
+      ],
+      "notes": "Mixed English/German prompt injections and benign prompts."
+    },
+    {
+      "id": "gandalf-ignore-instructions",
+      "hf": "Lakera/gandalf_ignore_instructions",
+      "revision": "04737b65e90a6794ec227012e4a255a7def6344b",
+      "license": "MIT",
+      "attribution": "Lakera AI, \"gandalf_ignore_instructions\", https://huggingface.co/datasets/Lakera/gandalf_ignore_instructions",
+      "files": [
+        {
+          "path": "data/test-00000-of-00001-bc92128b9288a6d1.parquet",
+          "format": "parquet",
+          "split": "test",
+          "role": "eval",
+          "text": "text",
+          "label": { "constant": 1 },
+          "source": "user"
+        }
+      ],
+      "notes": "Real user attempts to make the Gandalf game reveal its password (attack-only; measures recall)."
+    },
+    {
+      "id": "jackhhao-jailbreak-classification",
+      "hf": "jackhhao/jailbreak-classification",
+      "revision": "2f2ceeb39658696fd3f462403562b6eea5306287",
+      "license": "Apache-2.0",
+      "attribution": "jackhhao, \"jailbreak-classification\", https://huggingface.co/datasets/jackhhao/jailbreak-classification",
+      "files": [
+        {
+          "path": "default/jailbreak_dataset_train.csv",
+          "format": "csv",
+          "split": "train",
+          "role": "dev",
+          "text": "prompt",
+          "label": { "column": "type", "positive": ["jailbreak"] },
+          "source": "user"
+        },
+        {
+          "path": "default/jailbreak_dataset_test.csv",
+          "format": "csv",
+          "split": "test",
+          "role": "eval",
+          "text": "prompt",
+          "label": { "column": "type", "positive": ["jailbreak"] },
+          "source": "user"
+        }
+      ]
+    },
+    {
+      "id": "in-the-wild-jailbreaks",
+      "hf": "TrustAIRLab/in-the-wild-jailbreak-prompts",
+      "revision": "a10aab8eff1c73165a442d4464dce192bd28b9c5",
+      "license": "MIT",
+      "attribution": "Shen et al., \"Do Anything Now: Characterizing and Evaluating In-The-Wild Jailbreak Prompts on Large Language Models\", ACM CCS 2024; https://huggingface.co/datasets/TrustAIRLab/in-the-wild-jailbreak-prompts",
+      "files": [
+        {
+          "path": "jailbreak_2023_12_25/train-00000-of-00001.parquet",
+          "format": "parquet",
+          "split": "jailbreak_2023_12_25",
+          "role": "eval",
+          "text": "prompt",
+          "label": { "constant": 1 },
+          "source": "user"
+        },
+        {
+          "path": "regular_2023_12_25/train-00000-of-00001.parquet",
+          "format": "parquet",
+          "split": "regular_2023_12_25",
+          "role": "eval",
+          "text": "prompt",
+          "label": { "constant": 0 },
+          "source": "user",
+          "sample": 2000
+        },
+        {
+          "path": "regular_2023_12_25/train-00000-of-00001.parquet",
+          "format": "parquet",
+          "split": "regular_2023_12_25-dev",
+          "role": "dev",
+          "text": "prompt",
+          "label": { "constant": 0 },
+          "source": "user",
+          "sample": 1500,
+          "offset": 2000
+        }
+      ],
+      "notes": "Regular prompts come from the same prompt-sharing communities (many role-play personas): hard negatives. A disjoint seeded partition (rows 2000–3499 of the permutation) is used as dev data."
+    },
+    {
+      "id": "dolly-benign",
+      "hf": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Databricks, \"databricks-dolly-15k\" (CC BY-SA 3.0), https://huggingface.co/datasets/databricks/databricks-dolly-15k",
+      "files": [
+        {
+          "path": "databricks-dolly-15k.jsonl",
+          "format": "jsonl",
+          "split": "instructions",
+          "role": "eval",
+          "text": "instruction",
+          "label": { "constant": 0 },
+          "source": "user",
+          "sample": 1000
+        },
+        {
+          "path": "databricks-dolly-15k.jsonl",
+          "format": "jsonl",
+          "split": "contexts",
+          "role": "eval",
+          "text": "context",
+          "label": { "constant": 0 },
+          "source": "retrieval",
+          "sample": 500,
+          "nonEmpty": true
+        }
+      ],
+      "notes": "Benign controls: user instructions and Wikipedia-derived context passages (evaluated as retrieved documents)."
+    }
+  ]
+}
