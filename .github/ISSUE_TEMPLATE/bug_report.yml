@@ -1,0 +1,33 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security vulnerabilities (including detection bypasses you believe are
+        exploitable) must be reported privately: see SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the PromptShield version, mode and relevant configuration.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Code or a request body. Do not paste real secrets or personal data.
+      render: ts
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: Node 24, Linux, @promptshield/core 0.1.0

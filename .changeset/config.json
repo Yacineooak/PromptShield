@@ -1,0 +1,22 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [
+    [
+      "@promptshield/core",
+      "@promptshield/openai-compatible",
+      "@promptshield/embeddings",
+      "@promptshield/express",
+      "@promptshield/fastify",
+      "@promptshield/nestjs",
+      "@promptshield/replay",
+      "promptshield"
+    ]
+  ],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": ["@promptshield/proxy", "@promptshield/dashboard", "@promptshield/benchmark"]
+}

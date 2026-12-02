@@ -1,0 +1,120 @@
+# Continuous integration: every pull request and every push to main.
+# Third-party actions are pinned to commit SHAs (tag in the trailing comment);
+# Dependabot keeps them current.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  quality:
+    name: Typecheck, lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      # --frozen-lockfile doubles as lockfile validation: CI fails if
+      # package.json and pnpm-lock.yaml disagree.
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Libraries resolve each other from source via tsconfig paths, but the
+      # dashboard consumes built packages, so build before typecheck and lint.
+      - name: Build packages
+        run: pnpm build:packages
+
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Unit tests
+        run: pnpm test:unit
+      - name: Integration tests
+        run: pnpm test:integration
+      - name: Adversarial tests (ReDoS, evasion, fuzzing)
+        run: pnpm test:adversarial
+
+      - name: Validate package exports (publint)
+        run: pnpm validate:packages
+      - name: Attack-replay regression scenarios
+        run: pnpm replay:regress
+
+      - name: Build dashboard
+        run: pnpm --filter @promptshield/dashboard run build
+
+  services:
+    name: Redis and PostgreSQL integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: promptshield
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: promptshield
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U promptshield" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      PROMPTSHIELD_TEST_REDIS_URL: redis://127.0.0.1:6379
+      PROMPTSHIELD_TEST_DATABASE_URL: postgres://promptshield:ci-only-password@127.0.0.1:5432/promptshield
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Service tests (real Redis and PostgreSQL)
+        run: pnpm test:services
+
+  docker:
+    name: Container images
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build proxy image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: apps/proxy/Dockerfile
+          push: false
+          tags: promptshield/proxy:ci
+      - name: Build dashboard image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: apps/dashboard/Dockerfile
+          push: false
+          tags: promptshield/dashboard:ci

@@ -1,0 +1,12 @@
+title = "PromptShield secret scanning"
+
+# Start from the upstream rule set.
+[extend]
+useDefault = true
+
+# Keep this allowlist narrow. Test fixtures build fake secrets by string
+# concatenation so they never appear verbatim; the only literal allowed here is
+# AWS's documented example access key ID.
+[[allowlists]]
+description = "AWS documentation example key used in tests"
+regexes = ['''AKIAIOSFODNN7EXAMPLE''']

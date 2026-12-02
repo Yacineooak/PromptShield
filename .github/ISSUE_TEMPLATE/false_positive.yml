@@ -1,0 +1,32 @@
+name: False positive / false negative
+description: Benign content was flagged, or an attack was missed.
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paraphrase or minimise the content: do not paste real customer data,
+        secrets, or text you are not allowed to share publicly.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [False positive (benign flagged), False negative (attack missed)]
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: Content (minimised)
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Action, score, categories and rule ids from the inspection result or the replay lab's `investigate` command.
+  - type: input
+    id: mode
+    attributes:
+      label: Mode and version
+      placeholder: balanced, 0.1.0
