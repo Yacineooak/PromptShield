@@ -5,6 +5,7 @@ import { join } from "node:path";
 import {
   ATTACK_EXEMPLARS,
   BENIGN_ANCHORS,
+  CachedEmbeddingProvider,
   cosine,
   EXEMPLAR_SET_VERSION,
   LexicalHashingEmbeddingProvider,
@@ -43,6 +44,24 @@ const outDir = join(ROOT, args.get("out") ?? "results");
 const log = (m: string): void => console.log(`[bench] ${m}`);
 const FLAG = 45;
 const BLOCK = 70;
+
+// Recorded at START so results are attributed to the code that produced them.
+// "dirty" means uncommitted changes existed when the run began.
+const git = (args: string): string | null => {
+  try {
+    return execSync(`git -c safe.directory=* ${args}`, { stdio: ["ignore", "pipe", "ignore"] })
+      .toString()
+      .trim();
+  } catch {
+    return null;
+  }
+};
+const gitCommit = (() => {
+  const head = git("rev-parse --short HEAD");
+  if (!head) return "unknown";
+  const dirty = git("status --porcelain --untracked-files=no");
+  return dirty ? `${head} (dirty working tree)` : head;
+})();
 
 await fetchDatasets({ requireLock: process.env.CI === "true", log });
 const manifest = loadManifest();
@@ -88,7 +107,8 @@ async function tryMinilm(): Promise<EmbeddingProvider | null> {
       cacheDir: join(ROOT, "datasets", ".cache", "models"),
     });
     await p.embed("warm-up");
-    return p;
+    // One shared cache: the three MiniLM configurations embed the same chunks.
+    return new CachedEmbeddingProvider(p, 100_000);
   } catch (err) {
     log(`MiniLM unavailable: ${(err as Error).message}`);
     return null;
@@ -231,17 +251,6 @@ for (const cfg of CONFIGS) {
 }
 
 // --- Write results.
-const gitCommit = (() => {
-  try {
-    return execSync("git -c safe.directory=* rev-parse --short HEAD", {
-      stdio: ["ignore", "pipe", "ignore"],
-    })
-      .toString()
-      .trim();
-  } catch {
-    return "unknown";
-  }
-})();
 const cpu = cpus()[0];
 const environment = {
   "PromptShield version": VERSION,
