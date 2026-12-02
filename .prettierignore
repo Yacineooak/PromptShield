@@ -1,0 +1,11 @@
+node_modules
+dist
+.next
+.turbo
+coverage
+pnpm-lock.yaml
+benchmark/datasets/.cache
+benchmark/results
+docs/api/generated
+apps/dashboard/next-env.d.ts
+*.parquet

@@ -1,0 +1,49 @@
+{
+  "name": "promptshield-monorepo",
+  "private": true,
+  "description": "PromptShield — provider-independent security middleware for LLM applications.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.18.2",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "build:packages": "turbo run build --filter=./packages/**",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:adversarial": "vitest run --project adversarial",
+    "test:services": "vitest run --project services",
+    "test:watch": "vitest",
+    "bench:fetch": "pnpm --filter @promptshield/benchmark run fetch",
+    "bench:run": "pnpm --filter @promptshield/benchmark run run",
+    "bench:regress": "pnpm --filter @promptshield/benchmark run regress",
+    "replay": "pnpm --filter @promptshield/replay run cli",
+    "docs:api": "typedoc",
+    "validate:packages": "turbo run validate --filter=./packages/**",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "clean": "turbo run clean && node -e \"require('fs').rmSync('node_modules/.cache',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
+    "publint": "~0.3.25",
+    "tsup": "8.5.1",
+    "turbo": "^2.11.13",
+    "typedoc": "~0.28.20",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

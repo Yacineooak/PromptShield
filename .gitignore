@@ -1,0 +1,42 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+.next/
+out/
+*.tsbuildinfo
+.turbo/
+
+# test / coverage
+coverage/
+.vitest-cache/
+
+# environment and secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+proxy-keys.txt
+
+# benchmark dataset cache (downloaded at runtime; see benchmark/datasets/manifest.json)
+benchmark/datasets/.cache/
+
+# local model cache for @promptshield/embeddings
+.model-cache/
+
+# dashboard local data (playground / replay history)
+apps/dashboard/.data/
+
+# generated API docs
+docs/api/generated/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
