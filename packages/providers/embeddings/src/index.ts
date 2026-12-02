@@ -55,10 +55,11 @@ export class TransformersEmbeddingProvider implements EmbeddingProvider {
     this.model = `transformers:${this.modelId}:${options.dtype ?? "q8"}`;
     this.dimensions = options.dimensions ?? 384;
     this.profile = options.profile ?? {
-      threshold: 0.62,
-      margin: 0.03,
+      // Benchmark dev-split calibration (best F1 at dev FPR ≤ 5%) for the q8 model.
+      threshold: 0.67,
+      margin: 0.04,
       source:
-        "initial setting for all-MiniLM-L6-v2; recalibrate on your data (see benchmark/results)",
+        "benchmark dev-split calibration for all-MiniLM-L6-v2 q8, manifest 2026.12-v1 (benchmark/results)",
     };
   }
 

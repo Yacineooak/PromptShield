@@ -489,10 +489,11 @@ export class LexicalHashingEmbeddingProvider implements EmbeddingProvider {
   readonly dimensions: number;
   readonly local = true;
   readonly profile: SemanticProfile = {
-    threshold: 0.48,
-    margin: 0.04,
-    source:
-      "initial expert setting; recalibrated on the benchmark dev split (see benchmark/results)",
+    // Calibrated on the benchmark dev split (best F1 at dev FPR ≤ 5%); kept equal
+    // to benchmark/results/semantic-results.json by benchmark/test/calibration.test.ts.
+    threshold: 0.49,
+    margin: 0.08,
+    source: "benchmark dev-split calibration, manifest 2026.12-v1 (benchmark/results)",
   };
 
   constructor(options: LexicalProviderOptions = {}) {
