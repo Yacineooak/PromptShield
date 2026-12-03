@@ -14,8 +14,13 @@ const NESTED_QUANTIFIER =
 const BACKREFERENCE = /\\[1-9]|\\k</;
 
 export function assertSafeRegexSource(id: string, source: string, maxLength = 500): void {
+  // Checked first and on its own: the shape checks below are regexes too
+  // (NESTED_QUANTIFIER is quadratic), so they only ever see bounded input.
+  if (source.length > maxLength)
+    throw new ConfigurationError(`Unsafe custom pattern "${id}"`, [
+      `pattern longer than ${maxLength} characters`,
+    ]);
   const issues: string[] = [];
-  if (source.length > maxLength) issues.push(`pattern longer than ${maxLength} characters`);
   if (NESTED_QUANTIFIER.test(source))
     issues.push("nested quantifier (potential catastrophic backtracking)");
   if (BACKREFERENCE.test(source)) issues.push("backreferences are not allowed");

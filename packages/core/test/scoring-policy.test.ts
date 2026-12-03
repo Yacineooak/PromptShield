@@ -286,4 +286,12 @@ describe("resolveConfig", () => {
         }),
     ).toThrow(/nested quantifier/);
   });
+
+  it("rejects an over-long custom regex on length alone", async () => {
+    const { assertSafeRegexSource } = await import("../src/detectors/heuristic/regex-safety");
+    const long = `(${"a+".repeat(20_000)}`;
+    const t = performance.now();
+    expect(() => assertSafeRegexSource("long", long)).toThrow(/longer than 500 characters/);
+    expect(performance.now() - t).toBeLessThan(50);
+  });
 });

@@ -9,6 +9,7 @@ import type {
 } from "../../types/detection";
 import { elapsedMs, nowMs } from "../../utils/async";
 import { randomBase32 } from "../../utils/crypto";
+import { trimTrailing } from "../../utils/strings";
 
 type CanaryConfig = ResolvedConfig["detectors"]["output"]["canary"];
 
@@ -152,7 +153,7 @@ export class CanaryDetector implements Detector {
         continue;
       }
       const encodings = [
-        Buffer.from(token).toString("base64").replace(/=+$/, ""),
+        trimTrailing(Buffer.from(token).toString("base64"), "="),
         Buffer.from(token).toString("hex"),
         [...token].reverse().join(""),
       ];

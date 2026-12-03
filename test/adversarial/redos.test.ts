@@ -35,6 +35,11 @@ const PATHOLOGICAL: Record<string, string> = {
   "markdown image prefix": "![a](".repeat(N / 5),
   "almost an email": "a.".repeat(N / 2) + "@",
   "almost a JWT": "eyJ" + "a".repeat(N) + ".",
+  // A long run of characters that a trailing-run pattern (/[...]+$/) strips,
+  // followed by one that it does not: quadratic for an unanchored `+$`.
+  "leet symbols then a letter": "a" + "!".repeat(N) + "a",
+  "slashes then a letter": "/".repeat(N) + "x",
+  "dots then a letter": "x@" + ".".repeat(N) + "x",
 };
 
 const PER_PATTERN_BUDGET_MS = 250;
@@ -84,6 +89,39 @@ describe("ReDoS: output PII and secret patterns", () => {
       expect(performance.now() - t).toBeLessThan(PER_PATTERN_BUDGET_MS * 4);
     });
   }
+});
+
+describe("ReDoS: normalization", () => {
+  for (const [name, input] of Object.entries(PATHOLOGICAL)) {
+    it(`normalizeText is fast on: ${name}`, () => {
+      const t = performance.now();
+      normalizeText(input);
+      expect(performance.now() - t).toBeLessThan(PER_PATTERN_BUDGET_MS * 4);
+    });
+  }
+
+  it("leetspeak folding stays linear on a maximum-size segment", () => {
+    // 100,000 is the default limits.maxSegmentChars.
+    const input = "a" + "!".repeat(100_000 - 2) + "a";
+    const t = performance.now();
+    normalizeText(input);
+    expect(performance.now() - t).toBeLessThan(PER_PATTERN_BUDGET_MS * 4);
+  });
+});
+
+describe("ReDoS: tool gateway", () => {
+  it("scopes an e-mail recipient with a long punctuation run in linear time", async () => {
+    const shield = new PromptShield(
+      { mode: "fast" },
+      { tools: { tools: [{ name: "notify", risk: "medium", allowedDomains: ["example.com"] }] } },
+    );
+    const to = `ops@attacker.example${".".repeat(50_000)}x`;
+    const t = performance.now();
+    const r = await shield.validateToolCall({ name: "notify", arguments: { to } });
+    expect(performance.now() - t).toBeLessThan(PER_PATTERN_BUDGET_MS * 4);
+    expect(r.decision).toBe("deny");
+    await shield.close();
+  });
 });
 
 describe("bounded end-to-end work", () => {

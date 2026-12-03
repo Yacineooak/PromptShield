@@ -84,6 +84,13 @@ function memoryStats(memory: MemoryEventSink): Record<string, unknown> {
   };
 }
 
+/** Loop instead of `/\/+$/`, which is quadratic on a long run of slashes followed by text. */
+function withoutTrailingSlashes(path: string): string {
+  let end = path.length;
+  while (end > 0 && path.charAt(end - 1) === "/") end--;
+  return path.slice(0, end);
+}
+
 /** Admin API for the dashboard. Requires an admin key. Never returns prompt content. */
 export async function handleAdmin(
   req: IncomingMessage,
@@ -91,7 +98,7 @@ export async function handleAdmin(
   url: URL,
   ctx: AdminContext,
 ): Promise<void> {
-  const path = url.pathname.replace(/\/+$/, "");
+  const path = withoutTrailingSlashes(url.pathname);
   if (req.method === "GET" && path === "/admin/events") {
     const q = query(url);
     const events = ctx.pgSink ? await ctx.pgSink.query(q) : ctx.memory.list(q);

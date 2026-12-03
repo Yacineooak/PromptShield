@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { AbortedError, ProviderError } from "../../errors";
 import { sleep } from "../../utils/async";
+import { trimTrailing } from "../../utils/strings";
 import { buildClassifierMessages, extractJsonObject } from "./prompt";
 import {
   ClassifierVerdictSchema,
@@ -59,7 +60,7 @@ export class OpenAICompatibleClassifierProvider implements ClassifierProvider {
     if (url.protocol !== "https:" && !local)
       throw new ProviderError("classifier baseUrl must use https (except localhost)");
     this.model = options.model;
-    this.endpoint = `${options.baseUrl.replace(/\/+$/, "")}/chat/completions`;
+    this.endpoint = `${trimTrailing(options.baseUrl, "/")}/chat/completions`;
     this.fetchImpl = options.fetch ?? fetch;
   }
 

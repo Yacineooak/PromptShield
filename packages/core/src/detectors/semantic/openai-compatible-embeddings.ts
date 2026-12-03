@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ProviderError } from "../../errors";
 import { sleep } from "../../utils/async";
+import { trimTrailing } from "../../utils/strings";
 import type { EmbeddingProvider, SemanticProfile } from "./embedding-provider";
 
 export interface OpenAICompatibleEmbeddingOptions {
@@ -73,7 +74,7 @@ export class OpenAICompatibleEmbeddingProvider implements EmbeddingProvider {
     const combined = signal ? AbortSignal.any([signal, timeout]) : timeout;
     let res: Response;
     try {
-      res = await this.fetchImpl(`${this.options.baseUrl.replace(/\/+$/, "")}/embeddings`, {
+      res = await this.fetchImpl(`${trimTrailing(this.options.baseUrl, "/")}/embeddings`, {
         method: "POST",
         redirect: "error",
         signal: combined,

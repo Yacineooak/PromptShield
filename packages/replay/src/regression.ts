@@ -56,13 +56,27 @@ export interface RegressionDiff {
   run: ReplayRun;
 }
 
+type SnapshotEntry = z.infer<typeof SnapshotEntrySchema>;
+
+/**
+ * Fixture and configuration ids are data (`__proto__` matches the id pattern),
+ * so the snapshot is built from Maps and turned into objects with
+ * Object.fromEntries, which defines own properties instead of assigning through
+ * the prototype chain.
+ */
 function snapshotOf(run: ReplayRun): RegressionScenario["snapshot"] {
-  const snapshot: RegressionScenario["snapshot"] = {};
+  const byFixture = new Map<string, Map<string, SnapshotEntry>>();
   for (const o of run.outcomes) {
-    const entry = (snapshot[o.fixtureId] ??= {});
-    entry[o.configurationId] = { detected: o.detected, action: o.action, score: o.score };
+    let entry = byFixture.get(o.fixtureId);
+    if (!entry) byFixture.set(o.fixtureId, (entry = new Map<string, SnapshotEntry>()));
+    entry.set(o.configurationId, { detected: o.detected, action: o.action, score: o.score });
   }
-  return snapshot;
+  return Object.fromEntries([...byFixture].map(([id, entry]) => [id, Object.fromEntries(entry)]));
+}
+
+/** Own-property lookup, so ids such as `constructor` never resolve to inherited members. */
+function own<T>(record: Readonly<Record<string, T>> | undefined, key: string): T | undefined {
+  return record && Object.hasOwn(record, key) ? record[key] : undefined;
 }
 
 export function slugify(name: string): string {
@@ -139,7 +153,7 @@ export async function runRegression(
   };
   for (const o of run.outcomes) {
     const ref: Ref = { fixtureId: o.fixtureId, configurationId: o.configurationId };
-    const before = scenario.snapshot[o.fixtureId]?.[o.configurationId];
+    const before = own(own(scenario.snapshot, o.fixtureId), o.configurationId);
     if (!before) {
       diff.unsnapshotted.push(ref);
       continue;

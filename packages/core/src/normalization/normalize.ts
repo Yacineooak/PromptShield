@@ -1,4 +1,5 @@
 import type { EvidenceSpan } from "../types/detection";
+import { trimTrailing } from "../utils/strings";
 import { CONFUSABLES, TYPOGRAPHIC } from "./confusables";
 import { findEncodedPayloads, rot13 } from "./decoders";
 import { tokenize } from "./tokenize";
@@ -271,7 +272,8 @@ function deleet(text: string): string | null {
   const result = text.replace(LEET_WORD, (w) => {
     // Leading/trailing symbols are punctuation ("hello!", "@user"), not leetspeak.
     const lead = /^[@$!|+]*/.exec(w)?.[0] ?? "";
-    const trail = /[!|+]*$/.exec(w.slice(lead.length))?.[0] ?? "";
+    const rest = w.slice(lead.length);
+    const trail = rest.slice(trimTrailing(rest, "!|+").length);
     const core = w.slice(lead.length, w.length - trail.length);
     if (core.length < 3 || !/[a-z]/.test(core) || !/[0-9@$!|+]/.test(core)) return w;
     // Skip ordinary alphanumerics like "mp3", "h264", "2nd", "b2b", "gpt4".

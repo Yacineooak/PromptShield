@@ -8,6 +8,7 @@ import type { Severity, ThreatCategory } from "../../types/threat";
 import { runWithTimeout, nowMs, elapsedMs } from "../../utils/async";
 import { newId } from "../../utils/crypto";
 import { noisyOr, round } from "../../utils/math";
+import { trimTrailing } from "../../utils/strings";
 import { hostMatches, inspectUrl } from "./egress";
 import type {
   ArgumentKind,
@@ -392,10 +393,10 @@ export class ToolGateway {
       // address is the e-mail equivalent of egress to a non-allowlisted host.
       if (kind === "email" && p.allowedDomains?.length) {
         for (const addr of value.split(/[\s,;]+/).filter((a) => a.includes("@"))) {
-          const domain = addr
-            .slice(addr.lastIndexOf("@") + 1)
-            .replace(/[>)\]."']+$/, "")
-            .toLowerCase();
+          const domain = trimTrailing(
+            addr.slice(addr.lastIndexOf("@") + 1),
+            `>)]."'`,
+          ).toLowerCase();
           if (!hostMatches(domain, p.allowedDomains))
             add(
               "data_exfiltration",
