@@ -19,6 +19,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # changesets/action v2 requires Changesets CLI v3; move both together.
+    ignore:
+      - dependency-name: "changesets/action"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "ci(deps)"
 

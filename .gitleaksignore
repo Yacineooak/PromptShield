@@ -2,4 +2,4 @@
 #
 # Fake high-entropy test value for the generic-secret detector, committed in
 # history before the fixture was rewritten to use string concatenation.
-efd10a22127d9c9e13f602ddbe5df5b0cf4bc672:packages/core/test/output.test.ts:generic-api-key:46
+c4eeb406e74390dc2ee6b38bf992c6b419380a35:packages/core/test/output.test.ts:generic-api-key:46
