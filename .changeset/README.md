@@ -11,5 +11,9 @@ Pick the packages, the semver bump (`patch` for fixes, `minor` for features,
 published packages are versioned together (`fixed` in `config.json`).
 
 On `main`, the release workflow turns pending changesets into a
-"Version Packages" pull request. Publishing to npm happens only after that PR
-is merged **and** a maintainer approves the `npm-release` environment.
+"Version Packages" pull request. It never publishes. Publishing to npm is a
+separate manual run of the Release workflow (Actions → Release → Run workflow,
+`confirm: publish`) through the `npm-release` environment; add required
+reviewers to that environment where your GitHub plan allows. npm provenance
+requires a public repository, so make the repository public before the first
+publish.

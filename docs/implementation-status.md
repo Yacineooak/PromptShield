@@ -148,14 +148,14 @@ GitHub because the repository has not been pushed.
 
 ## Phase 8 — Production readiness
 
-| Item                                                                                                                                                           | Status                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| README, SECURITY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md                                                                                                       | Documented                                                                                 |
-| Security docs: data handling, known limitations, fail modes, disclosure                                                                                        | Documented                                                                                 |
-| Guides: integrations, configuration, deployment; API reference + TypeDoc                                                                                       | Documented; `pnpm docs:api` generates HTML                                                 |
-| Adversarial test suite (ReDoS, evasion, fuzzing)                                                                                                               | Implemented; found and fixed a quadratic regex (PS-DL-003) and missed nested base64        |
-| CI/CD: CI, security (gitleaks, CodeQL, dependency review, audit), benchmark regression, release (Changesets, npm provenance, environment approval), Dependabot | Implemented (actions pinned to commit SHAs); not yet run on GitHub                         |
-| npm release preparation                                                                                                                                        | Changesets configured; nothing published (requires the `npm-release` environment approval) |
+| Item                                                                                                                                                                                              | Status                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| README, SECURITY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md                                                                                                                                          | Documented                                                                                                                |
+| Security docs: data handling, known limitations, fail modes, disclosure                                                                                                                           | Documented                                                                                                                |
+| Guides: integrations, configuration, deployment; API reference + TypeDoc                                                                                                                          | Documented; `pnpm docs:api` generates HTML                                                                                |
+| Adversarial test suite (ReDoS, evasion, fuzzing)                                                                                                                                                  | Implemented; found and fixed a quadratic regex (PS-DL-003) and missed nested base64                                       |
+| CI/CD: CI, security (gitleaks, CodeQL, dependency review, audit), benchmark regression, release (Changesets version PRs; npm publish only by a manual run with explicit confirmation), Dependabot | Implemented (actions pinned to commit SHAs); CodeQL and dependency review run only on public repos or with `GHAS_ENABLED` |
+| npm release preparation                                                                                                                                                                           | Changesets configured; nothing published (manual `confirm: publish` run required; provenance requires a public repo)      |
 
 ## Known issues
 
@@ -175,5 +175,5 @@ GitHub because the repository has not been pushed.
   ReDoS suite only covers built-in rules.
 - The dashboard uses HTTP Basic auth; production deployments should add SSO
   and TLS in front of it.
-- The repository URL in package metadata is a placeholder until the public
-  repository is created.
+- The repository (`Yacineooak/promptshield`) is private. npm publishing with
+  provenance requires making it public first.
