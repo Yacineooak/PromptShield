@@ -19,3 +19,20 @@ onlyBuiltDependencies:
 # unavailable), so it is deliberately not run.
 ignoredBuiltDependencies:
   - onnxruntime-node
+
+# Security pins for transitive development dependencies whose parents have not
+# released a patched range yet. Each selector only rewrites vulnerable
+# versions, so a parent that moves to a fixed release takes over again.
+# Remove an entry once `pnpm why <name>` shows no version below the bound.
+overrides:
+  # GHSA advisories for node-tar < 8.0.2 (via onnxruntime-node; only its
+  # install script, which is not run here, imports tar).
+  "tar@<8.0.2": ^8.1.1
+  # libvips/libheif/librsvg advisories for sharp < 0.35.5 (via
+  # @huggingface/transformers 3.x; Next.js already uses 0.35.x).
+  "sharp@<0.35.5": ^0.35.6
+  # Not pinned: minimatch 10.x (via typedoc 0.28) has no patched 10.x release
+  # and typedoc breaks on minimatch 11; it only reads this repository's own
+  # glob patterns. Revisit when typedoc moves to minimatch 11.
+  # esbuild dev-server file read, < 0.28.1 (via tsup and vite).
+  "esbuild@<0.28.1": ^0.28.2
