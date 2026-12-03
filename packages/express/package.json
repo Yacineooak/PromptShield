@@ -39,11 +39,17 @@
     "@promptshield/openai-compatible": "workspace:*"
   },
   "peerDependencies": {
-    "express": ">=4.18"
+    "express": ">=4.18",
+    "@types/express-serve-static-core": ">=4.17"
+  },
+  "peerDependenciesMeta": {
+    "@types/express-serve-static-core": {
+      "optional": true
+    }
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Yacineooak/promptshield.git",
+    "url": "git+https://github.com/Yacineooak/PromptShield.git",
     "directory": "packages/express"
   },
   "publishConfig": {
@@ -52,6 +58,7 @@
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "@types/express-serve-static-core": "^5.1.3"
   }
 }
