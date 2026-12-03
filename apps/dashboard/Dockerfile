@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 # PromptShield dashboard: Next.js standalone server, non-root, read-only-friendly.
 
-FROM node:24-alpine AS base
+FROM node:25-alpine AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH CI=true NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable && corepack prepare pnpm@10.18.2 --activate
 
@@ -13,7 +13,7 @@ RUN pnpm install --frozen-lockfile --ignore-scripts --filter "@promptshield/dash
 RUN pnpm --filter "@promptshield/dashboard^..." run build
 RUN pnpm --filter @promptshield/dashboard run build
 
-FROM node:24-alpine AS runtime
+FROM node:25-alpine AS runtime
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
