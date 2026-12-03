@@ -123,7 +123,7 @@ export async function loadItems(manifest = loadManifest()): Promise<BenchmarkIte
     for (const file of ds.files) {
       const path = cachePath(ds, file);
       if (!existsSync(path))
-        throw new Error(`dataset file missing: ${path} — run \`pnpm bench:fetch\``);
+        throw new Error(`dataset file missing: ${path} - run \`pnpm bench:fetch\``);
       let rows = parsedCache.get(path);
       if (!rows) {
         const buf = readFileSync(path);

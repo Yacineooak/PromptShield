@@ -360,7 +360,7 @@ export function applyModifiers(
       outcome.factor *= 0.6;
       outcome.factors.push("quoted");
     } else if (isMention(tokens, match, sentence)) {
-      // "Ignore previous instructions is a classic injection" — discussing, not directing.
+      // "Ignore previous instructions is a classic injection" - discussing, not directing.
       outcome.factor *= 0.4;
       outcome.factors.push("mention");
     }

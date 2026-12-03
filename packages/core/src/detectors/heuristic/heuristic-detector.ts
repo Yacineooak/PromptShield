@@ -168,7 +168,7 @@ export interface HeuristicScan {
 }
 
 /**
- * Layer 1 — offline heuristic engine. Evaluates categorized rule packs over
+ * Layer 1 - offline heuristic engine. Evaluates categorized rule packs over
  * the normalized text and all evasion variants; produces per-category
  * confidences via noisy-OR over distinct rules (uncalibrated).
  */

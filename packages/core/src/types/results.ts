@@ -128,7 +128,7 @@ export interface InspectionResult {
   detections: DetectionResult[];
   /** Segments after enforcement, in request order. */
   sanitized: Array<{ id: string; source: ContentSource; content: string; modified: boolean }>;
-  /** True when a detector failed or timed out — the result relied on fewer layers. */
+  /** True when a detector failed or timed out - the result relied on fewer layers. */
   degraded: boolean;
   failures: DetectorFailure[];
   classifier: ClassifierUsage;

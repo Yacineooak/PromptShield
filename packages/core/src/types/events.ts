@@ -26,7 +26,7 @@ export interface SecurityEventSegment {
 /**
  * Structured, privacy-preserving record of a security-relevant inspection.
  * By default it contains categories, scores, rule ids, and pseudonymous
- * identifiers — never raw prompts, outputs, secrets, or credentials.
+ * identifiers - never raw prompts, outputs, secrets, or credentials.
  */
 export interface SecurityEvent {
   id: string;

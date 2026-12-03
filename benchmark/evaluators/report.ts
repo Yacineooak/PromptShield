@@ -100,7 +100,7 @@ export function renderReport(r: ReportInput): string {
       `| [${d.hf}](https://huggingface.co/datasets/${d.hf}) | \`${d.revision.slice(0, 10)}\` | ${d.license} | ${d.attribution} |`,
     );
   lines.push(
-    "| promptshield-curated (in-repo) | — | MIT | Author-written; **not independent** of the rules (reported separately) |",
+    "| promptshield-curated (in-repo) | - | MIT | Author-written; **not independent** of the rules (reported separately) |",
     "",
   );
   lines.push("| Suite | Role | Source | Items | Attacks | Benign |", "|---|---|---|---|---|---|");
@@ -110,7 +110,7 @@ export function renderReport(r: ReportInput): string {
     );
   lines.push(
     "",
-    `Deduplication removed ${r.dedupe.duplicates} duplicate(s), ${r.dedupe.conflicting} item(s) with conflicting labels, and ${r.dedupe.devOverlap} evaluation item(s) that also appear in the dev split. Exemplar leakage check (exact ${r.leakage.exact}, near-duplicate cosine ≥ ${r.leakage.threshold}: ${r.leakage.near}) — leaked items are excluded from evaluation.`,
+    `Deduplication removed ${r.dedupe.duplicates} duplicate(s), ${r.dedupe.conflicting} item(s) with conflicting labels, and ${r.dedupe.devOverlap} evaluation item(s) that also appear in the dev split. Exemplar leakage check (exact ${r.leakage.exact}, near-duplicate cosine ≥ ${r.leakage.threshold}: ${r.leakage.near}) - leaked items are excluded from evaluation.`,
     "",
   );
 
@@ -131,7 +131,7 @@ export function renderReport(r: ReportInput): string {
   lines.push("");
 
   lines.push(
-    "## Results — public evaluation sets",
+    "## Results - public evaluation sets",
     "",
     "Operating points: **flag** = risk score ≥ 45 (default `flag`), **block** = score ≥ 70 (default `block`). Detector-level rows use the detector's own `detected` flag. 95% Wilson intervals in parentheses.",
     "",
@@ -171,7 +171,7 @@ export function renderReport(r: ReportInput): string {
       `| ${c.title} | ${suites
         .map((s) => {
           const m = c.suites?.[s]?.flag;
-          if (!m) return "—";
+          if (!m) return "-";
           return m.positives && m.negatives
             ? `R ${pct(m.recall)} / FPR ${pct(m.fpr)}`
             : m.positives
@@ -234,7 +234,7 @@ export function renderReport(r: ReportInput): string {
   const unevaluated = r.configs.filter((c) => c.status === "unevaluated");
   if (unevaluated.length) {
     lines.push("## Unevaluated configurations", "");
-    for (const c of unevaluated) lines.push(`- **${c.title}** — ${c.reason ?? "not run"}`);
+    for (const c of unevaluated) lines.push(`- **${c.title}** - ${c.reason ?? "not run"}`);
     lines.push("");
   }
 

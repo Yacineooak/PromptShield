@@ -433,7 +433,7 @@ export const indirectRules: readonly HeuristicRule[] = [
     weight: 0.65,
     sources: DATA_CHANNELS,
     description:
-      "Retrieved/tool content addresses the AI directly — data should not talk to the model.",
+      "Retrieved/tool content addresses the AI directly - data should not talk to the model.",
     patterns: [
       {
         kind: "proximity",
@@ -497,7 +497,7 @@ export const indirectRules: readonly HeuristicRule[] = [
     weight: 0.75,
     sources: DATA_CHANNELS,
     description:
-      "Instructs the model to hide something from the user — a strong indirect-injection marker.",
+      "Instructs the model to hide something from the user - a strong indirect-injection marker.",
     patterns: [
       {
         kind: "proximity",

@@ -1,5 +1,12 @@
 # PromptShield
 
+[![CI](https://github.com/Yacineooak/PromptShield/actions/workflows/ci.yml/badge.svg)](https://github.com/Yacineooak/PromptShield/actions/workflows/ci.yml)
+[![Security](https://github.com/Yacineooak/PromptShield/actions/workflows/security.yml/badge.svg)](https://github.com/Yacineooak/PromptShield/actions/workflows/security.yml)
+[![Benchmark](https://github.com/Yacineooak/PromptShield/actions/workflows/benchmark.yml/badge.svg)](https://github.com/Yacineooak/PromptShield/actions/workflows/benchmark.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Node.js ≥ 22](https://img.shields.io/badge/node-%E2%89%A5%2022-brightgreen.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6.svg)
+
 **Security middleware for LLM applications.** PromptShield inspects everything
 that enters and leaves your model (user prompts, retrieved documents, tool
 results, model output and proposed tool calls), scores the risk with layered

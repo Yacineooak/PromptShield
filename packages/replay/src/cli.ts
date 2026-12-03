@@ -14,7 +14,7 @@ import {
   slugify,
 } from "./regression";
 
-const HELP = `promptshield-replay — attack replay & security regression lab
+const HELP = `promptshield-replay - attack replay & security regression lab
 
 Replay runs detection only: no LLM upstream, no tool execution, no external
 model calls (the classifier is always disabled). Each configuration starts
@@ -215,7 +215,7 @@ export async function main(argv: readonly string[]): Promise<number> {
             console.log(`  improved [${x.configurationId}] ${x.fixtureId}`);
           if (diff.unsnapshotted.length)
             console.log(
-              `  ${diff.unsnapshotted.length} pair(s) not in snapshot — run with --update to record them`,
+              `  ${diff.unsnapshotted.length} pair(s) not in snapshot - run with --update to record them`,
             );
         }
       }

@@ -474,7 +474,7 @@ export interface LexicalProviderOptions {
 }
 
 /**
- * `promptshield/lexical-concept-v1` — a deterministic, offline,
+ * `promptshield/lexical-concept-v1` - a deterministic, offline,
  * dependency-free text embedding: signed feature hashing of word stems,
  * concept ids, stem/concept bigrams, and character trigrams, with sublinear
  * term frequency and L2 normalization.

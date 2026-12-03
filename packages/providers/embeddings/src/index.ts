@@ -33,7 +33,7 @@ interface TransformersModule {
 }
 
 /**
- * Local neural sentence embeddings via transformers.js (ONNX Runtime) — no
+ * Local neural sentence embeddings via transformers.js (ONNX Runtime) - no
  * Python, no hosted service. Requires the optional peer dependency
  * `@huggingface/transformers`. The first call downloads the model weights
  * from the Hugging Face Hub unless `localFilesOnly` is set; pre-fetch them in

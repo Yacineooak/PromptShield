@@ -135,7 +135,7 @@ const UNTRUSTED_SOURCES: ReadonlySet<ContentSource> = new Set([
 ]);
 
 /**
- * PromptShield — the primary SDK entry point.
+ * PromptShield - the primary SDK entry point.
  *
  * ```ts
  * const shield = new PromptShield({ mode: "balanced" });

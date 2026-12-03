@@ -2,7 +2,7 @@
  * Integration tests against REAL Redis and PostgreSQL.
  * Set PROMPTSHIELD_TEST_REDIS_URL / PROMPTSHIELD_TEST_DATABASE_URL (CI service
  * containers, or `docker compose up -d redis postgres` locally). When unset or
- * unreachable, the suites are skipped — never simulated.
+ * unreachable, the suites are skipped - never simulated.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {

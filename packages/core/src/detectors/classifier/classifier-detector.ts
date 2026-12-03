@@ -30,7 +30,7 @@ function sanitizeExplanation(text: string): string {
 }
 
 /**
- * Layer 3 — LLM classifier, used only for escalation.
+ * Layer 3 - LLM classifier, used only for escalation.
  *
  * The model reads attacker-controlled text, so its output is untrusted:
  * verdicts are schema-validated, its explanation is sanitized, its confidence

@@ -4,7 +4,7 @@ import { sleep } from "../../utils/async";
 import type { EmbeddingProvider, SemanticProfile } from "./embedding-provider";
 
 export interface OpenAICompatibleEmbeddingOptions {
-  /** e.g. https://api.openai.com/v1 — the provider appends /embeddings. */
+  /** e.g. https://api.openai.com/v1 - the provider appends /embeddings. */
   baseUrl: string;
   apiKey?: string;
   model: string;
@@ -24,7 +24,7 @@ const ResponseSchema = z.object({
 
 /**
  * Hosted embeddings via any OpenAI-compatible `/embeddings` endpoint.
- * Optional: inspected text leaves the process — enable only with a data
+ * Optional: inspected text leaves the process - enable only with a data
  * processing agreement that covers it.
  */
 export class OpenAICompatibleEmbeddingProvider implements EmbeddingProvider {
@@ -44,7 +44,7 @@ export class OpenAICompatibleEmbeddingProvider implements EmbeddingProvider {
     this.profile = options.profile ?? {
       threshold: 0.6,
       margin: 0.03,
-      source: "generic default — calibrate per model",
+      source: "generic default - calibrate per model",
     };
     this.fetchImpl = options.fetch ?? fetch;
   }

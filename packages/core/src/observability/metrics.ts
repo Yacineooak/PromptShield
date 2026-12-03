@@ -1,6 +1,6 @@
 /**
  * Dependency-free metrics registry with Prometheus text exposition (v0.0.4).
- * Label values must come from bounded sets (enums, detector ids) — never content.
+ * Label values must come from bounded sets (enums, detector ids) - never content.
  */
 type Labels = Record<string, string>;
 

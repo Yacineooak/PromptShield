@@ -1,7 +1,7 @@
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 const full = new Intl.NumberFormat("en");
 
-/** 1,284 / 12.9K / 4.2M — full under 10,000, compact above. */
+/** 1,284 / 12.9K / 4.2M - full under 10,000, compact above. */
 export function formatCount(n: number): string {
   return Math.abs(n) < 10_000 ? full.format(n) : compact.format(n);
 }

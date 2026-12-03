@@ -10,7 +10,7 @@ import {
 } from "./types";
 
 export interface OpenAICompatibleClassifierOptions {
-  /** e.g. https://api.openai.com/v1 — `/chat/completions` is appended. */
+  /** e.g. https://api.openai.com/v1 - `/chat/completions` is appended. */
   baseUrl: string;
   apiKey?: string;
   model: string;

@@ -66,7 +66,7 @@ export function mulberry32(seed: number): () => number {
 
 /**
  * Seeded sample without replacement (Fisher–Yates on indices). `offset`
- * selects a later, disjoint window of the same permutation — used to carve a
+ * selects a later, disjoint window of the same permutation - used to carve a
  * dev partition from a file whose first `n` sampled rows are evaluation data.
  */
 export function seededSample<T>(items: readonly T[], n: number, seed: number, offset = 0): T[] {

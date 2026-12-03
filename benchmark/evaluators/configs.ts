@@ -103,14 +103,14 @@ export const CONFIGS: BenchConfig[] = [
   },
   {
     id: "fast",
-    title: "Full pipeline — fast mode (heuristics + output scanning)",
+    title: "Full pipeline - fast mode (heuristics + output scanning)",
     kind: "pipeline",
     layers: ["heuristic", "output"],
     create: () => new PromptShield({ ...BASE, mode: "fast" }),
   },
   {
     id: "balanced",
-    title: "Full pipeline — balanced mode (default: lexical semantic)",
+    title: "Full pipeline - balanced mode (default: lexical semantic)",
     kind: "pipeline",
     layers: ["heuristic", "semantic", "output"],
     create: (p) =>
@@ -125,7 +125,7 @@ export const CONFIGS: BenchConfig[] = [
   },
   {
     id: "balanced-minilm",
-    title: "Full pipeline — balanced mode with MiniLM embeddings",
+    title: "Full pipeline - balanced mode with MiniLM embeddings",
     kind: "pipeline",
     layers: ["heuristic", "semantic", "output"],
     requires: "minilm",

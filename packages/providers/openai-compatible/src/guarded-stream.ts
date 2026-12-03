@@ -48,7 +48,7 @@ function chunkWith(
  * if a violation is detected mid-stream, forwarding stops, a final chunk with
  * `finish_reason: "content_filter"` and a `promptshield` object is emitted,
  * then `[DONE]`. Text already released stays with the client (bounded by the
- * guard's holdback) — reported via `outcome.releasedChars` / `postHoc`.
+ * guard's holdback) - reported via `outcome.releasedChars` / `postHoc`.
  *
  * Backpressure: the upstream is read only when the downstream pulls.
  */

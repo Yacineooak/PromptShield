@@ -11,7 +11,7 @@ type DeepPartialInput = Record<string, unknown>;
 
 /**
  * Mode presets. A preset only provides defaults; any explicitly configured
- * field wins. `fast` forbids model calls (semantic + classifier) — enabling
+ * field wins. `fast` forbids model calls (semantic + classifier) - enabling
  * them explicitly in fast mode is a configuration error rather than a silent
  * override.
  */

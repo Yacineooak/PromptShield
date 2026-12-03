@@ -37,7 +37,7 @@ export function mergeSpans(spans: readonly PendingSpan[]): PendingSpan[] {
 
 /**
  * Applies a policy decision to one segment. Every modification is recorded as
- * a Redaction with offsets, length, and a salted fingerprint — never the
+ * a Redaction with offsets, length, and a salted fingerprint - never the
  * original content.
  */
 export class Enforcer {

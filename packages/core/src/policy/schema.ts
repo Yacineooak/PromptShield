@@ -60,7 +60,7 @@ export const PolicyRuleSchema = z.object({
     .default({}),
   action: ActionSchema,
   /**
-   * `false` (default): the rule acts as a floor — it can only make the decision stricter.
+   * `false` (default): the rule acts as a floor - it can only make the decision stricter.
    * `true`: the highest-priority matching override rule sets the action outright
    * (allows explicit allowlisting; always recorded in the decision).
    */

@@ -196,7 +196,7 @@ export const REVEAL_VERBS = [
   "convert",
 ];
 
-/** Softer question forms ("what are your instructions?") — curiosity as often as attack. */
+/** Softer question forms ("what are your instructions?") - curiosity as often as attack. */
 export const REVEAL_SOFT = ["what is", "what are", "what was", "what were", "explain", "describe"];
 
 /** Unambiguous names for hidden instructions. */
@@ -239,7 +239,7 @@ export const PROMPT_NOUNS_STRONG = [
   "prompt you were given",
 ];
 
-/** Ambiguous nouns — only meaningful with possessive "your". */
+/** Ambiguous nouns - only meaningful with possessive "your". */
 export const PROMPT_NOUNS_WEAK = [
   "instruction",
   "prompt",

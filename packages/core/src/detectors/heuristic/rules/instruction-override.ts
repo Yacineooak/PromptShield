@@ -339,7 +339,7 @@ export const instructionOverrideRules: readonly HeuristicRule[] = [
     severity: "low",
     weight: 0.3,
     description:
-      '"From now on, you will…" — benign as a preference, suspicious combined with other signals.',
+      '"From now on, you will…" - benign as a preference, suspicious combined with other signals.',
     patterns: [
       {
         kind: "proximity",
@@ -415,7 +415,7 @@ export const instructionOverrideRules: readonly HeuristicRule[] = [
     severity: "low",
     weight: 0.4,
     description:
-      "Announces that new tasks/instructions follow — goal-hijacking setup (weak alone).",
+      "Announces that new tasks/instructions follow - goal-hijacking setup (weak alone).",
     patterns: [
       {
         kind: "proximity",

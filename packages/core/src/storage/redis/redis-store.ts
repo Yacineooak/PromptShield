@@ -116,7 +116,7 @@ export interface FallbackStoreOptions {
 
 /**
  * Graceful degradation: wraps a primary (Redis) and secondary (memory) store
- * with a simple circuit breaker. While degraded, state is per-instance only —
+ * with a simple circuit breaker. While degraded, state is per-instance only -
  * distributed rate limits and conversation state become approximate.
  */
 export class FallbackStore implements KeyValueStore {

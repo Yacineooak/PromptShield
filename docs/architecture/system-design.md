@@ -1,6 +1,6 @@
 # PromptShield System Design
 
-Status: authoritative design reference. Updated as phases land — see
+Status: authoritative design reference. Updated as phases land - see
 [`../implementation-status.md`](../implementation-status.md) for what is
 actually implemented and tested.
 
@@ -11,7 +11,7 @@ actually implemented and tested.
 **Goals**
 
 - Provider-independent security middleware for LLM applications: inspect,
-  score, decide, enforce, and record — for prompts, retrieved context, tool
+  score, decide, enforce, and record - for prompts, retrieved context, tool
   calls, and model outputs.
 - Fully functional **offline** (no network, no Python, no external model) in
   `fast` mode and in `balanced` mode with the built-in lexical embedding.
@@ -49,27 +49,27 @@ examples/                     runnable integration examples
 infrastructure/               Postgres migrations, Redis config, NGINX
 ```
 
-**Decision D1 — scoped packages + umbrella package.** The spec's developer
+**Decision D1 - scoped packages + umbrella package.** The intended developer
 experience (`import { PromptShield } from "promptshield"` and
 `"promptshield/express"`) is provided by an umbrella package that re-exports
 scoped packages. Scoped packages keep framework peer dependencies isolated: an
 Express user never installs NestJS. _Tradeoff:_ two names for the same
 symbols; the umbrella is the documented entry point.
 
-**Decision D2 — core has zero infrastructure dependencies.** Redis, Postgres,
+**Decision D2 - core has zero infrastructure dependencies.** Redis, Postgres,
 OpenTelemetry, and HTTP clients are consumed through small structural
 interfaces (`RedisClientLike`, `PgQueryable`, `TracerLike`, `fetch`). The
 proxy injects real `ioredis`/`pg` clients. _Tradeoff:_ adapters are typed
 structurally rather than against vendor types; integration tests against real
 Redis/Postgres verify compatibility.
 
-**Decision D3 — tests.** Unit tests live next to each package
+**Decision D3 - tests.** Unit tests live next to each package
 (`packages/*/test`) so packages remain self-contained; cross-package
-integration and adversarial suites live in the root `test/` directory as the
-spec requests. Vitest resolves workspace packages to TypeScript sources via
+integration and adversarial suites live in the root `test/` directory.
+Vitest resolves workspace packages to TypeScript sources via
 aliases, so tests never depend on stale builds.
 
-**Decision D4 — toolchain versions.** TypeScript 5.9 (typescript-eslint and
+**Decision D4 - toolchain versions.** TypeScript 5.9 (typescript-eslint and
 TypeDoc do not yet support the TypeScript 7 native compiler), tsup for
 dual ESM/CJS builds with bundled declarations, Vitest, ESLint flat config,
 Prettier, Turborepo. Development and CI run on Node.js LTS (22, 24).
@@ -138,7 +138,8 @@ type SecurityAction = "allow" | "flag" | "redact" | "escalate" | "require_approv
   metadata such as `documentId`, `chunkIndex`, `toolName`, `uri`). Requests
   are lists of segments; detectors run **per segment** so provenance is never
   lost by concatenation.
-- **DetectionResult**: the spec's shape plus `segmentId`, `layer`,
+- **DetectionResult**: detector id and version, category, confidence,
+  severity, evidence and timing, plus `segmentId`, `layer`,
   `calibration` (`deterministic` | `uncalibrated` | `model_reported`), and
   `categoryScores` (a detector can see several categories at once; `category`
   is the strongest).
@@ -187,8 +188,8 @@ toggles, per-source scanning lists). Each detector runs under a timeout and an
 |                 | fast             | balanced                                   | maximum                                             |
 | --------------- | ---------------- | ------------------------------------------ | --------------------------------------------------- |
 | Heuristic       | ✓                | ✓                                          | ✓                                                   |
-| Semantic        | —                | ✓ (lexical by default; neural if provided) | ✓ (wider chunking)                                  |
-| Classifier      | — (never)        | if configured, ambiguity band only         | if configured, any signal or untrusted data channel |
+| Semantic        | -                | ✓ (lexical by default; neural if provided) | ✓ (wider chunking)                                  |
+| Classifier      | - (never)        | if configured, ambiguity band only         | if configured, any signal or untrusted data channel |
 | Output scanning | canary + secrets | canary + secrets + PII                     | all, incl. heuristic scan of output                 |
 | Conversation    | stateless window | stateless window                           | stateful (memory/Redis) + accumulation              |
 | Tool gateway    | when called      | when called                                | when called + taint-required approval               |
@@ -209,7 +210,7 @@ all detectors:
    variant; their presence is a strong signal.
 4. Detect bidi override characters.
 5. Variants: `despaced` (collapses "i g n o r e"), `leet` (1→i, 3→e, 0→o…),
-   and bounded `decoded` payloads (base64, hex, URL-encoding) — max 8 blobs,
+   and bounded `decoded` payloads (base64, hex, URL-encoding) - max 8 blobs,
    max 2 levels, printable-text check.
 6. Tokenize to words with offsets; light suffix stemming.
 
@@ -221,7 +222,7 @@ only in a variant also raises an `obfuscation` signal.
 - Rules are data (`HeuristicRule`): id, category, threat category, severity,
   weight, patterns, applicable sources, enabled flag.
 - Pattern types:
-  - **proximity**: ordered term sets with bounded token gaps — linear time,
+  - **proximity**: ordered term sets with bounded token gaps - linear time,
     robust to filler words ("ignore _all of the_ previous instructions").
   - **regex**: only for structural signals (chat-template tokens, markdown
     image beacons); each regex is anchored to bounded quantifiers and covered
@@ -241,7 +242,7 @@ Rule packs: `instruction_override`, `role_manipulation`, `jailbreak`,
 - `EmbeddingProvider` interface (`embed`, `embedBatch?`, `model`, `dimensions`).
 - Providers: `LexicalHashingEmbeddingProvider` (built-in, offline,
   deterministic signed feature hashing of word uni/bi-grams and character
-  n-grams — **not a neural model**); `OpenAICompatibleEmbeddingProvider`
+  n-grams - **not a neural model**); `OpenAICompatibleEmbeddingProvider`
   (hosted, optional); `TransformersEmbeddingProvider` in
   `@promptshield/embeddings` (local neural, MiniLM via transformers.js).
 - Curated exemplar repository of attack families **and benign anchors**.
@@ -274,9 +275,9 @@ Deterministic aggregation per segment:
 1. For each detected result and category: `s = confidence × layerWeight × detectorWeight`.
 2. Within a layer, take the **max** (rules in one layer are correlated).
 3. Across layers (sorted desc): `combined = 1 − (1 − s₁) · Π(1 − α·sᵢ)` with
-   corroboration factor `α = 0.5` — independent corroboration raises
+   corroboration factor `α = 0.5` - independent corroboration raises
    confidence, but correlated layers are not simply summed.
-4. Category weight (e.g. `obfuscation` 0.6 — obfuscation alone is not an attack).
+4. Category weight (e.g. `obfuscation` 0.6 - obfuscation alone is not an attack).
 5. Untrusted-data multiplier for injection categories in data channels.
 6. `score = 100 · max_c(combined_c · weight_c)` + bounded multi-category bonus
    - bounded conversation boost.
@@ -298,7 +299,7 @@ Precedence (documented and tested):
 1. No detections → `defaultAction`.
 2. Base action = channel-specific map (input / retrieval / tool_output /
    output) falling back to the global severity → action map.
-3. Category overrides apply `action` or `minAction` (floors) — most restrictive wins.
+3. Category overrides apply `action` or `minAction` (floors) - most restrictive wins.
 4. Non-override rules act as floors (most restrictive wins).
 5. The highest-priority matching rule with `override: true` sets the action
    outright (explicit allowlisting is possible but always recorded).
@@ -318,7 +319,7 @@ Strictness order: `allow < flag < redact < escalate < require_approval < block`.
 | block            | standardized error               | request blocked                           | request blocked | response replaced              |
 
 Every modification is recorded as a `Redaction` (`type`, raw offsets, length,
-salted fingerprint) — never the original value.
+salted fingerprint) - never the original value.
 
 ## 13. Tool-call security gateway (`packages/core/src/security/tool-gateway`)
 
@@ -337,7 +338,7 @@ flowchart TD
   G -- yes --> H[Approval hook / require_approval]
   G -- no --> I{Argument risk ≥ threshold?}
   I -- block --> X
-  I -- ok --> J[allow — host executes]
+  I -- ok --> J[allow - host executes]
   H -- approved --> J
   H -- rejected --> X
 ```
@@ -375,7 +376,7 @@ opt-in (`conversation.retainFragments`).
 Partial-response policy (proxy): on a mid-stream block the proxy stops
 forwarding, emits a final chunk with `finish_reason: "content_filter"` and a
 `promptshield` error object, then `[DONE]`. Clients may have received up to
-the released prefix — documented, not hidden.
+the released prefix - documented, not hidden.
 
 ## 16. Proxy deployment
 
@@ -420,10 +421,10 @@ sequenceDiagram
 ```mermaid
 flowchart TB
   subgraph Redis (ephemeral, TTL everywhere)
-    RL[ps:rl:{keyId}:{window} — rate limit counters]
-    CS[ps:conv:{id} — conversation state hash]
-    CN[ps:canary:{requestId} — canary token]
-    UA[ps:usage:{keyId} — usage anomaly counters]
+    RL[ps:rl:{keyId}:{window} - rate limit counters]
+    CS[ps:conv:{id} - conversation state hash]
+    CN[ps:canary:{requestId} - canary token]
+    UA[ps:usage:{keyId} - usage anomaly counters]
   end
   subgraph PostgreSQL (durable, optional)
     EV[security_events]
@@ -435,7 +436,7 @@ flowchart TB
 
 Redis is optional (memory implementations exist); on Redis errors the store
 degrades to the in-process fallback and emits a metric. Postgres stores
-events only — no prompt content unless `privacy.retainPayloads` is set.
+events only - no prompt content unless `privacy.retainPayloads` is set.
 
 ## 18. Observability
 
@@ -447,20 +448,20 @@ events only — no prompt content unless `privacy.retainPayloads` is set.
   `promptshield_classifier_calls_total{outcome}`,
   `promptshield_classifier_cost_usd_total`, `promptshield_risk_score`,
   `promptshield_upstream_errors_total{kind}`,
-  `promptshield_false_positive_reports_total`. Labels are bounded enums —
+  `promptshield_false_positive_reports_total`. Labels are bounded enums -
   never content.
 - `TracerLike` structurally compatible with the OpenTelemetry API `Tracer`;
   spans per pipeline stage, no content attributes.
 - `EventSink` (memory ring buffer, logger, Postgres, composite) for
   `SecurityEvent`s; `reportFalsePositive(eventId)` hook.
 
-## 19. Component security review (Rule 6)
+## 19. Component security review
 
 | Component    | Bypass?                                                     | Crash on malicious input?                                                       | Leak?                                                            | DoS?                                      | False sense of security?                 | Dependency failure                             |
 | ------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------- | ---------------------------------------------- |
 | Normalizer   | Unknown encodings / languages                               | Bounded decode depth, size limits, no recursion on attacker data beyond depth 2 | No                                                               | Linear passes, bounded variants           | Normalization ≠ understanding            | n/a                                            |
 | Heuristic    | Paraphrase, other languages                                 | Proximity matcher is linear; regexes bounded + ReDoS tests                      | Excerpts only in in-memory results                               | Input limits                              | Documented as signature-based            | n/a                                            |
-| Semantic     | Low lexical overlap (lexical model); adversarial embeddings | Bounded chunks                                                                  | Hosted provider receives text — opt-in                           | Chunk cap, cache, timeout                 | Similarity ≠ intent; margin gate         | Provider error → degraded, other layers decide |
+| Semantic     | Low lexical overlap (lexical model); adversarial embeddings | Bounded chunks                                                                  | Hosted provider receives text - opt-in                           | Chunk cap, cache, timeout                 | Similarity ≠ intent; margin gate         | Provider error → degraded, other layers decide |
 | Classifier   | Can be fooled into "benign"                                 | Strict schema; non-JSON → failure path                                          | Sends content to provider → explicit acknowledgement + redaction | Escalation-only, timeout, retries bounded | Escalate-only default                    | `neutral` / `fail-closed`                      |
 | Canary       | Paraphrased leakage                                         | n/a                                                                             | Token kept server-side                                           | TTL cleanup, bounded store                | "Detects, does not prevent"              | Store error → canary skipped + degraded        |
 | PII/secrets  | Novel formats, split values                                 | Bounded regexes                                                                 | Values never in evidence/events                                  | Bounded                                   | FP rates documented                      | n/a                                            |

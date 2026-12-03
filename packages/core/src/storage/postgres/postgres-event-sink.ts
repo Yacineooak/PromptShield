@@ -67,7 +67,7 @@ function row(e: SecurityEvent): unknown[] {
 }
 
 /**
- * Batched, bounded PostgreSQL sink. Stores structured events only — no prompt
+ * Batched, bounded PostgreSQL sink. Stores structured events only - no prompt
  * content unless `privacy.retainPayloads` populated `payload` upstream.
  * Schema: infrastructure/postgres/migrations/001_security_events.sql.
  */

@@ -9,7 +9,7 @@ import type { ChatCompletionRequest, ChatCompletionResponse, ChatMessage } from 
 export interface NormalizeOptions {
   /**
    * Override provenance per message. Use this to mark RAG context that your
-   * app places inside system/user messages as `retrieval` — PromptShield cannot
+   * app places inside system/user messages as `retrieval` - PromptShield cannot
    * infer provenance from position.
    */
   sourceFor?: (message: ChatMessage, index: number) => ContentSource | undefined;
@@ -42,7 +42,7 @@ function partText(part: Record<string, unknown>): string | null {
  * Converts chat messages into provenance-tagged segments. Each text part
  * becomes its own segment (metadata.messageIndex / partIndex) so sanitized
  * content can be written back precisely. Assistant tool-call arguments in the
- * history are inspected too — clients can forge them.
+ * history are inspected too - clients can forge them.
  */
 export function messagesToSegments(
   messages: readonly ChatMessage[],

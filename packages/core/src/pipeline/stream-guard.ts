@@ -39,7 +39,7 @@ export interface StreamFinal {
   blocked: boolean;
   /**
    * True when the full-response analysis found a violation that overlaps text
-   * ALREADY released to the client — it is reported and the stream terminated,
+   * ALREADY released to the client - it is reported and the stream terminated,
    * but released text cannot be recalled.
    */
   postHoc: boolean;

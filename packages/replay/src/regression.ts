@@ -117,7 +117,7 @@ export function loadScenario(path: string): RegressionScenario {
 
 /**
  * Re-runs a scenario and compares it with its snapshot. A regression is a
- * change AWAY from the expected label — a new false positive or a new false
+ * change AWAY from the expected label - a new false positive or a new false
  * negative. Improvements, action changes and score drift are reported but do
  * not fail the check.
  */

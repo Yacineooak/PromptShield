@@ -53,7 +53,7 @@ function blockMessage(result: InspectionResult): string {
 }
 
 /**
- * POST /v1/chat/completions — inspect → (optionally inject canary) → forward →
+ * POST /v1/chat/completions - inspect → (optionally inject canary) → forward →
  * inspect output (JSON or SSE) → return a compatible response.
  */
 export async function handleChatCompletions(

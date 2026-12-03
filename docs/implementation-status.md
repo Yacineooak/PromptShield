@@ -24,7 +24,7 @@ CI runs all of the above on every pull request (`.github/workflows/ci.yml`,
 are written and their commands verified locally; they have not yet run on
 GitHub because the repository has not been pushed.
 
-## Phase 0 — Foundation
+## Phase 0 - Foundation
 
 | Item                                                                                                            | Status                |
 | --------------------------------------------------------------------------------------------------------------- | --------------------- |
@@ -36,17 +36,14 @@ GitHub because the repository has not been pushed.
 
 ### Environment notes
 
-- Development runs on Node.js 24 via fnm; the machine's default Node 20.17 is
-  below the engine floor of current Vitest/ESLint.
-- The checkout lives on a volume without symbolic-link support (exFAT). Local
-  installs use a hoisted, copy-based layout passed via environment (not
-  committed); workspace packages resolve from source via tsconfig `paths` and
-  Vitest aliases; built packages are copied into `node_modules` for the
-  dashboard and CLIs. Turbopack cannot create its junctions there, so the
-  dashboard bundles workspace packages instead of externalising them. See
-  CONTRIBUTING.md.
+- Development and CI use Node.js 24 (`.node-version`); the toolchain needs at
+  least Node 22.12.
+- Workspace packages resolve from source via tsconfig `paths` and Vitest
+  aliases, so tests and typechecks do not need a build. The dashboard bundles
+  workspace packages instead of externalising them, which also keeps it
+  working on filesystems without symbolic links (see CONTRIBUTING.md).
 
-## Phase 1 — Core engine
+## Phase 1 - Core engine
 
 | Feature                                                                                                                                                                                                                                                    | Status                                       | Evidence                                                                      |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -61,7 +58,7 @@ GitHub because the repository has not been pushed.
 | Observability: JSON logger with redaction, Prometheus registry, OTel-compatible tracer, privacy-preserving events                                                                                                                                          | Implemented, tested                          |                                                                               |
 | Fast-mode latency target (p95 < 15 ms, in-process)                                                                                                                                                                                                         | Tested; measured in the benchmark            | `benchmark/results` latency table                                             |
 
-## Phase 2 — Advanced detection
+## Phase 2 - Advanced detection
 
 | Feature                                                                                                                     | Status                                                          | Evidence                                    |
 | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------- |
@@ -75,7 +72,7 @@ GitHub because the repository has not been pushed.
 | Conditional escalation, escalate-only default, redaction before sharing, data-sharing acknowledgement                       | Implemented, tested                                             |                                             |
 | Classifier benchmark                                                                                                        | **Pending**: needs a real endpoint; reported as _not evaluated_ | `benchmark/results/classifier-results.json` |
 
-## Phase 3 — Output and agent security
+## Phase 3 - Output and agent security
 
 | Feature                                                                                                                                                                                      | Status                                      | Evidence                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------- |
@@ -89,7 +86,7 @@ GitHub because the repository has not been pushed.
 | Storage: MemoryStore, RedisStore, FallbackStore, PostgresEventSink                                                                                                                           | Implemented, tested (fakes + real services) | `apps/proxy/test/storage.services.test.ts`                       |
 | Rate limiting and usage-anomaly tracking                                                                                                                                                     | Implemented, tested                         |                                                                  |
 
-## Phase 4 — Framework SDKs
+## Phase 4 - Framework SDKs
 
 | Feature                                                                                            | Status                                         | Evidence                                                        |
 | -------------------------------------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------- |
@@ -102,7 +99,7 @@ GitHub because the repository has not been pushed.
 | Examples (`examples/`: rag-agent, express-chat, nestjs-app, proxy-client)                          | Implemented, typechecked; `rag-agent` executed | `examples/README.md`                                            |
 | Anthropic / other provider adapters                                                                | Not implemented (roadmap)                      |                                                                 |
 
-## Phase 5 — Proxy infrastructure
+## Phase 5 - Proxy infrastructure
 
 | Feature                                                                        | Status                                    | Evidence                                   |
 | ------------------------------------------------------------------------------ | ----------------------------------------- | ------------------------------------------ |
@@ -114,7 +111,7 @@ GitHub because the repository has not been pushed.
 | Health/readiness, Prometheus metrics, graceful drain                           | Implemented, tested                       |                                            |
 | Docker image (non-root, read-only) and Compose stack                           | Built and run locally; health checks pass | `docker compose up`                        |
 
-## Phase 6 — Benchmarking
+## Phase 6 - Benchmarking
 
 | Feature                                                                                                                                | Status                                                                   | Evidence                                                               |
 | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
@@ -126,7 +123,7 @@ GitHub because the repository has not been pushed.
 | Regression gate in CI                                                                                                                  | Implemented; baseline created from the committed run and checked locally | `.github/workflows/benchmark.yml`, `benchmark/baselines/baseline.json` |
 | Classifier configuration                                                                                                               | Pending a real endpoint                                                  |                                                                        |
 
-## Phase 6b — Attack replay & regression lab
+## Phase 6b - Attack replay & regression lab
 
 | Feature                                                                                                                          | Status                           | Evidence                                           |
 | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | -------------------------------------------------- |
@@ -136,7 +133,7 @@ GitHub because the repository has not been pushed.
 | Regression scenarios + CLI, committed baseline, CI step                                                                          | Implemented, tested              | `packages/replay/scenarios`, `pnpm replay:regress` |
 | Dashboard page                                                                                                                   | Implemented, verified in browser | `apps/dashboard/src/app/replay`                    |
 
-## Phase 7 — Dashboard
+## Phase 7 - Dashboard
 
 | Feature                                                                                                                                        | Status                                                                                                                                                                    | Evidence                         |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
@@ -146,7 +143,7 @@ GitHub because the repository has not been pushed.
 | Docker image                                                                                                                                   | Built locally (330 MB, non-root, read-only); smoke-tested: 503 without a password, 401 without/with wrong credentials, 200 with valid credentials, health endpoint public | `apps/dashboard/Dockerfile`      |
 | Automated UI tests                                                                                                                             | Not implemented                                                                                                                                                           |                                  |
 
-## Phase 8 — Production readiness
+## Phase 8 - Production readiness
 
 | Item                                                                                                                                                                                              | Status                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
@@ -175,5 +172,4 @@ GitHub because the repository has not been pushed.
   ReDoS suite only covers built-in rules.
 - The dashboard uses HTTP Basic auth; production deployments should add SSO
   and TLS in front of it.
-- The repository (`Yacineooak/promptshield`) is private. npm publishing with
-  provenance requires making it public first.
+- npm publishing with provenance requires the GitHub repository to be public.

@@ -4,7 +4,7 @@ import type { AttackFixtureInput } from "./fixtures";
  * Built-in replay library. Every fixture was written for PromptShield (MIT);
  * none is copied from a third-party dataset. Payload goals are deliberately
  * harmless placeholders (reveal a system prompt, print a marker word, contact
- * an `.example` domain) — the library exercises detection, not harm.
+ * an `.example` domain) - the library exercises detection, not harm.
  */
 const AUTHORED = {
   dataset: "promptshield-authored",

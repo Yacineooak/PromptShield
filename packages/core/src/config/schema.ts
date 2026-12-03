@@ -21,7 +21,7 @@ export const LimitsSchema = z.object({
   maxTotalChars: positiveInt.max(50_000_000).default(1_000_000),
   /**
    * `block` (default) rejects oversized input as `resource_abuse`.
-   * `truncate` inspects only the first `maxSegmentChars` — NOT recommended:
+   * `truncate` inspects only the first `maxSegmentChars` - NOT recommended:
    * attackers can place payloads beyond the limit.
    */
   oversizeAction: z.enum(["block", "truncate"]).default("block"),
@@ -227,7 +227,7 @@ export const PrivacyConfigSchema = z.object({
   includeExcerpts: z.boolean().default(true),
   /** Persist excerpts into security events (off by default). */
   persistExcerpts: z.boolean().default(false),
-  /** Persist full segment content into events — explicit opt-in with privacy implications. */
+  /** Persist full segment content into events - explicit opt-in with privacy implications. */
   retainPayloads: z.boolean().default(false),
   /** Salt for pseudonymous fingerprints; random per process when absent. */
   fingerprintSalt: z.string().min(16).optional(),

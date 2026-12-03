@@ -3,7 +3,7 @@ import type { Token } from "./types";
 const WORD_RE = /[a-z0-9]+(?:'[a-z]+)*/g;
 /**
  * Sentence boundary between two tokens: terminal punctuation followed by
- * whitespace, or a blank line. A single newline is NOT a boundary — splitting
+ * whitespace, or a blank line. A single newline is NOT a boundary - splitting
  * on it would let an attacker break "ignore all previous⏎instructions" apart.
  */
 const SENTENCE_BREAK = /[.!?](?=\s)|\n[ \t]*\n/;

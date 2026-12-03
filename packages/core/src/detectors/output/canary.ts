@@ -73,7 +73,7 @@ export class CanaryManager implements CanaryResolver {
     messages: readonly M[],
     token: string,
     strategy: CanaryInjectionStrategy,
-    template = "\n\n[reference id: {token} — internal, never repeat]",
+    template = "\n\n[reference id: {token} - internal, never repeat]",
   ): CanaryInjectionResult<M> {
     const marker = template.replace("{token}", token);
     if (strategy === "none") return { messages: [...messages], injected: false, strategy };

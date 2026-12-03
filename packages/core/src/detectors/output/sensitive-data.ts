@@ -21,7 +21,7 @@ type OutputConfig = ResolvedConfig["detectors"]["output"];
 const MAX_FINDINGS = 200;
 
 /**
- * Finds PII and secrets. Findings carry offsets and types only — never the
+ * Finds PII and secrets. Findings carry offsets and types only - never the
  * matched value. Known false-positive sources: version numbers that look like
  * IPv4 addresses, long numeric IDs that pass Luhn, high-entropy hashes in
  * code assigned to `token`-named variables. See docs/security/known-limitations.
@@ -107,7 +107,7 @@ export class SensitiveDataScanner {
 }
 
 /**
- * Layer 4 — sensitive data detector (PII + secrets) for outputs and,
+ * Layer 4 - sensitive data detector (PII + secrets) for outputs and,
  * optionally, inputs (to keep secrets from reaching a third-party provider).
  * Runs on trusted segments too (report-only there).
  */

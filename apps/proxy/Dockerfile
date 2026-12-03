@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# PromptShield proxy — multi-stage, non-root, read-only-friendly image.
+# PromptShield proxy - multi-stage, non-root, read-only-friendly image.
 
 FROM node:24-alpine AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH CI=true

@@ -59,7 +59,7 @@ export interface UsageSnapshot {
 /**
  * Per-principal usage anomaly tracking ("excessive or suspicious usage"):
  * flags principals whose block rate or request volume in the window exceeds
- * thresholds — typical of automated jailbreak search.
+ * thresholds - typical of automated jailbreak search.
  */
 export class UsageAnomalyTracker {
   constructor(

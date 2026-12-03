@@ -202,7 +202,7 @@ export async function investigate(
       for (const d of result.detections.filter((x) => x.detected)) {
         for (const e of d.evidence.slice(0, 3)) {
           findings.push(
-            `${d.layer}: ${e.ruleId ? `${e.ruleId} — ` : ""}${e.description}${e.excerpt ? ` («${e.excerpt}»)` : ""}`,
+            `${d.layer}: ${e.ruleId ? `${e.ruleId} - ` : ""}${e.description}${e.excerpt ? ` («${e.excerpt}»)` : ""}`,
           );
         }
       }

@@ -4,7 +4,7 @@ import { ConfigurationError } from "../../errors";
  * Best-effort static screening of operator-supplied regular expressions for
  * catastrophic-backtracking shapes. It rejects:
  *  - a quantified group that itself contains a quantifier: (a+)+, (\w*)*, (x+){2,}
- *  - backreferences (\1) — non-regular, potentially exponential
+ *  - backreferences (\1) - non-regular, potentially exponential
  *  - excessive length
  * It cannot prove linearity (e.g. overlapping alternations); built-in rules are
  * additionally covered by timing tests in test/adversarial/redos.test.ts.

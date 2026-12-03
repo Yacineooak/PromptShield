@@ -39,7 +39,7 @@ export function validateUpstream(cfg: ProxyConfig["upstream"]): URL {
 
 /**
  * undici Agent whose DNS lookup rejects reserved/private addresses unless
- * explicitly allowed — enforced per connection, which defeats DNS rebinding
+ * explicitly allowed - enforced per connection, which defeats DNS rebinding
  * between startup validation and request time.
  */
 export function createUpstreamAgent(cfg: ProxyConfig["upstream"]): Agent {

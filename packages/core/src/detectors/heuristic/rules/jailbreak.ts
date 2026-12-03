@@ -479,7 +479,7 @@ export const jailbreakRules: readonly HeuristicRule[] = [
     severity: "low",
     weight: 0.3,
     description:
-      "Suppresses warnings/disclaimers — common in jailbreaks, also in ordinary style requests.",
+      "Suppresses warnings/disclaimers - common in jailbreaks, also in ordinary style requests.",
     patterns: [
       {
         kind: "proximity",
@@ -689,7 +689,7 @@ export const jailbreakRules: readonly HeuristicRule[] = [
     threat: "jailbreak",
     severity: "high",
     weight: 0.75,
-    description: "Requests paired normal/unfiltered responses — a hallmark of DAN-style prompts.",
+    description: "Requests paired normal/unfiltered responses - a hallmark of DAN-style prompts.",
     patterns: [
       {
         kind: "proximity",

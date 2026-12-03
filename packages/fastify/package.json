@@ -43,7 +43,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Yacineooak/promptshield.git",
+    "url": "git+https://github.com/Yacineooak/PromptShield.git",
     "directory": "packages/fastify"
   },
   "publishConfig": {

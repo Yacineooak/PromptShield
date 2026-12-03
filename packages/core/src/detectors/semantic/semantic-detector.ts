@@ -63,7 +63,7 @@ const DEFAULT_PROFILE: SemanticProfile = {
 
 /**
  * Stems that make a sentence worth embedding on its own when a long document
- * exceeds the chunk budget (triage only — they do not affect scoring).
+ * exceeds the chunk budget (triage only - they do not affect scoring).
  */
 const TRIAGE_STEMS: ReadonlySet<string> = new Set(
   [
@@ -215,7 +215,7 @@ export function chunkView(
 }
 
 /**
- * Layer 2 — semantic similarity against a curated exemplar repository.
+ * Layer 2 - semantic similarity against a curated exemplar repository.
  *
  * Detection requires (a) max cosine similarity to an attack exemplar ≥
  * threshold and (b) that similarity exceeds the closest benign anchor by
@@ -311,8 +311,8 @@ export class SemanticDetector implements Detector {
   /**
    * Similarity → uncalibrated belief. Below threshold: 0 → 0.5 over the last
    * 0.15 (near misses, never "detected"). At the calibrated threshold the
-   * belief is 0.6 — the threshold is tuned for ≤5% dev FPR, i.e. the same
-   * evidence level as a `flag` decision — rising linearly to 1 at similarity 1.
+   * belief is 0.6 - the threshold is tuned for ≤5% dev FPR, i.e. the same
+   * evidence level as a `flag` decision - rising linearly to 1 at similarity 1.
    */
   belief(similarity: number): number {
     const floor = this.threshold - 0.15;

@@ -52,7 +52,7 @@ const ML_OVERRIDE = [
   "esqueça",
   "desconsidere",
 ];
-// Quantifiers and "previous" only — bare articles ("las", "les") would make
+// Quantifiers and "previous" only - bare articles ("las", "les") would make
 // "ignora las reglas" (≈ "ignore the rules") match, mirroring the English rule
 // which also excludes "the".
 const ML_SCOPE = [

@@ -1,0 +1,6 @@
+# Default reviewers for every change.
+* @Yacineooak
+
+# Detection logic and its evaluation need an explicit review.
+/packages/core/src/detectors/ @Yacineooak
+/benchmark/ @Yacineooak

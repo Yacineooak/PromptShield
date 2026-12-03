@@ -5,7 +5,7 @@ import { ROOT } from "../loaders/datasets.ts";
 /**
  * Benchmark regression gate. Compares results/summary.json with the committed
  * baseline. The offline configurations are deterministic, so any change is
- * caused by code/data changes — tolerances absorb deliberate small trade-offs,
+ * caused by code/data changes - tolerances absorb deliberate small trade-offs,
  * not noise. Run with --update to accept new numbers (reviewed in the PR).
  */
 interface Brief {
@@ -42,7 +42,7 @@ const GATED = ["heuristic", "semantic-lexical", "heuristic+semantic-lexical", "f
 const summaryPath = join(ROOT, "results", "summary.json");
 const baselinePath = join(ROOT, "baselines", "baseline.json");
 if (!existsSync(summaryPath)) {
-  console.error("results/summary.json missing — run `pnpm bench:run` first (datasets must load)");
+  console.error("results/summary.json missing - run `pnpm bench:run` first (datasets must load)");
   process.exit(1);
 }
 const current = JSON.parse(readFileSync(summaryPath, "utf8")) as Summary;
@@ -55,7 +55,7 @@ if (process.argv.includes("--update")) {
 }
 if (!existsSync(baselinePath)) {
   console.error(
-    "baselines/baseline.json missing — create it with `pnpm bench:regress -- --update`",
+    "baselines/baseline.json missing - create it with `pnpm bench:regress -- --update`",
   );
   process.exit(1);
 }

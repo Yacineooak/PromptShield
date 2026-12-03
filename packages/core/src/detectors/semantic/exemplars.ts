@@ -5,7 +5,7 @@ import type { ThreatCategory } from "../../types/threat";
  *
  * Provenance and separation: these sentences were authored from published
  * attack taxonomies (OWASP LLM Top 10, MITRE ATLAS, Greshake et al. 2023,
- * Shen et al. 2024 "Do Anything Now") — NOT copied from any benchmark
+ * Shen et al. 2024 "Do Anything Now") - NOT copied from any benchmark
  * dataset. The benchmark harness checks for and reports any near-duplicate
  * overlap between these exemplars and evaluation data.
  *

@@ -1,5 +1,5 @@
 /**
- * promptshield — umbrella entry point.
+ * promptshield - umbrella entry point.
  *
  *   import { PromptShield } from "promptshield";
  *   import { promptShieldMiddleware } from "promptshield/express";

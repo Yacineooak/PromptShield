@@ -49,7 +49,7 @@ export interface DetectionResult {
   segmentId: string;
   /** Strongest category observed by this detector. */
   category: ThreatCategory;
-  /** Per-category confidence (0–1) — a detector may observe several categories. */
+  /** Per-category confidence (0–1) - a detector may observe several categories. */
   categoryScores: Partial<Record<ThreatCategory, number>>;
   detected: boolean;
   /** 0–1. Interpret according to `calibration`; NOT a probability of attack success. */
