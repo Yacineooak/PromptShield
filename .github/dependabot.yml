@@ -26,5 +26,9 @@ updates:
     directories: ["/apps/proxy", "/apps/dashboard"]
     schedule:
       interval: weekly
+    # Stay on the Node.js LTS line; odd-numbered majors are short-lived.
+    ignore:
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "build(deps)"
