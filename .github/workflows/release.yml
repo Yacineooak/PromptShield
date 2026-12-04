@@ -4,14 +4,19 @@
 #    "Version Packages" PR that bumps versions (semver) and writes CHANGELOG.md
 #    files from pending changesets. It never publishes.
 # 2. Publishing to npm is a separate, manual step: run this workflow from the
-#    Actions tab ("Run workflow") with confirm = "publish". The job also uses
-#    the "npm-release" environment; add required reviewers to it
-#    (Settings → Environments) where your plan supports them. A manual trigger
-#    is required either way, because GitHub creates a missing environment
-#    without protection rules and free private repositories cannot add them.
-# 3. npm provenance (id-token: write) only works from a PUBLIC repository;
-#    make the repository public before the first publish. Changesets creates
-#    the git tags and GitHub releases.
+#    Actions tab ("Run workflow") with confirm = "publish". The job runs in the
+#    "npm-release" environment; add required reviewers to it
+#    (Settings → Environments) to also require an approval.
+# 3. Authentication: npm tries trusted publishing (OIDC, id-token: write)
+#    first and falls back to the NPM_TOKEN secret.
+#    - First release: the packages do not exist on npm yet and a trusted
+#      publisher can only be added to an existing package, so the first
+#      publish uses NPM_TOKEN (a short-lived granular token).
+#    - Later releases: each package trusts this workflow (release.yml,
+#      environment npm-release) and the NPM_TOKEN secret is deleted.
+#    Steps are in .changeset/README.md. npm generates provenance in both
+#    modes because the repository is public. Changesets creates the git tags
+#    and GitHub releases.
 name: Release
 
 on:
@@ -70,8 +75,16 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .node-version
-          cache: pnpm
           registry-url: https://registry.npmjs.org
+          # No dependency cache in the publish job, so a poisoned cache
+          # cannot reach a release.
+          package-manager-cache: false
+      # pnpm publish hands the upload to the npm CLI, which does the OIDC
+      # exchange for trusted publishing from npm 11.5.1.
+      - name: Require npm 11.5.1 or later
+        run: |
+          npm --version
+          node -e 'const [a, b, c] = process.argv[1].split(".").map(Number); if (a * 1e6 + b * 1e3 + c < 11005001) { console.error("npm 11.5.1 or later is required for trusted publishing"); process.exit(1); }' "$(npm --version)"
       - run: pnpm install --frozen-lockfile
       - name: Verify before publishing
         run: |
@@ -87,5 +100,8 @@ jobs:
           createGithubReleases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Fallback for the first release only. Once every package has a
+          # trusted publisher, delete the NPM_TOKEN secret; this is then empty
+          # and npm authenticates with OIDC alone.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"

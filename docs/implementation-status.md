@@ -145,14 +145,14 @@ GitHub because the repository has not been pushed.
 
 ## Phase 8 - Production readiness
 
-| Item                                                                                                                                                                                              | Status                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| README, SECURITY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md                                                                                                                                          | Documented                                                                                                                |
-| Security docs: data handling, known limitations, fail modes, disclosure                                                                                                                           | Documented                                                                                                                |
-| Guides: integrations, configuration, deployment; API reference + TypeDoc                                                                                                                          | Documented; `pnpm docs:api` generates HTML                                                                                |
-| Adversarial test suite (ReDoS, evasion, fuzzing)                                                                                                                                                  | Implemented; found and fixed a quadratic regex (PS-DL-003) and missed nested base64                                       |
-| CI/CD: CI, security (gitleaks, CodeQL, dependency review, audit), benchmark regression, release (Changesets version PRs; npm publish only by a manual run with explicit confirmation), Dependabot | Implemented (actions pinned to commit SHAs); CodeQL and dependency review run only on public repos or with `GHAS_ENABLED` |
-| npm release preparation                                                                                                                                                                           | Changesets configured; nothing published (manual `confirm: publish` run required; provenance requires a public repo)      |
+| Item                                                                                                                                                                                              | Status                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| README, SECURITY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md                                                                                                                                          | Documented                                                                                                                                                                                 |
+| Security docs: data handling, known limitations, fail modes, disclosure                                                                                                                           | Documented                                                                                                                                                                                 |
+| Guides: integrations, configuration, deployment; API reference + TypeDoc                                                                                                                          | Documented; `pnpm docs:api` generates HTML                                                                                                                                                 |
+| Adversarial test suite (ReDoS, evasion, fuzzing)                                                                                                                                                  | Implemented; found and fixed a quadratic regex (PS-DL-003) and missed nested base64                                                                                                        |
+| CI/CD: CI, security (gitleaks, CodeQL, dependency review, audit), benchmark regression, release (Changesets version PRs; npm publish only by a manual run with explicit confirmation), Dependabot | Implemented (actions pinned to commit SHAs); CodeQL and dependency review run only on public repos or with `GHAS_ENABLED`                                                                  |
+| npm release preparation                                                                                                                                                                           | Changesets configured; nothing published. Manual `confirm: publish` run; first release with a one-day `NPM_TOKEN`, later releases with npm trusted publishing (see `.changeset/README.md`) |
 
 ## Known issues
 
@@ -172,4 +172,7 @@ GitHub because the repository has not been pushed.
   ReDoS suite only covers built-in rules.
 - The dashboard uses HTTP Basic auth; production deployments should add SSO
   and TLS in front of it.
-- npm publishing with provenance requires the GitHub repository to be public.
+- The first npm release authenticates with a granular `NPM_TOKEN`, because npm
+  only accepts a trusted publisher for a package that already exists. Delete
+  the token after that release and publish with trusted publishing from then
+  on.
