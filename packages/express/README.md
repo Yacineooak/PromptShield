@@ -1,11 +1,11 @@
-# @promptshield/express
+# @promptshield-js/express
 
 Express middleware for [PromptShield](../../README.md).
 
 ```ts
 import express from "express";
-import { PromptShield } from "@promptshield/core";
-import { promptShieldMiddleware } from "@promptshield/express";
+import { PromptShield } from "@promptshield-js/core";
+import { promptShieldMiddleware } from "@promptshield-js/express";
 
 const shield = new PromptShield({ mode: "balanced" });
 const app = express();

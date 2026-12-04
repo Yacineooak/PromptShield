@@ -10,9 +10,9 @@
  * Any OpenAI-compatible server works (vLLM, Ollama's /v1, LM Studio, …).
  */
 import express from "express";
-import { PromptShield } from "promptshield";
-import { promptShieldMiddleware } from "promptshield/express";
-import { createGuardedFetch } from "promptshield/openai";
+import { PromptShield } from "promptshield-js";
+import { promptShieldMiddleware } from "promptshield-js/express";
+import { createGuardedFetch } from "promptshield-js/openai";
 
 const baseUrl = process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1";
 const apiKey = process.env.OPENAI_API_KEY;

@@ -10,7 +10,7 @@ import {
   type SecurityAction,
   type Severity,
   type ThreatCategory,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 import type { AttackFixture } from "./fixtures";
 
 export interface ReplayConfiguration {

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Logger, PgQueryable, RedisClientLike } from "@promptshield/core";
+import type { Logger, PgQueryable, RedisClientLike } from "@promptshield-js/core";
 
 export interface RedisHandle {
   client: RedisClientLike & { ping(): Promise<string>; quit(): Promise<unknown> };

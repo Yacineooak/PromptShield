@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { resolveConfig, SensitiveDataScanner } from "@promptshield/core";
+import { resolveConfig, SensitiveDataScanner } from "@promptshield-js/core";
 import { z } from "zod";
 import { BUILTIN_FIXTURES } from "./builtin-library";
 import { AttackFixtureSchema, type AttackFixture, type AttackFixtureInput } from "./fixtures";

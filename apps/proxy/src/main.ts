@@ -1,4 +1,4 @@
-import { createJsonLogger, ConfigurationError } from "@promptshield/core";
+import { createJsonLogger, ConfigurationError } from "@promptshield-js/core";
 import { loadConfig } from "./configuration/config";
 import { createProxyApp } from "./server/app";
 import {

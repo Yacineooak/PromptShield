@@ -32,14 +32,14 @@ actually implemented and tested.
 
 ```text
 packages/
-  core/                       @promptshield/core        engine; runtime deps: zod only
-  providers/openai-compatible @promptshield/openai-compatible  request/response/SSE adapters, guarded fetch
-  providers/embeddings        @promptshield/embeddings  local neural embeddings (transformers.js, optional peer)
-  express/                    @promptshield/express     Express middleware
-  fastify/                    @promptshield/fastify     Fastify plugin
-  nestjs/                     @promptshield/nestjs      Nest module, service, guard, interceptor
-  replay/                     @promptshield/replay      Attack library, replay engine, regression lab
-  promptshield/               promptshield              umbrella package: `promptshield`, `promptshield/express`, …
+  core/                       @promptshield-js/core        engine; runtime deps: zod only
+  providers/openai-compatible @promptshield-js/openai-compatible  request/response/SSE adapters, guarded fetch
+  providers/embeddings        @promptshield-js/embeddings  local neural embeddings (transformers.js, optional peer)
+  express/                    @promptshield-js/express     Express middleware
+  fastify/                    @promptshield-js/fastify     Fastify plugin
+  nestjs/                     @promptshield-js/nestjs      Nest module, service, guard, interceptor
+  replay/                     @promptshield-js/replay      Attack library, replay engine, regression lab
+  promptshield/               promptshield-js              umbrella package: `promptshield-js`, `promptshield-js/express`, …
 apps/
   proxy/                      OpenAI-compatible security gateway (Docker)
   dashboard/                  Next.js security console (optional)
@@ -50,8 +50,8 @@ infrastructure/               Postgres migrations, Redis config, NGINX
 ```
 
 **Decision D1 - scoped packages + umbrella package.** The intended developer
-experience (`import { PromptShield } from "promptshield"` and
-`"promptshield/express"`) is provided by an umbrella package that re-exports
+experience (`import { PromptShield } from "promptshield-js"` and
+`"promptshield-js/express"`) is provided by an umbrella package that re-exports
 scoped packages. Scoped packages keep framework peer dependencies isolated: an
 Express user never installs NestJS. _Tradeoff:_ two names for the same
 symbols; the umbrella is the documented entry point.
@@ -87,7 +87,7 @@ flowchart TB
     PRX[Standalone proxy]
   end
 
-  subgraph Core["@promptshield/core"]
+  subgraph Core["@promptshield-js/core"]
     NORM[Normalization + provenance]
     subgraph Detectors
       H[Heuristic]
@@ -244,7 +244,7 @@ Rule packs: `instruction_override`, `role_manipulation`, `jailbreak`,
   deterministic signed feature hashing of word uni/bi-grams and character
   n-grams - **not a neural model**); `OpenAICompatibleEmbeddingProvider`
   (hosted, optional); `TransformersEmbeddingProvider` in
-  `@promptshield/embeddings` (local neural, MiniLM via transformers.js).
+  `@promptshield-js/embeddings` (local neural, MiniLM via transformers.js).
 - Curated exemplar repository of attack families **and benign anchors**.
   Score = max cosine similarity to attack exemplars, gated by a margin over the
   best benign anchor. Thresholds are provider-specific and tuned only on the

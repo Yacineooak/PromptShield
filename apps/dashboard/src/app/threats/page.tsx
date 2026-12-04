@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { SecurityEvent } from "@promptshield/core";
+import type { SecurityEvent } from "@promptshield-js/core";
 import { BarList, Card, ConnectionNotice, PageHeader, StatTile, Tag } from "@/components/ui";
 import { getEvents } from "@/lib/admin-api";
 import { formatCount, humanize, sortedEntries } from "@/lib/format";

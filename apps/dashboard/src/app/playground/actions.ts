@@ -5,7 +5,7 @@ import {
   type ContentSource,
   type InspectionResult,
   type PipelineMode,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 import { inspectViaProxy, proxyConfigured } from "@/lib/admin-api";
 import { assertAuthorized } from "@/lib/guard";
 

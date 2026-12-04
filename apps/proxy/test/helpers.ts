@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
-import { noopLogger } from "@promptshield/core";
+import { noopLogger } from "@promptshield-js/core";
 import { generateApiKey } from "../src/authentication/api-keys";
 import { loadConfig, type ProxyConfig } from "../src/configuration/config";
 import { createProxyApp, type ProxyApp, type ProxyDeps } from "../src/server/app";

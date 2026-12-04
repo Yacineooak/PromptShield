@@ -6,7 +6,7 @@ problem. The proxy loads the same object from `PROMPTSHIELD_CONFIG_FILE`
 (JSON). The resolved configuration is available as `shield.config`.
 
 ```ts
-import { PromptShield } from "promptshield";
+import { PromptShield } from "promptshield-js";
 
 const shield = new PromptShield({
   mode: "balanced",
@@ -50,7 +50,7 @@ validated for linear-time safety), `sources`, `detectionThreshold` (0.2).
 provider's calibration profile), `topK` (3), `maxChunks` (24),
 `chunkTokens` (64), `sources`, `useBenignAnchors` (true), `cacheSize` (5 000).
 The provider is a dependency: `deps.embeddingProvider` (default: offline
-lexical model; local MiniLM via `@promptshield/embeddings`; any
+lexical model; local MiniLM via `@promptshield-js/embeddings`; any
 OpenAI-compatible embeddings endpoint).
 
 **`classifier`**: `enabled` (false), `escalation.{minScore: 20, maxScore: 75,

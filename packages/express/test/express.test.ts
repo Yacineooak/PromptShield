@@ -1,7 +1,7 @@
 import express from "express";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
-import { PromptShield } from "@promptshield/core";
+import { PromptShield } from "@promptshield-js/core";
 import { promptShieldMiddleware } from "../src";
 
 function app(

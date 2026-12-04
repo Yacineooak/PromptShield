@@ -4,7 +4,7 @@
  *
  *   pnpm build:packages && pnpm --filter @promptshield-examples/rag-agent start
  */
-import { PromptShield, type InspectionResult } from "promptshield";
+import { PromptShield, type InspectionResult } from "promptshield-js";
 import { z } from "zod";
 
 const shield = new PromptShield(

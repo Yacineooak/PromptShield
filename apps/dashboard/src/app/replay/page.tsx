@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AttackLibrary } from "@promptshield/replay";
+import { AttackLibrary } from "@promptshield-js/replay";
 import { PageHeader } from "@/components/ui";
 import { listScenarioFiles } from "./actions";
 import { ReplayLab } from "./replay-lab";

@@ -1,5 +1,5 @@
 {
-  "name": "@promptshield/openai-compatible",
+  "name": "@promptshield-js/openai-compatible",
   "version": "0.1.0",
   "description": "OpenAI-compatible request/response/SSE adapters and a guarded fetch for PromptShield.",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@promptshield/core": "workspace:*",
+    "@promptshield-js/core": "workspace:*",
     "zod": "^4.6.7"
   },
   "repository": {

@@ -14,7 +14,7 @@ import {
   type ConfigurationSummary,
   type FixtureComparison,
   type ReplayConfiguration,
-} from "@promptshield/replay";
+} from "@promptshield-js/replay";
 import { replayScenariosDir } from "@/lib/data-paths";
 import { assertAuthorized } from "@/lib/guard";
 

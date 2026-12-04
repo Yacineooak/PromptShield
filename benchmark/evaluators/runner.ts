@@ -1,4 +1,4 @@
-import type { PromptShield, SemanticDetector, ThreatCategory } from "@promptshield/core";
+import type { PromptShield, SemanticDetector, ThreatCategory } from "@promptshield-js/core";
 import type { BenchmarkItem } from "../loaders/datasets.ts";
 
 export interface ItemResult {

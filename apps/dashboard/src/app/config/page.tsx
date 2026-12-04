@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SEVERITIES } from "@promptshield/core";
+import { SEVERITIES } from "@promptshield-js/core";
 import { ActionBadge, Card, ConnectionNotice, PageHeader, Tag } from "@/components/ui";
 import { getConfig } from "@/lib/admin-api";
 import { humanize } from "@/lib/format";

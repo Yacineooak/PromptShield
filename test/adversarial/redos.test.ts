@@ -5,7 +5,7 @@ import {
   normalizeText,
   resolveConfig,
   SensitiveDataScanner,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 
 /**
  * ReDoS / algorithmic-complexity regression suite. Every heuristic regex and

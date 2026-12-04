@@ -1,5 +1,5 @@
 {
-  "name": "promptshield",
+  "name": "promptshield-js",
   "version": "0.1.0",
   "description": "Security middleware for LLM applications: prompt injection, jailbreak, leakage, RAG poisoning, and tool-call protection.",
   "license": "MIT",
@@ -85,12 +85,12 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@promptshield/core": "workspace:*",
-    "@promptshield/embeddings": "workspace:*",
-    "@promptshield/express": "workspace:*",
-    "@promptshield/fastify": "workspace:*",
-    "@promptshield/nestjs": "workspace:*",
-    "@promptshield/openai-compatible": "workspace:*"
+    "@promptshield-js/core": "workspace:*",
+    "@promptshield-js/embeddings": "workspace:*",
+    "@promptshield-js/express": "workspace:*",
+    "@promptshield-js/fastify": "workspace:*",
+    "@promptshield-js/nestjs": "workspace:*",
+    "@promptshield-js/openai-compatible": "workspace:*"
   },
   "peerDependencies": {
     "@huggingface/transformers": ">=3.0.0",

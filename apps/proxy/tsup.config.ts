@@ -9,7 +9,7 @@ export default defineConfig({
   target: "node22",
   sourcemap: true,
   clean: true,
-  noExternal: [/^@promptshield\//],
+  noExternal: [/^@promptshield-js\//],
   external: ["ioredis", "pg", "undici", "zod"],
   banner: { js: "#!/usr/bin/env node" },
 });

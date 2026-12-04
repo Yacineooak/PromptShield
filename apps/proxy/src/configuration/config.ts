@@ -4,7 +4,7 @@ import {
   ConfigurationError,
   type PromptShieldConfigInput,
   type ToolPolicy,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 
 const bool = z
   .union([z.boolean(), z.string()])
@@ -99,7 +99,7 @@ function parseKeys(entries: string[], name: string): ApiKeyRecord[] {
     const m = /^([A-Za-z0-9_-]{3,64}):([0-9a-f]{64})$/.exec(e);
     if (!m?.[1] || !m[2])
       throw new ConfigurationError(`Invalid ${name} entry`, [
-        "expected <id>:<sha256-hex> (generate with `pnpm --filter @promptshield/proxy keygen`)",
+        "expected <id>:<sha256-hex> (generate with `pnpm --filter @promptshield-js/proxy keygen`)",
       ]);
     return { id: m[1], hash: m[2] };
   });

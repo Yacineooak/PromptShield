@@ -1,1 +1,1 @@
-export * from "@promptshield/nestjs";
+export * from "@promptshield-js/nestjs";

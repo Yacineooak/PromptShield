@@ -16,7 +16,7 @@ export default defineConfig({
   target: "node22",
   // Re-export the scoped packages; never bundle them or framework peers.
   external: [
-    /^@promptshield\//,
+    /^@promptshield-js\//,
     "express",
     "fastify",
     /^@nestjs\//,

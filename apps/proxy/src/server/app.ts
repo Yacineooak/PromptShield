@@ -17,7 +17,7 @@ import {
   UsageAnomalyTracker,
   type KeyValueStore,
   type Logger,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 import type { Agent } from "undici";
 import { authenticate } from "../authentication/api-keys";
 import type { ProxyConfig } from "../configuration/config";

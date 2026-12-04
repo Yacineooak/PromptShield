@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { PromptShield } from "promptshield";
-import { promptShieldMiddleware } from "promptshield/express";
-import { createGuardedFetch } from "promptshield/openai";
+import { PromptShield } from "promptshield-js";
+import { promptShieldMiddleware } from "promptshield-js/express";
+import { createGuardedFetch } from "promptshield-js/openai";
 
-describe("promptshield umbrella package", () => {
+describe("promptshield-js umbrella package", () => {
   it("re-exports the core and integrations with the documented developer experience", async () => {
     const shield = new PromptShield({
       mode: "balanced",

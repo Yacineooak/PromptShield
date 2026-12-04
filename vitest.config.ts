@@ -8,21 +8,21 @@ const r = (p: string): string => fileURLToPath(new URL(p, import.meta.url));
  * against stale builds. Order matters: exact matches before prefixes.
  */
 const alias = [
-  { find: /^@promptshield\/core$/, replacement: r("./packages/core/src/index.ts") },
+  { find: /^@promptshield-js\/core$/, replacement: r("./packages/core/src/index.ts") },
   {
-    find: /^@promptshield\/openai-compatible$/,
+    find: /^@promptshield-js\/openai-compatible$/,
     replacement: r("./packages/providers/openai-compatible/src/index.ts"),
   },
   {
-    find: /^@promptshield\/embeddings$/,
+    find: /^@promptshield-js\/embeddings$/,
     replacement: r("./packages/providers/embeddings/src/index.ts"),
   },
-  { find: /^@promptshield\/express$/, replacement: r("./packages/express/src/index.ts") },
-  { find: /^@promptshield\/fastify$/, replacement: r("./packages/fastify/src/index.ts") },
-  { find: /^@promptshield\/nestjs$/, replacement: r("./packages/nestjs/src/index.ts") },
-  { find: /^@promptshield\/replay$/, replacement: r("./packages/replay/src/index.ts") },
-  { find: /^promptshield$/, replacement: r("./packages/promptshield/src/index.ts") },
-  { find: /^promptshield\/(.+)$/, replacement: r("./packages/promptshield/src/$1.ts") },
+  { find: /^@promptshield-js\/express$/, replacement: r("./packages/express/src/index.ts") },
+  { find: /^@promptshield-js\/fastify$/, replacement: r("./packages/fastify/src/index.ts") },
+  { find: /^@promptshield-js\/nestjs$/, replacement: r("./packages/nestjs/src/index.ts") },
+  { find: /^@promptshield-js\/replay$/, replacement: r("./packages/replay/src/index.ts") },
+  { find: /^promptshield-js$/, replacement: r("./packages/promptshield/src/index.ts") },
+  { find: /^promptshield-js\/(.+)$/, replacement: r("./packages/promptshield/src/$1.ts") },
 ];
 
 export default defineConfig({

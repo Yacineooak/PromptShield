@@ -8,10 +8,10 @@ RUN corepack enable && corepack prepare pnpm@10.18.2 --activate
 FROM base AS build
 WORKDIR /repo
 COPY . .
-RUN pnpm install --frozen-lockfile --ignore-scripts --filter "@promptshield/dashboard..."
+RUN pnpm install --frozen-lockfile --ignore-scripts --filter "@promptshield-js/dashboard..."
 # Workspace dependencies (core, replay) first, then the Next.js standalone build.
-RUN pnpm --filter "@promptshield/dashboard^..." run build
-RUN pnpm --filter @promptshield/dashboard run build
+RUN pnpm --filter "@promptshield-js/dashboard^..." run build
+RUN pnpm --filter @promptshield-js/dashboard run build
 
 FROM node:24-alpine AS runtime
 ENV NODE_ENV=production \

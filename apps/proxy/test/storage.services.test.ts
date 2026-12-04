@@ -13,7 +13,7 @@ import {
   PostgresEventSink,
   PromptShield,
   RedisStore,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 import {
   connectPostgres,
   connectRedis,

@@ -4,19 +4,19 @@
   "commit": false,
   "fixed": [
     [
-      "@promptshield/core",
-      "@promptshield/openai-compatible",
-      "@promptshield/embeddings",
-      "@promptshield/express",
-      "@promptshield/fastify",
-      "@promptshield/nestjs",
-      "@promptshield/replay",
-      "promptshield"
+      "@promptshield-js/core",
+      "@promptshield-js/openai-compatible",
+      "@promptshield-js/embeddings",
+      "@promptshield-js/express",
+      "@promptshield-js/fastify",
+      "@promptshield-js/nestjs",
+      "@promptshield-js/replay",
+      "promptshield-js"
     ]
   ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@promptshield/proxy", "@promptshield/dashboard", "@promptshield/benchmark"]
+  "ignore": ["@promptshield-js/proxy", "@promptshield-js/dashboard", "@promptshield-js/benchmark"]
 }

@@ -16,7 +16,7 @@ import {
   PromptShieldGuard,
   PromptShieldInterceptor,
   PromptShieldModule,
-} from "promptshield/nestjs";
+} from "promptshield-js/nestjs";
 
 class ChatController {
   chat(body: { prompt: string }): { output: string } {

@@ -112,10 +112,10 @@ importers:
 
   apps/dashboard:
     dependencies:
-      '@promptshield/core':
+      '@promptshield-js/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@promptshield/replay':
+      '@promptshield-js/replay':
         specifier: workspace:*
         version: link:../../packages/replay
       lucide-react:
@@ -158,10 +158,10 @@ importers:
 
   apps/proxy:
     dependencies:
-      '@promptshield/core':
+      '@promptshield-js/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@promptshield/openai-compatible':
+      '@promptshield-js/openai-compatible':
         specifier: workspace:*
         version: link:../../packages/providers/openai-compatible
       ioredis:
@@ -183,10 +183,10 @@ importers:
 
   benchmark:
     dependencies:
-      '@promptshield/core':
+      '@promptshield-js/core':
         specifier: workspace:*
         version: link:../packages/core
-      '@promptshield/embeddings':
+      '@promptshield-js/embeddings':
         specifier: workspace:*
         version: link:../packages/providers/embeddings
       hyparquet:
@@ -205,7 +205,7 @@ importers:
       express:
         specifier: ^5.3.0
         version: 5.3.0
-      promptshield:
+      promptshield-js:
         specifier: workspace:*
         version: link:../../packages/promptshield
     devDependencies:
@@ -224,7 +224,7 @@ importers:
       '@nestjs/platform-express':
         specifier: ^11.2.12
         version: 11.2.12(@nestjs/common@11.2.12(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.12)
-      promptshield:
+      promptshield-js:
         specifier: workspace:*
         version: link:../../packages/promptshield
       reflect-metadata:
@@ -238,7 +238,7 @@ importers:
 
   examples/rag-agent:
     dependencies:
-      promptshield:
+      promptshield-js:
         specifier: workspace:*
         version: link:../../packages/promptshield
       zod:
@@ -253,10 +253,10 @@ importers:
 
   packages/express:
     dependencies:
-      '@promptshield/core':
+      '@promptshield-js/core':
         specifier: workspace:*
         version: link:../core
-      '@promptshield/openai-compatible':
+      '@promptshield-js/openai-compatible':
         specifier: workspace:*
         version: link:../providers/openai-compatible
     devDependencies:
@@ -272,10 +272,10 @@ importers:
 
   packages/fastify:
     dependencies:
-      '@promptshield/core':
+      '@promptshield-js/core':
         specifier: workspace:*
         version: link:../core
-      '@promptshield/openai-compatible':
+      '@promptshield-js/openai-compatible':
         specifier: workspace:*
         version: link:../providers/openai-compatible
     devDependencies:
@@ -285,10 +285,10 @@ importers:
 
   packages/nestjs:
     dependencies:
-      '@promptshield/core':
+      '@promptshield-js/core':
         specifier: workspace:*
         version: link:../core
-      '@promptshield/openai-compatible':
+      '@promptshield-js/openai-compatible':
         specifier: workspace:*
         version: link:../providers/openai-compatible
     devDependencies:
@@ -313,22 +313,22 @@ importers:
 
   packages/promptshield:
     dependencies:
-      '@promptshield/core':
+      '@promptshield-js/core':
         specifier: workspace:*
         version: link:../core
-      '@promptshield/embeddings':
+      '@promptshield-js/embeddings':
         specifier: workspace:*
         version: link:../providers/embeddings
-      '@promptshield/express':
+      '@promptshield-js/express':
         specifier: workspace:*
         version: link:../express
-      '@promptshield/fastify':
+      '@promptshield-js/fastify':
         specifier: workspace:*
         version: link:../fastify
-      '@promptshield/nestjs':
+      '@promptshield-js/nestjs':
         specifier: workspace:*
         version: link:../nestjs
-      '@promptshield/openai-compatible':
+      '@promptshield-js/openai-compatible':
         specifier: workspace:*
         version: link:../providers/openai-compatible
     devDependencies:
@@ -356,7 +356,7 @@ importers:
 
   packages/providers/embeddings:
     dependencies:
-      '@promptshield/core':
+      '@promptshield-js/core':
         specifier: workspace:*
         version: link:../../core
     devDependencies:
@@ -366,7 +366,7 @@ importers:
 
   packages/providers/openai-compatible:
     dependencies:
-      '@promptshield/core':
+      '@promptshield-js/core':
         specifier: workspace:*
         version: link:../../core
       zod:
@@ -375,7 +375,7 @@ importers:
 
   packages/replay:
     dependencies:
-      '@promptshield/core':
+      '@promptshield-js/core':
         specifier: workspace:*
         version: link:../core
       zod:

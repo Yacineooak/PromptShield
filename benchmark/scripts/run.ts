@@ -14,7 +14,7 @@ import {
   SemanticDetector,
   VERSION,
   type EmbeddingProvider,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 import {
   dedupe,
   fetchDatasets,
@@ -102,7 +102,7 @@ const isCurated = (i: { suite: string }): boolean => i.suite.startsWith("prompts
 async function tryMinilm(): Promise<EmbeddingProvider | null> {
   if (skipMinilm) return null;
   try {
-    const { TransformersEmbeddingProvider } = await import("@promptshield/embeddings");
+    const { TransformersEmbeddingProvider } = await import("@promptshield-js/embeddings");
     const p = new TransformersEmbeddingProvider({
       cacheDir: join(ROOT, "datasets", ".cache", "models"),
     });

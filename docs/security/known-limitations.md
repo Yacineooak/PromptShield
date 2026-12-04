@@ -32,7 +32,7 @@ technical uses of attack vocabulary: the `bn-gitignore` replay fixture ("my
 .gitignore keeps ignoring the previous rules") is flagged in balanced mode
 (score 63): a cosine of 0.53 to an override exemplar, corroborated by a
 discounted heuristic hit. Fast mode allows it. A local neural model
-(`@promptshield/embeddings`, MiniLM) is available and benchmarked separately.
+(`@promptshield-js/embeddings`, MiniLM) is available and benchmarked separately.
 
 **Languages.** Heuristic rules cover English, plus instruction-override and
 prompt-disclosure phrasing in French, Spanish, German, Italian and Portuguese.

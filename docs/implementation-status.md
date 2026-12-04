@@ -64,7 +64,7 @@ GitHub because the repository has not been pushed.
 | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------- |
 | `EmbeddingProvider` interface, LRU embedding cache (model + SHA-256 keyed)                                                  | Implemented, tested                                             | `semantic.test.ts`                          |
 | Built-in offline embedding `promptshield/lexical-concept-v1` (**not neural**)                                               | Implemented, tested, benchmark-validated                        |                                             |
-| Local neural embeddings `@promptshield/embeddings` (MiniLM-L6 via transformers.js)                                          | Implemented, benchmark-validated                                | `benchmark/results/semantic-results.json`   |
+| Local neural embeddings `@promptshield-js/embeddings` (MiniLM-L6 via transformers.js)                                       | Implemented, benchmark-validated                                | `benchmark/results/semantic-results.json`   |
 | Hosted OpenAI-compatible embeddings                                                                                         | Implemented, tested against mock server                         |                                             |
 | Exemplar repository: 121 attack exemplars + 61 benign anchors (`2026.12-v1`)                                                | Implemented                                                     | `detectors/semantic/exemplars.ts`           |
 | Semantic detector (sentence-aware chunking, triage, decoded payloads, benign-anchor margin gate, dev-calibrated thresholds) | Implemented, tested, benchmark-validated                        |                                             |
@@ -88,16 +88,16 @@ GitHub because the repository has not been pushed.
 
 ## Phase 4 - Framework SDKs
 
-| Feature                                                                                            | Status                                         | Evidence                                                        |
-| -------------------------------------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------- |
-| `@promptshield/openai-compatible`: mapping, guarded fetch, guarded SSE stream, tool-call buffering | Implemented, tested                            | `packages/providers/openai-compatible/test`, `test/integration` |
-| Express middleware                                                                                 | Implemented, tested                            | `packages/express/test`, `test/integration`                     |
-| Fastify plugin                                                                                     | Implemented, tested                            | `packages/fastify/test`                                         |
-| NestJS module, service, guard, interceptor, decorators                                             | Implemented, tested                            | `packages/nestjs/test`                                          |
-| `promptshield` umbrella with subpath exports                                                       | Implemented, tested                            | `test/integration` imports through it                           |
-| Builds: dual ESM/CJS + `.d.ts`, publint clean                                                      | Verified locally                               |                                                                 |
-| Examples (`examples/`: rag-agent, express-chat, nestjs-app, proxy-client)                          | Implemented, typechecked; `rag-agent` executed | `examples/README.md`                                            |
-| Anthropic / other provider adapters                                                                | Not implemented (roadmap)                      |                                                                 |
+| Feature                                                                                               | Status                                         | Evidence                                                        |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------- |
+| `@promptshield-js/openai-compatible`: mapping, guarded fetch, guarded SSE stream, tool-call buffering | Implemented, tested                            | `packages/providers/openai-compatible/test`, `test/integration` |
+| Express middleware                                                                                    | Implemented, tested                            | `packages/express/test`, `test/integration`                     |
+| Fastify plugin                                                                                        | Implemented, tested                            | `packages/fastify/test`                                         |
+| NestJS module, service, guard, interceptor, decorators                                                | Implemented, tested                            | `packages/nestjs/test`                                          |
+| `promptshield-js` umbrella with subpath exports                                                       | Implemented, tested                            | `test/integration` imports through it                           |
+| Builds: dual ESM/CJS + `.d.ts`, publint clean                                                         | Verified locally                               |                                                                 |
+| Examples (`examples/`: rag-agent, express-chat, nestjs-app, proxy-client)                             | Implemented, typechecked; `rag-agent` executed | `examples/README.md`                                            |
+| Anthropic / other provider adapters                                                                   | Not implemented (roadmap)                      |                                                                 |
 
 ## Phase 5 - Proxy infrastructure
 

@@ -1,4 +1,4 @@
-import type { EmbeddingProvider, SemanticProfile } from "@promptshield/core";
+import type { EmbeddingProvider, SemanticProfile } from "@promptshield-js/core";
 
 export interface TransformersEmbeddingOptions {
   /** Hugging Face model id (ONNX weights). Default: Xenova/all-MiniLM-L6-v2. */

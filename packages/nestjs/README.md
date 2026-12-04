@@ -1,4 +1,4 @@
-# @promptshield/nestjs
+# @promptshield-js/nestjs
 
 NestJS module for [PromptShield](../../README.md): a guard for requests, an
 interceptor for responses, decorators for per-route behaviour, and an
@@ -12,7 +12,7 @@ import {
   PromptShieldModule,
   ShieldInspect,
   SkipShield,
-} from "@promptshield/nestjs";
+} from "@promptshield-js/nestjs";
 
 @Controller("chat")
 @UseGuards(PromptShieldGuard)

@@ -41,7 +41,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # The harness imports the built workspace packages (core, embeddings).
       - name: Build workspace dependencies
-        run: pnpm --filter "@promptshield/benchmark^..." run build
+        run: pnpm --filter "@promptshield-js/benchmark^..." run build
 
       # Datasets are fetched at pinned revisions and verified against
       # manifest.lock.json (SHA-256); the cache only saves bandwidth.

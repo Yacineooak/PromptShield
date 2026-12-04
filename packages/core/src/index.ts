@@ -1,5 +1,5 @@
 /**
- * @promptshield/core - provider-independent LLM application security engine.
+ * @promptshield-js/core - provider-independent LLM application security engine.
  *
  * Detection results are risk assessments, never proof that content is safe.
  * See docs/security/threat-model.md for scope and limitations.

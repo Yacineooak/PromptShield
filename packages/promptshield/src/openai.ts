@@ -1,1 +1,1 @@
-export * from "@promptshield/openai-compatible";
+export * from "@promptshield-js/openai-compatible";

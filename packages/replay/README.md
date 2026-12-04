@@ -1,4 +1,4 @@
-# @promptshield/replay
+# @promptshield-js/replay
 
 Attack replay and security regression lab for [PromptShield](../../README.md).
 
@@ -25,7 +25,7 @@ Replay is **detection only**:
   redactions is recorded in the fixture's provenance.
 
 The only optional dependency is a **local** embedding provider (for example
-`TransformersEmbeddingProvider` from `@promptshield/embeddings`).
+`TransformersEmbeddingProvider` from `@promptshield-js/embeddings`).
 
 ## Built-in library
 
@@ -82,7 +82,7 @@ shows up as an improvement.
 ## Library API
 
 ```ts
-import { AttackLibrary, ReplayEngine, summarize, investigate } from "@promptshield/replay";
+import { AttackLibrary, ReplayEngine, summarize, investigate } from "@promptshield-js/replay";
 
 const library = AttackLibrary.builtin();
 const run = await new ReplayEngine().run(library.list({ families: ["obfuscation"] }));

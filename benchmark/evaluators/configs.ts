@@ -6,7 +6,7 @@ import {
   SemanticDetector,
   type EmbeddingProvider,
   type PromptShieldConfigInput,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 
 export interface SemanticSettings {
   threshold: number;

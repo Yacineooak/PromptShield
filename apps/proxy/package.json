@@ -1,5 +1,5 @@
 {
-  "name": "@promptshield/proxy",
+  "name": "@promptshield-js/proxy",
   "version": "0.1.0",
   "private": true,
   "description": "OpenAI-compatible security gateway powered by PromptShield.",
@@ -23,8 +23,8 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@promptshield/core": "workspace:*",
-    "@promptshield/openai-compatible": "workspace:*",
+    "@promptshield-js/core": "workspace:*",
+    "@promptshield-js/openai-compatible": "workspace:*",
     "ioredis": "^5.11.1",
     "pg": "^8.23.1",
     "undici": "^7.16.0",

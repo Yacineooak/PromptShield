@@ -1,7 +1,12 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { Readable } from "node:stream";
 import type { ReadableStream as NodeWebReadableStream } from "node:stream/web";
-import { newId, type InspectionResult, type PromptShield, type ToolCall } from "@promptshield/core";
+import {
+  newId,
+  type InspectionResult,
+  type PromptShield,
+  type ToolCall,
+} from "@promptshield-js/core";
 import {
   applySanitizedRequest,
   applySanitizedResponse,
@@ -11,7 +16,7 @@ import {
   guardChatCompletionStream,
   messagesToSegments,
   responseToSegments,
-} from "@promptshield/openai-compatible";
+} from "@promptshield-js/openai-compatible";
 import type { Dispatcher } from "undici";
 import type { ProxyConfig } from "../configuration/config";
 import {

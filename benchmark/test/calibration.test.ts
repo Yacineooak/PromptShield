@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { LexicalHashingEmbeddingProvider } from "@promptshield/core";
-import { TransformersEmbeddingProvider } from "@promptshield/embeddings";
+import { LexicalHashingEmbeddingProvider } from "@promptshield-js/core";
+import { TransformersEmbeddingProvider } from "@promptshield-js/embeddings";
 
 /**
  * The shipped semantic defaults must be the thresholds the committed benchmark

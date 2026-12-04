@@ -3,12 +3,12 @@
 PromptShield can sit in four places. Pick the one closest to where untrusted
 content enters your model's context:
 
-| Option               | Package                                       | Protects                                                                            |
-| -------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Core API             | `promptshield` / `@promptshield/core`         | Anything: you call `inspect` / `inspectOutput` yourself                             |
-| Framework middleware | `promptshield/express`, `/fastify`, `/nestjs` | Incoming HTTP requests to your LLM routes, optionally JSON responses                |
-| Guarded `fetch`      | `promptshield/openai`                         | Outgoing OpenAI-compatible calls from your server, including streams and tool calls |
-| Standalone proxy     | `apps/proxy` (Docker)                         | Any client speaking the OpenAI chat completions API, without code changes           |
+| Option               | Package                                          | Protects                                                                            |
+| -------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| Core API             | `promptshield-js` / `@promptshield-js/core`      | Anything: you call `inspect` / `inspectOutput` yourself                             |
+| Framework middleware | `promptshield-js/express`, `/fastify`, `/nestjs` | Incoming HTTP requests to your LLM routes, optionally JSON responses                |
+| Guarded `fetch`      | `promptshield-js/openai`                         | Outgoing OpenAI-compatible calls from your server, including streams and tool calls |
+| Standalone proxy     | `apps/proxy` (Docker)                            | Any client speaking the OpenAI chat completions API, without code changes           |
 
 All options share the same engine and configuration. Create **one**
 `PromptShield` per process and reuse it: it owns caches and state.
@@ -31,7 +31,7 @@ Never pass retrieved or third-party text as `system`: that marks it trusted.
 ## Core API
 
 ```ts
-import { PromptShield, PromptShieldBlockedError } from "promptshield";
+import { PromptShield, PromptShieldBlockedError } from "promptshield-js";
 
 const shield = new PromptShield({ mode: "balanced" });
 await shield.warmup(); // optional: loads the semantic index up front
@@ -73,8 +73,8 @@ return out.sanitized[0]?.content ?? answer; // PII/secrets redacted if policy sa
 
 ```ts
 import express from "express";
-import { PromptShield } from "promptshield";
-import { promptShieldMiddleware } from "promptshield/express";
+import { PromptShield } from "promptshield-js";
+import { promptShieldMiddleware } from "promptshield-js/express";
 
 const shield = new PromptShield({ mode: "balanced" });
 const app = express();
@@ -100,7 +100,7 @@ your `onBlocked`). If inspection itself fails, the default is fail-closed (500);
 
 ```ts
 import Fastify from "fastify";
-import { promptShieldPlugin } from "promptshield/fastify";
+import { promptShieldPlugin } from "promptshield-js/fastify";
 
 const app = Fastify();
 await app.register(promptShieldPlugin, { config: { mode: "balanced" }, inspectResponse: true });
@@ -117,7 +117,7 @@ import {
   PromptShieldModule,
   ShieldInspect,
   SkipShield,
-} from "promptshield/nestjs";
+} from "promptshield-js/nestjs";
 
 @Controller("chat")
 @UseGuards(PromptShieldGuard) // inspects the request body before the handler
@@ -156,8 +156,8 @@ for manual use.
 
 ```ts
 import OpenAI from "openai";
-import { PromptShield } from "promptshield";
-import { createGuardedFetch } from "promptshield/openai";
+import { PromptShield } from "promptshield-js";
+import { createGuardedFetch } from "promptshield-js/openai";
 
 const shield = new PromptShield({ mode: "balanced" });
 const client = new OpenAI({

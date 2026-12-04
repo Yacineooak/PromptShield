@@ -1,1 +1,1 @@
-export * from "@promptshield/embeddings";
+export * from "@promptshield-js/embeddings";

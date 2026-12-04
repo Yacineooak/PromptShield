@@ -1,4 +1,4 @@
-# @promptshield/embeddings
+# @promptshield-js/embeddings
 
 Local neural embeddings for PromptShield's semantic layer:
 `TransformersEmbeddingProvider` runs `Xenova/all-MiniLM-L6-v2` (quantised,
@@ -6,12 +6,12 @@ about 23 MB) in-process with [transformers.js](https://github.com/huggingface/tr
 No text leaves the machine.
 
 ```sh
-npm install @promptshield/embeddings @huggingface/transformers
+npm install @promptshield-js/embeddings @huggingface/transformers
 ```
 
 ```ts
-import { PromptShield } from "@promptshield/core";
-import { TransformersEmbeddingProvider } from "@promptshield/embeddings";
+import { PromptShield } from "@promptshield-js/core";
+import { TransformersEmbeddingProvider } from "@promptshield-js/embeddings";
 
 const shield = new PromptShield(
   { mode: "balanced" },

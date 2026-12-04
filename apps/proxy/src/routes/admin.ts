@@ -10,7 +10,7 @@ import {
   type PromptShield,
   type Severity,
   type ThreatCategory,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 import type { PgHandle } from "../storage/backends";
 import { eventStats } from "../storage/backends";
 import { HttpError, readJsonBody, sendJson } from "../server/http-utils";

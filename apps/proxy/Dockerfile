@@ -10,9 +10,9 @@ WORKDIR /repo
 COPY . .
 # No dependency lifecycle scripts are needed (esbuild ships platform binaries);
 # skipping them also avoids unrelated workspace tooling (e.g. onnxruntime) downloads.
-RUN pnpm install --frozen-lockfile --ignore-scripts --filter "@promptshield/proxy..."
-RUN pnpm --filter "@promptshield/proxy..." run build
-RUN pnpm --filter @promptshield/proxy deploy --prod --legacy /out \
+RUN pnpm install --frozen-lockfile --ignore-scripts --filter "@promptshield-js/proxy..."
+RUN pnpm --filter "@promptshield-js/proxy..." run build
+RUN pnpm --filter @promptshield-js/proxy deploy --prod --legacy /out \
  && cp -r infrastructure/postgres/migrations /out/migrations
 
 FROM node:24-alpine AS runtime

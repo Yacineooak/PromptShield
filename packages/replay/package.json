@@ -1,5 +1,5 @@
 {
-  "name": "@promptshield/replay",
+  "name": "@promptshield-js/replay",
   "version": "0.1.0",
   "description": "Attack replay and security regression lab for PromptShield: sanitized attack library, isolated replay, comparison, investigation and CI regression scenarios.",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@promptshield/core": "workspace:*",
+    "@promptshield-js/core": "workspace:*",
     "zod": "^4.6.7"
   },
   "repository": {

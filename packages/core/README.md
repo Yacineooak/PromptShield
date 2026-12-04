@@ -1,4 +1,4 @@
-# @promptshield/core
+# @promptshield-js/core
 
 Provider-independent security engine for LLM applications: prompt injection,
 indirect injection, jailbreak, system-prompt extraction and data-exfiltration
@@ -6,15 +6,15 @@ detection; PII, secret and canary scanning of outputs; risk scoring; a policy
 engine; enforcement (allow, flag, redact, require approval, block); a tool-call
 security gateway; and conversation-level anomaly detection.
 
-Most applications install the umbrella package [`promptshield`](../promptshield/README.md),
+Most applications install the umbrella package [`promptshield-js`](../promptshield/README.md),
 which re-exports this one and adds framework entry points.
 
 ```sh
-npm install @promptshield/core
+npm install @promptshield-js/core
 ```
 
 ```ts
-import { PromptShield } from "@promptshield/core";
+import { PromptShield } from "@promptshield-js/core";
 
 const shield = new PromptShield({ mode: "balanced" }); // runs fully offline
 

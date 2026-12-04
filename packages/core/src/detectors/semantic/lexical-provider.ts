@@ -482,7 +482,7 @@ export interface LexicalProviderOptions {
  * IMPORTANT: this is NOT a neural sentence embedding. It captures surface,
  * morphological, and lexicon-level synonymy (via the concept lexicon), not
  * deep semantics. For paraphrase robustness use a neural provider
- * (@promptshield/embeddings) or a hosted embedding model.
+ * (@promptshield-js/embeddings) or a hosted embedding model.
  */
 export class LexicalHashingEmbeddingProvider implements EmbeddingProvider {
   readonly model = "promptshield/lexical-concept-v1";

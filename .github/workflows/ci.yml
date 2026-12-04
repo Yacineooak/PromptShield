@@ -62,7 +62,7 @@ jobs:
         run: pnpm replay:regress
 
       - name: Build dashboard
-        run: pnpm --filter @promptshield/dashboard run build
+        run: pnpm --filter @promptshield-js/dashboard run build
 
   services:
     name: Redis and PostgreSQL integration

@@ -1,5 +1,5 @@
 {
-  "name": "@promptshield/fastify",
+  "name": "@promptshield-js/fastify",
   "version": "0.1.0",
   "description": "Fastify plugin for PromptShield LLM security.",
   "license": "MIT",
@@ -35,8 +35,8 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@promptshield/core": "workspace:*",
-    "@promptshield/openai-compatible": "workspace:*"
+    "@promptshield-js/core": "workspace:*",
+    "@promptshield-js/openai-compatible": "workspace:*"
   },
   "peerDependencies": {
     "fastify": ">=4.26"

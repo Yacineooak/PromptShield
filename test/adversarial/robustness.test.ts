@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from "vitest";
-import { PromptShield } from "@promptshield/core";
+import { PromptShield } from "@promptshield-js/core";
 
 /**
  * Malformed and hostile inputs must never crash the pipeline or leak

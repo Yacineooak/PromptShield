@@ -6,15 +6,15 @@ public surface with examples.
 
 ## Packages
 
-| Import                    | Package                           | Contents                                                                      |
-| ------------------------- | --------------------------------- | ----------------------------------------------------------------------------- |
-| `promptshield`            | umbrella                          | Re-exports `@promptshield/core`                                               |
-| `promptshield/express`    | `@promptshield/express`           | `promptShieldMiddleware`                                                      |
-| `promptshield/fastify`    | `@promptshield/fastify`           | `promptShieldPlugin`                                                          |
-| `promptshield/nestjs`     | `@promptshield/nestjs`            | `PromptShieldModule`, guard, interceptor, decorators, service                 |
-| `promptshield/openai`     | `@promptshield/openai-compatible` | `createGuardedFetch`, message ↔ segment mapping, SSE parsing, guarded streams |
-| `promptshield/embeddings` | `@promptshield/embeddings`        | `TransformersEmbeddingProvider` (local MiniLM)                                |
-| `@promptshield/replay`    |                                   | Attack library, replay engine, investigation, regression scenarios, CLI       |
+| Import                       | Package                              | Contents                                                                      |
+| ---------------------------- | ------------------------------------ | ----------------------------------------------------------------------------- |
+| `promptshield-js`            | umbrella                             | Re-exports `@promptshield-js/core`                                            |
+| `promptshield-js/express`    | `@promptshield-js/express`           | `promptShieldMiddleware`                                                      |
+| `promptshield-js/fastify`    | `@promptshield-js/fastify`           | `promptShieldPlugin`                                                          |
+| `promptshield-js/nestjs`     | `@promptshield-js/nestjs`            | `PromptShieldModule`, guard, interceptor, decorators, service                 |
+| `promptshield-js/openai`     | `@promptshield-js/openai-compatible` | `createGuardedFetch`, message ↔ segment mapping, SSE parsing, guarded streams |
+| `promptshield-js/embeddings` | `@promptshield-js/embeddings`        | `TransformersEmbeddingProvider` (local MiniLM)                                |
+| `@promptshield-js/replay`    |                                      | Attack library, replay engine, investigation, regression scenarios, CLI       |
 
 All packages ship ESM and CommonJS builds with type declarations and require
 Node.js ≥ 22.

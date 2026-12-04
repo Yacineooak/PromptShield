@@ -1,5 +1,5 @@
 {
-  "name": "@promptshield/core",
+  "name": "@promptshield-js/core",
   "version": "0.1.0",
   "description": "Provider-independent LLM application security engine: prompt injection, jailbreak, leakage, and tool-call protection.",
   "license": "MIT",

@@ -1,7 +1,7 @@
 import { readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { PIPELINE_MODES, type PipelineMode } from "@promptshield/core";
+import { PIPELINE_MODES, type PipelineMode } from "@promptshield-js/core";
 import { compareFixtures, investigate, summarize } from "./analysis";
 import { DEFAULT_CONFIGURATIONS, ReplayEngine, type ReplayConfiguration } from "./engine";
 import { AttackLibrary } from "./library";

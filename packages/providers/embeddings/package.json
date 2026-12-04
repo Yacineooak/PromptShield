@@ -1,5 +1,5 @@
 {
-  "name": "@promptshield/embeddings",
+  "name": "@promptshield-js/embeddings",
   "version": "0.1.0",
   "description": "Local neural embeddings (transformers.js / ONNX) for the PromptShield semantic layer.",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@promptshield/core": "workspace:*"
+    "@promptshield-js/core": "workspace:*"
   },
   "peerDependencies": {
     "@huggingface/transformers": ">=3.0.0"

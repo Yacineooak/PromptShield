@@ -1,5 +1,5 @@
 import "server-only";
-import type { InspectionResult, Policy, SecurityEvent } from "@promptshield/core";
+import type { InspectionResult, Policy, SecurityEvent } from "@promptshield-js/core";
 
 /**
  * Server-side client for the proxy admin API. The admin key never leaves the

@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { safeEqual, sha256Hex } from "@promptshield/core";
+import { safeEqual, sha256Hex } from "@promptshield-js/core";
 import type { ApiKeyRecord } from "../configuration/config";
 
 /** Key format: `psk_<id>_<secret>` (secret: 32 random bytes, base64url). */

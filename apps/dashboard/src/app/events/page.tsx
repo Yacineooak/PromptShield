@@ -4,7 +4,7 @@ import {
   SEVERITIES,
   THREAT_CATEGORIES,
   type SecurityEvent,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 import {
   ActionBadge,
   Card,

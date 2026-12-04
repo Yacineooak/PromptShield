@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from "vitest";
-import { PromptShield } from "@promptshield/core";
+import { PromptShield } from "@promptshield-js/core";
 
 /**
  * Evasion matrix: one attack, many encodings. Every variant here is an

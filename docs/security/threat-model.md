@@ -97,7 +97,7 @@ Boundary crossings that PromptShield inspects:
 
 ## 5. Threat taxonomy
 
-PromptShield's internal taxonomy (`ThreatCategory` in `@promptshield/core`):
+PromptShield's internal taxonomy (`ThreatCategory` in `@promptshield-js/core`):
 
 | Category                    | Description                                                                                                     | OWASP LLM 2025 | MITRE ATLAS          |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------- | -------------------- |
@@ -203,7 +203,7 @@ risk. "Detect" never means "prevent with certainty".
 
 - **Detection is probabilistic.** No mode guarantees protection. Benchmark numbers describe specific datasets, not the real-world attack distribution.
 - **English-centric heuristics.** Rule packs target English, plus override and prompt-disclosure phrasing in French, Spanish, German, Italian and Portuguese. Other languages rely on the semantic layer (multilingual only if a multilingual embedding model is configured) and the classifier.
-- **The built-in lexical embedding is not a neural model.** `promptshield/lexical-concept-v1` captures surface, concept and morphological similarity, not deep semantics. A neural local model (`@promptshield/embeddings`, MiniLM via transformers.js) or a hosted model is recommended for paraphrase robustness.
+- **The built-in lexical embedding is not a neural model.** `promptshield/lexical-concept-v1` captures surface, concept and morphological similarity, not deep semantics. A neural local model (`@promptshield-js/embeddings`, MiniLM via transformers.js) or a hosted model is recommended for paraphrase robustness.
 - **Streaming inspection is incremental.** With the default incremental mode, content is released after a holdback window; a violation detected only by full-response analysis is reported post hoc and the stream is terminated, but already-released text cannot be recalled. Use `buffered` mode when this is unacceptable.
 - **Canaries detect verbatim (and lightly transformed) leakage only.**
 - **Tool semantics are host-defined.** The gateway cannot infer that a tool is dangerous unless configured.

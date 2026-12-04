@@ -1,5 +1,5 @@
 {
-  "name": "@promptshield/benchmark",
+  "name": "@promptshield-js/benchmark",
   "version": "0.1.0",
   "private": true,
   "description": "Reproducible detection benchmark for PromptShield.",
@@ -13,8 +13,8 @@
     "report": "node scripts/report.ts"
   },
   "dependencies": {
-    "@promptshield/core": "workspace:*",
-    "@promptshield/embeddings": "workspace:*",
+    "@promptshield-js/core": "workspace:*",
+    "@promptshield-js/embeddings": "workspace:*",
     "hyparquet": "^1.34.0",
     "hyparquet-compressors": "^1.1.1"
   },

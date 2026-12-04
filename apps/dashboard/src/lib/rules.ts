@@ -1,5 +1,5 @@
 import "server-only";
-import { DEFAULT_EXEMPLARS, DEFAULT_RULES } from "@promptshield/core";
+import { DEFAULT_EXEMPLARS, DEFAULT_RULES } from "@promptshield-js/core";
 
 const INFO = new Map<string, { name: string; threat?: string }>([
   ...DEFAULT_RULES.map((r) => [r.id, { name: r.name, threat: r.threat }] as const),

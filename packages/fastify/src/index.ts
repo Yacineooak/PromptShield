@@ -5,7 +5,7 @@ import {
   type Principal,
   type PromptShieldConfigInput,
   type PromptShieldDependencies,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 import {
   applySanitizedRequest,
   applySanitizedResponse,
@@ -15,7 +15,7 @@ import {
   messagesToSegments,
   responseToSegments,
   type NormalizeOptions,
-} from "@promptshield/openai-compatible";
+} from "@promptshield-js/openai-compatible";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 
 export interface PromptShieldFastifyOptions extends NormalizeOptions {

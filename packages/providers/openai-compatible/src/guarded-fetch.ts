@@ -6,7 +6,7 @@ import {
   type PromptShield,
   type Principal,
   type ToolCallDecision,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 import { guardChatCompletionStream } from "./guarded-stream";
 import {
   applySanitizedRequest,

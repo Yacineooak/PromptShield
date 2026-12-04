@@ -1,4 +1,4 @@
-import { createJsonLogger } from "@promptshield/core";
+import { createJsonLogger } from "@promptshield-js/core";
 import { connectPostgres, migrate } from "./storage/backends";
 
 const url = process.env.DATABASE_URL;

@@ -1,5 +1,5 @@
 import { lookup as dnsLookup, type LookupAddress } from "node:dns";
-import { ConfigurationError, hostMatches, reservedAddress } from "@promptshield/core";
+import { ConfigurationError, hostMatches, reservedAddress } from "@promptshield-js/core";
 import {
   Agent,
   fetch as undiciFetch,

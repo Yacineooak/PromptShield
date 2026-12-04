@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { PIPELINE_MODES } from "@promptshield/core";
+import { PIPELINE_MODES } from "@promptshield-js/core";
 import { z } from "zod";
 import { ReplayEngine, type ReplayRun } from "./engine";
 import { AttackFixtureSchema, type AttackFixture } from "./fixtures";

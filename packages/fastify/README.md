@@ -1,10 +1,10 @@
-# @promptshield/fastify
+# @promptshield-js/fastify
 
 Fastify plugin for [PromptShield](../../README.md).
 
 ```ts
 import Fastify from "fastify";
-import { promptShieldPlugin } from "@promptshield/fastify";
+import { promptShieldPlugin } from "@promptshield-js/fastify";
 
 const app = Fastify();
 await app.register(promptShieldPlugin, { config: { mode: "balanced" }, inspectResponse: true });

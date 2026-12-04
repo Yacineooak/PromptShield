@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PromptShield, PromptShieldBlockedError } from "@promptshield/core";
+import { PromptShield, PromptShieldBlockedError } from "@promptshield-js/core";
 import {
   applySanitizedRequest,
   createGuardedFetch,

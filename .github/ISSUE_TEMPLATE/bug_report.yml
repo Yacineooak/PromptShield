@@ -30,4 +30,4 @@ body:
     id: env
     attributes:
       label: Environment
-      placeholder: Node 24, Linux, @promptshield/core 0.1.0
+      placeholder: Node 24, Linux, @promptshield-js/core 0.1.0

@@ -1,4 +1,4 @@
-import { HeuristicDetector, type InspectionResult } from "@promptshield/core";
+import { HeuristicDetector, type InspectionResult } from "@promptshield-js/core";
 import {
   fixtureRequest,
   isolatedShield,

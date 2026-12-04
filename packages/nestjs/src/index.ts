@@ -22,7 +22,7 @@ import {
   type Principal,
   type PromptShieldConfigInput,
   type PromptShieldDependencies,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 import {
   applySanitizedRequest,
   applySanitizedResponse,
@@ -31,7 +31,7 @@ import {
   ChatCompletionResponseSchema,
   messagesToSegments,
   responseToSegments,
-} from "@promptshield/openai-compatible";
+} from "@promptshield-js/openai-compatible";
 import { from, mergeMap, type Observable } from "rxjs";
 
 export const PROMPTSHIELD = Symbol.for("promptshield.instance");

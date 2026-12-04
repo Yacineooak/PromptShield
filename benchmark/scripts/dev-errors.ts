@@ -4,7 +4,7 @@
  *
  *   node scripts/dev-errors.ts fn|fp [offset] [count] [config]
  */
-import { HeuristicDetector, PromptShield } from "@promptshield/core";
+import { HeuristicDetector, PromptShield } from "@promptshield-js/core";
 import { dedupe, loadItems, loadManifest } from "../loaders/datasets.ts";
 
 const [mode = "fn", offsetArg = "0", countArg = "60", config = "heuristic"] = process.argv.slice(2);

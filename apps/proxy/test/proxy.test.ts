@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { ConfigurationError } from "@promptshield/core";
+import { ConfigurationError } from "@promptshield-js/core";
 import { authenticate, generateApiKey } from "../src/authentication/api-keys";
 import { loadConfig } from "../src/configuration/config";
 import {

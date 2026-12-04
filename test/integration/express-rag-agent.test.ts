@@ -2,9 +2,9 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import express from "express";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { PromptShield } from "promptshield";
-import { promptShieldMiddleware } from "promptshield/express";
-import { createGuardedFetch } from "promptshield/openai";
+import { PromptShield } from "promptshield-js";
+import { promptShieldMiddleware } from "promptshield-js/express";
+import { createGuardedFetch } from "promptshield-js/openai";
 
 /**
  * End-to-end over real HTTP, through the public umbrella entry points:

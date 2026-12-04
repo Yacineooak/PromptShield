@@ -1,4 +1,4 @@
-import type { StreamFinal, StreamGuard, ToolCall, ToolCallDecision } from "@promptshield/core";
+import type { StreamFinal, StreamGuard, ToolCall, ToolCallDecision } from "@promptshield-js/core";
 import { ChatCompletionChunkSchema, type ChatCompletionChunk } from "./schema";
 import { encodeSSE, parseSSE, SSE_DONE } from "./sse";
 

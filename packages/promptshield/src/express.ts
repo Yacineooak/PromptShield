@@ -2,4 +2,4 @@ export {
   promptShieldMiddleware,
   defaultExtract,
   type PromptShieldMiddlewareOptions,
-} from "@promptshield/express";
+} from "@promptshield-js/express";

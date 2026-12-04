@@ -1,5 +1,5 @@
 {
-  "name": "@promptshield/dashboard",
+  "name": "@promptshield-js/dashboard",
   "version": "0.1.0",
   "private": true,
   "description": "PromptShield security dashboard: events, threat intelligence, configuration, playground, benchmarks and attack replay.",
@@ -12,8 +12,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@promptshield/core": "workspace:*",
-    "@promptshield/replay": "workspace:*",
+    "@promptshield-js/core": "workspace:*",
+    "@promptshield-js/replay": "workspace:*",
     "lucide-react": "^1.85.0",
     "next": "16.4.6",
     "react": "19.3.1",

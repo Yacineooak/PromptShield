@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CONTENT_SOURCES, THREAT_CATEGORIES } from "@promptshield/core";
+import { CONTENT_SOURCES, THREAT_CATEGORIES } from "@promptshield-js/core";
 
 export const FixtureSegmentSchema = z.object({
   content: z.string().max(20_000),

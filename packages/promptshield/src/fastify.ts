@@ -1,2 +1,2 @@
-export { promptShieldPlugin, type PromptShieldFastifyOptions } from "@promptshield/fastify";
-export { default } from "@promptshield/fastify";
+export { promptShieldPlugin, type PromptShieldFastifyOptions } from "@promptshield-js/fastify";
+export { default } from "@promptshield-js/fastify";

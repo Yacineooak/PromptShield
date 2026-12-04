@@ -34,12 +34,12 @@ works fully offline by default.
 
 ## 1. Introduction
 
-|              |                                                                                                                                           |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Packages** | `promptshield` (umbrella) · `@promptshield/core` · `/express` · `/fastify` · `/nestjs` · `/openai-compatible` · `/embeddings` · `/replay` |
-| **Apps**     | OpenAI-compatible security proxy (Docker) · Next.js security dashboard                                                                    |
-| **Tooling**  | Reproducible benchmark on licensed public datasets · attack replay & regression lab · adversarial test suite                              |
-| **Runtime**  | Node.js ≥ 22, TypeScript, ESM + CommonJS, no network access required                                                                      |
+|              |                                                                                                                                                 |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Packages** | `promptshield-js` (umbrella) · `@promptshield-js/core` · `/express` · `/fastify` · `/nestjs` · `/openai-compatible` · `/embeddings` · `/replay` |
+| **Apps**     | OpenAI-compatible security proxy (Docker) · Next.js security dashboard                                                                          |
+| **Tooling**  | Reproducible benchmark on licensed public datasets · attack replay & regression lab · adversarial test suite                                    |
+| **Runtime**  | Node.js ≥ 22, TypeScript, ESM + CommonJS, no network access required                                                                            |
 
 What you get on every inspection: a decision, a 0–100 risk score, threat
 categories, per-layer evidence (rule ids, excerpts, the normalisation variant
@@ -168,7 +168,7 @@ deployment, Redis/PostgreSQL interactions) are in
 ## 7. Installation
 
 ```sh
-npm install promptshield            # or pnpm add / yarn add
+npm install promptshield-js            # or pnpm add / yarn add
 ```
 
 Optional peers: `express`, `fastify`, `@nestjs/common` + `@nestjs/core`, and
@@ -177,7 +177,7 @@ Optional peers: `express`, `fastify`, `@nestjs/common` + `@nestjs/core`, and
 ## 8. Quick start
 
 ```ts
-import { PromptShield } from "promptshield";
+import { PromptShield } from "promptshield-js";
 
 const shield = new PromptShield({ mode: "balanced" }); // offline by default
 
@@ -206,9 +206,9 @@ for Fastify, guarded `fetch` for OpenAI SDKs, streaming, tool calls and canaries
 
 ```ts
 import express from "express";
-import { PromptShield } from "promptshield";
-import { promptShieldMiddleware } from "promptshield/express";
-import { createGuardedFetch } from "promptshield/openai";
+import { PromptShield } from "promptshield-js";
+import { promptShieldMiddleware } from "promptshield-js/express";
+import { createGuardedFetch } from "promptshield-js/openai";
 
 const shield = new PromptShield({ mode: "balanced" });
 const llmFetch = createGuardedFetch(shield, { canary: "system-suffix" }); // outgoing calls + streams
@@ -239,7 +239,7 @@ import {
   PromptShieldGuard,
   PromptShieldInterceptor,
   PromptShieldModule,
-} from "promptshield/nestjs";
+} from "promptshield-js/nestjs";
 
 @Controller("chat")
 @UseGuards(PromptShieldGuard) // inspects the request body

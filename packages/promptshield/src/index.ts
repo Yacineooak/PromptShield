@@ -1,7 +1,7 @@
 /**
- * promptshield - umbrella entry point.
+ * promptshield-js - umbrella entry point.
  *
- *   import { PromptShield } from "promptshield";
- *   import { promptShieldMiddleware } from "promptshield/express";
+ *   import { PromptShield } from "promptshield-js";
+ *   import { promptShieldMiddleware } from "promptshield-js/express";
  */
-export * from "@promptshield/core";
+export * from "@promptshield-js/core";

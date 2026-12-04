@@ -3,7 +3,7 @@ import type {
   InspectSegmentInput,
   InspectionResult,
   ToolCall,
-} from "@promptshield/core";
+} from "@promptshield-js/core";
 import type { ChatCompletionRequest, ChatCompletionResponse, ChatMessage } from "./schema";
 
 export interface NormalizeOptions {

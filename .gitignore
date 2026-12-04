@@ -24,7 +24,7 @@ proxy-keys.txt
 # benchmark dataset cache (downloaded at runtime; see benchmark/datasets/manifest.json)
 benchmark/datasets/.cache/
 
-# local model cache for @promptshield/embeddings
+# local model cache for @promptshield-js/embeddings
 .model-cache/
 
 

@@ -1,27 +1,27 @@
-# promptshield
+# promptshield-js
 
 Security middleware for LLM applications. One install, every entry point:
 
 ```sh
-npm install promptshield
+npm install promptshield-js
 ```
 
-| Import                    | For                                                                               |
-| ------------------------- | --------------------------------------------------------------------------------- |
-| `promptshield`            | Core engine: `PromptShield`, inspection, policy, canaries, tool gateway           |
-| `promptshield/express`    | `promptShieldMiddleware`                                                          |
-| `promptshield/fastify`    | `promptShieldPlugin`                                                              |
-| `promptshield/nestjs`     | `PromptShieldModule`, guard, interceptor, decorators                              |
-| `promptshield/openai`     | `createGuardedFetch` for OpenAI-compatible SDKs (streams and tool calls included) |
-| `promptshield/embeddings` | Local MiniLM embeddings (`@huggingface/transformers` peer, optional)              |
+| Import                       | For                                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| `promptshield-js`            | Core engine: `PromptShield`, inspection, policy, canaries, tool gateway           |
+| `promptshield-js/express`    | `promptShieldMiddleware`                                                          |
+| `promptshield-js/fastify`    | `promptShieldPlugin`                                                              |
+| `promptshield-js/nestjs`     | `PromptShieldModule`, guard, interceptor, decorators                              |
+| `promptshield-js/openai`     | `createGuardedFetch` for OpenAI-compatible SDKs (streams and tool calls included) |
+| `promptshield-js/embeddings` | Local MiniLM embeddings (`@huggingface/transformers` peer, optional)              |
 
 Framework packages are optional peers: install `express`, `fastify` or the
 NestJS packages you use.
 
 ```ts
 import express from "express";
-import { PromptShield } from "promptshield";
-import { promptShieldMiddleware } from "promptshield/express";
+import { PromptShield } from "promptshield-js";
+import { promptShieldMiddleware } from "promptshield-js/express";
 
 const shield = new PromptShield({ mode: "balanced" });
 const app = express().use(express.json());

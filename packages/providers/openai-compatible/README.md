@@ -1,4 +1,4 @@
-# @promptshield/openai-compatible
+# @promptshield-js/openai-compatible
 
 OpenAI-compatible adapter for [PromptShield](../../../README.md): a drop-in
 `fetch` that protects chat-completion calls made by any SDK that accepts a
@@ -7,8 +7,8 @@ framework packages and the proxy.
 
 ```ts
 import OpenAI from "openai";
-import { PromptShield } from "@promptshield/core";
-import { createGuardedFetch } from "@promptshield/openai-compatible";
+import { PromptShield } from "@promptshield-js/core";
+import { createGuardedFetch } from "@promptshield-js/openai-compatible";
 
 const shield = new PromptShield({ mode: "balanced" });
 const client = new OpenAI({ fetch: createGuardedFetch(shield, { canary: "system-suffix" }) });
