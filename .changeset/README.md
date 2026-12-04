@@ -45,6 +45,14 @@ releases do not.
 3. Run the Release workflow with `confirm: publish`.
 4. Delete the token on npmjs.com and the `NPM_TOKEN` secret.
 
+0.1.0 went out this way on 2026-12-04. Two things to expect:
+
+- `EOTP This operation requires a one-time password` means the token was
+  created without **Bypass two-factor authentication**.
+- A brand-new package first shows only a `0.0.0-stage` placeholder while npm
+  validates the upload; the real version replaced it after about five
+  minutes, without any approval step.
+
 npm plans to remove direct publishing with granular tokens in January 2027;
 after that, the token route stops working and every release must use trusted
 publishing.
