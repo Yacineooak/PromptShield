@@ -55,6 +55,6 @@
     "provenance": true
   },
   "devDependencies": {
-    "@huggingface/transformers": "^3.8.1"
+    "@huggingface/transformers": "^4.3.2"
   }
 }
