@@ -4,15 +4,15 @@ Legend: **Implemented** (code exists) · **Tested** (automated tests pass) ·
 **Benchmark-validated** (measured on held-out public datasets) ·
 **Documented** · **Pending**.
 
-Last updated: 2026-12-02.
+Last updated: 2026-12-10.
 
 ## Test status
 
 | Suite                                                                                      | Command                 | Result (local, Node 24, Windows)                         |
 | ------------------------------------------------------------------------------------------ | ----------------------- | -------------------------------------------------------- |
-| Unit (21 files, incl. benchmark metrics and calibration guards)                            | `pnpm test:unit`        | 309 passing                                              |
+| Unit (21 files, incl. benchmark metrics and calibration guards)                            | `pnpm test:unit`        | 311 passing                                              |
 | Integration (Express + guarded fetch over real HTTP)                                       | `pnpm test:integration` | 5 passing                                                |
-| Adversarial (ReDoS budgets, 18-variant evasion matrix, seeded fuzzing, hostile structures) | `pnpm test:adversarial` | 74 passing                                               |
+| Adversarial (ReDoS budgets, 18-variant evasion matrix, seeded fuzzing, hostile structures) | `pnpm test:adversarial` | 105 passing                                              |
 | Services (real Redis 7 + PostgreSQL 17 in Docker)                                          | `pnpm test:services`    | 8 passing                                                |
 | Replay regression (55 fixtures × 3 modes)                                                  | `pnpm replay:regress`   | Pass                                                     |
 | Typecheck, lint (type-aware), format                                                       |                         | Clean                                                    |
