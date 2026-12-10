@@ -33,7 +33,7 @@
     "clean": "turbo run clean && node -e \"require('fs').rmSync('node_modules/.cache',{recursive:true,force:true})\""
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.1",
+    "@changesets/cli": "^3.1.0",
     "@eslint/js": "^10.0.1",
     "@huggingface/transformers": "^3.8.1",
     "@nestjs/common": "^11.2.12",
