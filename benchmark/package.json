@@ -16,7 +16,7 @@
     "@promptshield-js/core": "workspace:*",
     "@promptshield-js/embeddings": "workspace:*",
     "hyparquet": "^1.34.0",
-    "hyparquet-compressors": "^1.1.1"
+    "hyparquet-compressors": "^1.1.5"
   },
   "devDependencies": {
     "@huggingface/transformers": "^3.8.1"
