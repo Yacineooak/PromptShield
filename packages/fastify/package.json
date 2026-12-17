@@ -51,6 +51,6 @@
     "provenance": true
   },
   "devDependencies": {
-    "fastify": "^5.12.8"
+    "fastify": "^5.12.9"
   }
 }
